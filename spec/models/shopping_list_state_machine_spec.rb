@@ -61,13 +61,33 @@ RSpec.describe ShoppingList, type: :model do
     expect(record.approved_at).to eq(effect_before)
   end
 
-  it "approve does what shopping_list.status.approve describes" do
-    raise NotImplementedError,
-      "shopping_list.status.approve is not written yet. Replace this example with one that checks that approve! does what its owner description says: Also creates the home's pending order for this list, in the same transaction."
+  it "approve creates the home's pending order for the list" do
+    home = create(:home)
+    record = create(:shopping_list, home: home)
+
+    expect { record.approve! }.to change(PurchaseOrder, :count).by(1)
+
+    order = record.reload.purchase_order
+    expect(order).to have_attributes(home: home, shopping_list: record, status: "pending")
+    expect(home.purchase_orders).to contain_exactly(order)
   end
 
-  it "a caller fires shopping_list.status.approve" do
-    raise NotImplementedError,
-      "What fires shopping_list.status.approve is not written yet. No generated page, route, or action calls ShoppingList#approve!. Write an example that checks that what you add moves status from draft to approved, here or in a request or system spec, then delete this placeholder."
+  it "approve leaves the list draft when its order cannot be created" do
+    record = create(:shopping_list)
+    allow(record).to receive(:create_purchase_order!).and_raise(ActiveRecord::RecordInvalid.new(PurchaseOrder.new))
+
+    expect { record.approve! }.to raise_error(ActiveRecord::RecordInvalid)
+
+    expect(record.reload).to be_draft
+    expect(record.approved_at).to be_nil
+    expect(PurchaseOrder.where(shopping_list: record)).to be_empty
+  end
+
+  it "approve cannot run twice for one list" do
+    record = create(:shopping_list)
+    record.approve!
+
+    expect { record.approve! }.to raise_error(AASM::InvalidTransition)
+    expect(PurchaseOrder.where(shopping_list: record).count).to eq(1)
   end
 end

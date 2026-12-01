@@ -19,6 +19,21 @@ class ShoppingListsController < ApplicationController
     @can_create_lines = allowed_to?(:manage?, new_shopping_list_line, with: ShoppingListLinePolicy)
   end
 
+  def approve
+    @shopping_list = authorized_scope(ShoppingList.all, type: :active_record_relation, as: :read, with: ShoppingListPolicy).preload({home: :memberships}).find(params.expect(:id))
+    authorize! @shopping_list, to: :read?, with: ShoppingListPolicy
+    authorize! @shopping_list, to: :decide?, with: ShoppingListPolicy
+    @shopping_list.approve!
+    destination = ShoppingListPolicy.new(@shopping_list, user: current_account).apply(:read?) ? shopping_list_path(@shopping_list) : shopping_lists_path
+    redirect_to destination, status: :see_other,
+      success: t(".success")
+  rescue AASM::InvalidTransition
+    destination = ShoppingListPolicy.new(@shopping_list, user: current_account).apply(:read?) ? shopping_list_path(@shopping_list) : shopping_lists_path
+    redirect_to destination, alert: t(".refused"), status: :see_other
+  rescue ActiveRecord::RecordInvalid => error
+    redirect_to shopping_list_path(@shopping_list), alert: error.record.errors.full_messages.to_sentence, status: :see_other
+  end
+
   def destroy
     @shopping_list = authorized_scope(ShoppingList.all, type: :active_record_relation, as: :decide, with: ShoppingListPolicy).preload({home: :memberships}).find(params.expect(:id))
     authorize! @shopping_list, to: :decide?, with: ShoppingListPolicy

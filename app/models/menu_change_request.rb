@@ -11,6 +11,9 @@ class MenuChangeRequest < ApplicationRecord
     state :requested, initial: true
     state :approved
     state :rejected
+    event :approve do
+      transitions from: :requested, to: :approved, after: :apply_to_planned_meal
+    end
     event :reject do
       transitions from: :requested, to: :rejected, after: -> { self.decided_at = Time.current }
     end
@@ -27,27 +30,23 @@ class MenuChangeRequest < ApplicationRecord
   validates :reason, presence: true
   validate :proposes_a_recipe
 
-  def approve
-    Kernel.raise NotImplementedError,
-      "menu_change_request.status.approve is not written yet. README.md describes it; spec/models/menu_change_request_state_machine_spec.rb covers it and has a placeholder example for the rest."
-  end
-
-  def approve!
-    Kernel.raise NotImplementedError,
-      "menu_change_request.status.approve is not written yet. README.md describes it; spec/models/menu_change_request_state_machine_spec.rb covers it and has a placeholder example for the rest."
-  end
-
-  def may_approve?
-    Kernel.raise NotImplementedError,
-      "menu_change_request.status.approve is not written yet. README.md describes it; spec/models/menu_change_request_state_machine_spec.rb covers it and has a placeholder example for the rest."
-  end
-
   private
 
-  # The Plan leaves the Validation menu_change_request.proposes_a_recipe to you
-  # (/application/entities/11/validations/0 in .firstdraft/submitted-foundation-plan.json).
-  # Add an error when a record breaks it. Its spec belongs in spec/models/menu_change_request_spec.rb;
-  # README.md lists it under Behavior to write.
+  # Approving stamps the decision and replaces this home's planned meal recipes with the proposed ones.
+  # AASM runs this inside the event's transaction (requires_lock reloads and locks the request first),
+  # so a refused meal update rolls the status back too. The standard menu cycle and other homes'
+  # weekly menus are separate records and stay unchanged.
+  def apply_to_planned_meal
+    self.decided_at = Time.current
+    planned_meal.main_recipe = proposed_main_recipe if proposed_main_recipe
+    planned_meal.alternative_recipe = proposed_alternative_recipe if proposed_alternative_recipe
+    planned_meal.save!
+  end
+
+  # A request proposes a main recipe, an alternative recipe, or both.
   def proposes_a_recipe
+    return if proposed_main_recipe || proposed_alternative_recipe
+
+    errors.add(:proposed_main_recipe, :no_recipe_proposed)
   end
 end

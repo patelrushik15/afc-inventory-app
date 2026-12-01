@@ -1,0 +1,13 @@
+---
+en:
+  activerecord:
+    errors:
+      models:
+        menu_change_request:
+          attributes:
+            proposed_main_recipe:
+              no_recipe_proposed: or proposed alternative recipe must be chosen
+        inventory_log:
+          attributes:
+            quantity:
+              more_than_on_hand: is more than the %{on_hand} on hand

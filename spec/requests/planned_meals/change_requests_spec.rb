@@ -37,7 +37,9 @@ RSpec.describe "Planned meal change requests", type: :request do
     parent_record = create(:planned_meal, weekly_menu: related_weekly_menu)
     post "/login", params: {email: user.email, password: "a sufficiently long password"}
     expect(response).to have_http_status(:redirect)
-    submitted_values = {proposed_main_recipe_id: nil, proposed_alternative_recipe_id: nil, reason: "reason"}
+    # menu_change_request.proposes_a_recipe needs a proposed recipe the account may read.
+    proposed_main_recipe = create(:recipe, created_by: user)
+    submitted_values = {proposed_main_recipe_id: proposed_main_recipe.id, proposed_alternative_recipe_id: nil, reason: "reason"}
     other_parent = create(:planned_meal)
     other_user = create(:user)
     existing_ids = MenuChangeRequest.pluck(:id)

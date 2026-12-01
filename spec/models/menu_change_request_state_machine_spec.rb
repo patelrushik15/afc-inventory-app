@@ -121,13 +121,70 @@ RSpec.describe MenuChangeRequest, type: :model do
     expect(record.decided_at).to eq(effect_before)
   end
 
-  it "approve does what menu_change_request.status.approve describes" do
-    raise NotImplementedError,
-      "menu_change_request.status.approve is not written yet. Replace this example with one that checks that approve! does what its owner description says: Also apply the change to this home's planned meal only: replace its main recipe with the proposed main recipe and/or its alternative recipe with the proposed alternative recipe, in the same transaction. The standard menu cycle and other homes' weeks stay unchanged."
+  it "approve replaces the planned meal's main recipe and keeps its alternative" do
+    owner = create(:user)
+    pasta_bake = create(:recipe, name: "Cheesy pasta bake", created_by: owner)
+    turkey_chili = create(:recipe, name: "Turkey chili", created_by: owner)
+    bean_rice_bowls = create(:recipe, name: "Black bean and rice bowls", created_by: owner)
+    standard_dinner = create(:standard_meal, day: "monday", meal: "dinner", main_recipe: turkey_chili, alternative_recipe: pasta_bake)
+    maple = create(:home, owner: owner)
+    birch = create(:home, owner: owner)
+    maple_dinner = create(:planned_meal, weekly_menu: create(:weekly_menu, home: maple), day: "monday", meal: "dinner", main_recipe: turkey_chili, alternative_recipe: pasta_bake)
+    birch_dinner = create(:planned_meal, weekly_menu: create(:weekly_menu, home: birch), day: "monday", meal: "dinner", main_recipe: turkey_chili, alternative_recipe: pasta_bake)
+    request = create(:menu_change_request, planned_meal: maple_dinner, proposed_main_recipe: bean_rice_bowls, proposed_alternative_recipe: nil)
+
+    request.approve!
+
+    expect(request.reload).to be_approved
+    expect(maple_dinner.reload).to have_attributes(main_recipe: bean_rice_bowls, alternative_recipe: pasta_bake)
+    expect(birch_dinner.reload).to have_attributes(main_recipe: turkey_chili, alternative_recipe: pasta_bake)
+    expect(standard_dinner.reload).to have_attributes(main_recipe: turkey_chili, alternative_recipe: pasta_bake)
   end
 
-  it "a caller fires menu_change_request.status.approve" do
-    raise NotImplementedError,
-      "What fires menu_change_request.status.approve is not written yet. No generated page, route, or action calls MenuChangeRequest#approve!. Write an example that checks that what you add moves status from requested to approved, here or in a request or system spec, then delete this placeholder."
+  it "approve replaces only the alternative recipe when only an alternative is proposed" do
+    planned_meal = create(:planned_meal)
+    main_recipe = planned_meal.main_recipe
+    veggie_scramble = create(:recipe, name: "Veggie scrambled eggs")
+    request = create(:menu_change_request, planned_meal: planned_meal, proposed_main_recipe: nil, proposed_alternative_recipe: veggie_scramble)
+
+    request.approve!
+
+    expect(planned_meal.reload).to have_attributes(main_recipe: main_recipe, alternative_recipe: veggie_scramble)
+  end
+
+  it "approve replaces both recipes when both are proposed" do
+    planned_meal = create(:planned_meal)
+    new_main = create(:recipe)
+    new_alternative = create(:recipe)
+    request = create(:menu_change_request, planned_meal: planned_meal, proposed_main_recipe: new_main, proposed_alternative_recipe: new_alternative)
+
+    request.approve!
+
+    expect(planned_meal.reload).to have_attributes(main_recipe: new_main, alternative_recipe: new_alternative)
+  end
+
+  it "approve leaves the request requested when the planned meal cannot be saved" do
+    planned_meal = create(:planned_meal)
+    original_main = planned_meal.main_recipe
+    request = create(:menu_change_request, planned_meal: planned_meal)
+    allow(request).to receive(:planned_meal).and_return(planned_meal)
+    allow(planned_meal).to receive(:save!).and_raise(ActiveRecord::RecordInvalid.new(planned_meal))
+
+    expect { request.approve! }.to raise_error(ActiveRecord::RecordInvalid)
+
+    expect(request.reload).to be_requested
+    expect(request.decided_at).to be_nil
+    expect(planned_meal.reload.main_recipe).to eq(original_main)
+  end
+
+  it "reject leaves the planned meal unchanged" do
+    planned_meal = create(:planned_meal)
+    original_main = planned_meal.main_recipe
+    original_alternative = planned_meal.alternative_recipe
+    request = create(:menu_change_request, planned_meal: planned_meal, proposed_alternative_recipe: create(:recipe))
+
+    request.reject!
+
+    expect(planned_meal.reload).to have_attributes(main_recipe: original_main, alternative_recipe: original_alternative)
   end
 end

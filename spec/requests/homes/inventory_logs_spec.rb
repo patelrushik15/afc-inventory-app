@@ -103,4 +103,57 @@ RSpec.describe "Home usage and receipts", type: :request do
     get new_home_inventory_log_supply_item_options_path(parent_record), params: {q: ""}
     expect(response).to have_http_status(:not_found)
   end
+
+  def sign_in(user)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+  end
+
+  it "create of a used log lowers the home's on hand" do
+    home = create(:home)
+    caregiver = create(:membership, home: home, role: "caregiver").user
+    oats = create(:supply_item, owner: home.owner, name: "Rolled oats")
+    stock_level = create(:stock_level, home: home, supply_item: oats, on_hand: 3)
+    sign_in(caregiver)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: oats.id, kind: "used", quantity: "1.5", logged_on: "2026-12-07"}}
+    }.to change(InventoryLog, :count).by(1)
+    expect(response).to redirect_to(home_inventory_logs_path(home))
+    expect(stock_level.reload.on_hand).to eq(BigDecimal("1.5"))
+  end
+
+  it "create of a received log raises the home's on hand" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    milk = create(:supply_item, owner: user, name: "Whole milk")
+    stock_level = create(:stock_level, home: home, supply_item: milk, on_hand: 1)
+    sign_in(user)
+    post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: milk.id, kind: "received", quantity: "2", cost: "7.98", logged_on: "2026-11-25"}}
+    expect(response).to redirect_to(home_inventory_logs_path(home))
+    expect(stock_level.reload.on_hand).to eq(3)
+  end
+
+  it "create of a received log for an item with no stock level creates one" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    waffles = create(:supply_item, owner: user, name: "Frozen whole grain waffles")
+    sign_in(user)
+    post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: waffles.id, kind: "received", quantity: "1", logged_on: "2026-12-07"}}
+    expect(response).to redirect_to(home_inventory_logs_path(home))
+    expect(StockLevel.find_by!(home: home, supply_item: waffles)).to have_attributes(on_hand: 1, buffer_quantity: 0, pack_size: 1)
+  end
+
+  it "create refuses a used log larger than on hand with an error on quantity" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    oats = create(:supply_item, owner: user, name: "Rolled oats")
+    stock_level = create(:stock_level, home: home, supply_item: oats, on_hand: 3)
+    sign_in(user)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: oats.id, kind: "used", quantity: "4", logged_on: "2026-12-07"}}
+    }.not_to change(InventoryLog, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.parsed_body.text).to include("Quantity is more than the 3 on hand")
+    expect(stock_level.reload.on_hand).to eq(3)
+  end
 end

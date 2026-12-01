@@ -34,7 +34,21 @@ RSpec.describe MenuChangeRequest, type: :model do
   end
 
   it "enforces menu_change_request.proposes_a_recipe" do
-    raise NotImplementedError,
-      "menu_change_request.proposes_a_recipe is not written yet. Its owner description says what it enforces: A request proposes a main recipe, an alternative recipe, or both; with neither, add an error on the proposed main recipe. Replace this example with one that builds a record the rule rejects and expects its error."
+    record = build(:menu_change_request, proposed_main_recipe: nil, proposed_alternative_recipe: nil)
+    record.validate
+
+    expect(record.errors.details[:proposed_main_recipe]).to include(error: :no_recipe_proposed)
+  end
+
+  it "accepts a request that proposes only an alternative recipe" do
+    record = build(:menu_change_request, proposed_main_recipe: nil, proposed_alternative_recipe: build(:recipe))
+
+    expect(record).to be_valid
+  end
+
+  it "accepts a request that proposes both recipes" do
+    record = build(:menu_change_request, proposed_alternative_recipe: build(:recipe))
+
+    expect(record).to be_valid
   end
 end

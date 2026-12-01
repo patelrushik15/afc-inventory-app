@@ -193,4 +193,72 @@ RSpec.describe "InventoryLog", type: :request do
     }.not_to change { InventoryLog.exists?(record.id) }
     expect(response).to have_http_status(:not_found)
   end
+
+  it "update by the Owner adjusts on hand by the difference" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    oats = create(:supply_item, owner: user)
+    stock_level = create(:stock_level, home: home, supply_item: oats, on_hand: 3)
+    record = create(:inventory_log, home: home, supply_item: oats, kind: "used", quantity: 1)
+    expect(stock_level.reload.on_hand).to eq(2)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    patch inventory_log_path(record), params: {inventory_log: {quantity: "1.5"}}
+    expect(response).to redirect_to(inventory_log_path(record))
+    expect(stock_level.reload.on_hand).to eq(BigDecimal("1.5"))
+  end
+
+  it "update refuses a used quantity larger than on hand" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    oats = create(:supply_item, owner: user)
+    stock_level = create(:stock_level, home: home, supply_item: oats, on_hand: 3)
+    record = create(:inventory_log, home: home, supply_item: oats, kind: "used", quantity: 1)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    patch inventory_log_path(record), params: {inventory_log: {quantity: "5"}}
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(record.reload.quantity).to eq(1)
+    expect(stock_level.reload.on_hand).to eq(2)
+  end
+
+  it "update by a staff member is refused and leaves on hand unchanged" do
+    home = create(:home)
+    house_manager = create(:membership, home: home, role: "house_manager").user
+    stock_level = create(:stock_level, home: home, on_hand: 3)
+    record = create(:inventory_log, home: home, supply_item: stock_level.supply_item, kind: "used", quantity: 1)
+    post "/login", params: {email: house_manager.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    patch inventory_log_path(record), params: {inventory_log: {quantity: "2"}}
+    expect(response).to have_http_status(:not_found)
+    expect(stock_level.reload.on_hand).to eq(2)
+  end
+
+  it "destroy by the Owner reverses the log's effect on hand" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    stock_level = create(:stock_level, home: home, on_hand: 3)
+    record = create(:inventory_log, home: home, supply_item: stock_level.supply_item, kind: "used", quantity: "1.5")
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    delete inventory_log_path(record)
+    expect(response).to redirect_to(inventory_logs_path)
+    expect(stock_level.reload.on_hand).to eq(3)
+  end
+
+  it "destroy refuses a received log whose quantity has since been used" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    stock_level = create(:stock_level, home: home, on_hand: 0)
+    record = create(:inventory_log, home: home, supply_item: stock_level.supply_item, kind: "received", quantity: 2)
+    create(:inventory_log, home: home, supply_item: stock_level.supply_item, kind: "used", quantity: "1.5")
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    expect {
+      delete inventory_log_path(record)
+    }.not_to change(InventoryLog, :count)
+    expect(response).to redirect_to(inventory_log_path(record))
+    expect(flash[:alert]).to include("Quantity is more than the 0.5 on hand")
+    expect(stock_level.reload.on_hand).to eq(BigDecimal("0.5"))
+  end
 end

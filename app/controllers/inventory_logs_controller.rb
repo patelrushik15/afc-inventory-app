@@ -36,6 +36,8 @@ class InventoryLogsController < ApplicationController
     @inventory_log.destroy!
     redirect_to inventory_logs_path, status: :see_other,
       success: t(".success")
+  rescue ActiveRecord::RecordNotDestroyed => error
+    redirect_to inventory_log_path(@inventory_log), alert: error.record.errors.full_messages.to_sentence, status: :see_other
   end
 
   private

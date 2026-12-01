@@ -68,7 +68,21 @@ RSpec.describe StockLevel, type: :model do
   end
 
   it "selects the records that stock_level.low_stock describes" do
-    raise NotImplementedError,
-      "stock_level.low_stock is not written yet. Replace this example with one that has a record the scope includes and a record it excludes."
+    below = create(:stock_level, on_hand: BigDecimal(1), buffer_quantity: BigDecimal(2))
+    at_buffer = create(:stock_level, on_hand: BigDecimal(1), buffer_quantity: BigDecimal(1))
+    above = create(:stock_level, on_hand: BigDecimal("1.01"), buffer_quantity: BigDecimal(1))
+
+    expect(described_class.low_stock).to contain_exactly(below, at_buffer)
+    expect([below, at_buffer, above].map(&:low_stock?)).to eq([true, true, false])
+    expect(described_class.where(id: above.id).low_stock).to be_empty
+  end
+
+  it "lists a home's low stock levels only" do
+    home = create(:home)
+    low = create(:stock_level, home: home, on_hand: BigDecimal(0), buffer_quantity: BigDecimal(1))
+    create(:stock_level, home: home, on_hand: BigDecimal(8), buffer_quantity: BigDecimal(6))
+    create(:stock_level, on_hand: BigDecimal(0), buffer_quantity: BigDecimal(1))
+
+    expect(home.low_stock_levels).to contain_exactly(low)
   end
 end

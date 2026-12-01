@@ -16,6 +16,21 @@ class MenuChangeRequestsController < ApplicationController
     authorize! @menu_change_request, to: :read?, with: MenuChangeRequestPolicy
   end
 
+  def approve
+    @menu_change_request = authorized_scope(MenuChangeRequest.all, type: :active_record_relation, as: :read, with: MenuChangeRequestPolicy).preload({planned_meal: {weekly_menu: {home: :memberships}}}).find(params.expect(:id))
+    authorize! @menu_change_request, to: :read?, with: MenuChangeRequestPolicy
+    authorize! @menu_change_request, to: :decide?, with: MenuChangeRequestPolicy
+    @menu_change_request.approve!
+    destination = MenuChangeRequestPolicy.new(@menu_change_request, user: current_account).apply(:read?) ? menu_change_request_path(@menu_change_request) : menu_change_requests_path
+    redirect_to destination, status: :see_other,
+      success: t(".success")
+  rescue AASM::InvalidTransition
+    destination = MenuChangeRequestPolicy.new(@menu_change_request, user: current_account).apply(:read?) ? menu_change_request_path(@menu_change_request) : menu_change_requests_path
+    redirect_to destination, alert: t(".refused"), status: :see_other
+  rescue ActiveRecord::RecordInvalid => error
+    redirect_to menu_change_request_path(@menu_change_request), alert: error.record.errors.full_messages.to_sentence, status: :see_other
+  end
+
   def reject
     @menu_change_request = authorized_scope(MenuChangeRequest.all, type: :active_record_relation, as: :read, with: MenuChangeRequestPolicy).preload({planned_meal: {weekly_menu: {home: :memberships}}}).find(params.expect(:id))
     authorize! @menu_change_request, to: :read?, with: MenuChangeRequestPolicy

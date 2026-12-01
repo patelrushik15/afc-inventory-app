@@ -37,6 +37,35 @@
       <% end %>
     </section>
   </section>
+  <section class="card scaffold-card" aria-labelledby="low-stock-levels-collection">
+    <header>
+      <h2 id="low-stock-levels-collection"><%= Home.human_attribute_name(:low_stock_levels) %></h2>
+    </header>
+    <section class="record-list-body">
+      <% if @low_stock_levels.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:low_stock_levels) %>">
+          <%= render partial: "homes/stock_levels/low_stock_level", collection: @low_stock_levels, as: :stock_level,
+            locals: {dom_prefix: dom_id(@home, :low_stock_levels)} %>
+          <% if @low_stock_levels_pagy.next %>
+            <li>
+              <%= link_to home_stock_levels_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".low_stock.view_all") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".low_stock.empty") %></p>
+      <% end %>
+    </section>
+  </section>
   <section class="card scaffold-card" aria-labelledby="census-entries-collection">
     <header>
       <h2 id="census-entries-collection"><%= Home.human_attribute_name(:census_entries) %></h2>

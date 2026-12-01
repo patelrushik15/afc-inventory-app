@@ -6,6 +6,10 @@
     <div class="record-toolbar">
       <div class="content-actions">
         <%= render "shared/ui/back", url: menu_change_requests_path, label: t(".back") %>
+        <% if menu_change_request.may_approve? && allowed_to?(:decide?, menu_change_request, with: MenuChangeRequestPolicy) %>
+          <%= button_to t(".events.approve"), approve_menu_change_request_path(menu_change_request),
+            method: :patch, class: "btn" %>
+        <% end %>
         <% if menu_change_request.may_reject? && allowed_to?(:decide?, menu_change_request, with: MenuChangeRequestPolicy) %>
           <%= button_to t(".events.reject"), reject_menu_change_request_path(menu_change_request),
             method: :patch, class: "btn" %>

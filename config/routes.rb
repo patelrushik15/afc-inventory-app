@@ -67,6 +67,7 @@ Rails.application.routes.draw do
   end
   resources :menu_change_requests, only: %i[index show] do
     member do
+      patch :approve
       patch :reject
     end
   end
@@ -74,6 +75,9 @@ Rails.application.routes.draw do
   resources :stock_levels, only: %i[index show edit update destroy]
   resources :inventory_logs, only: %i[index show edit update destroy]
   resources :shopping_lists, only: %i[index show destroy] do
+    member do
+      patch :approve
+    end
     resources :lines, only: %i[index new create], module: :shopping_lists
   end
   resources :purchase_orders, only: %i[index show edit update] do

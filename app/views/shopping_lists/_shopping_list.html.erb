@@ -6,6 +6,10 @@
     <div class="record-toolbar">
       <div class="content-actions">
         <%= render "shared/ui/back", url: shopping_lists_path, label: t(".back") %>
+        <% if shopping_list.may_approve? && allowed_to?(:decide?, shopping_list, with: ShoppingListPolicy) %>
+          <%= button_to t(".events.approve"), approve_shopping_list_path(shopping_list),
+            method: :patch, class: "btn" %>
+        <% end %>
 
         <% if allowed_to?(:decide?, shopping_list, with: ShoppingListPolicy) %>
           <%= render "shared/ui/destroy", url: shopping_list_path(shopping_list),

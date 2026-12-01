@@ -61,6 +61,8 @@ RAILS_ENV=development bin/rails db:seed
 ```
 
 Keep these samples in the development seed file; ordinary production seeding does not load them.
+Saving an inventory log normally moves its home's on-hand count, but the seeded stock levels hold authored counts
+that already reflect the seeded logs, so the seed file saves those logs with `skip_on_hand_adjustment`.
 Ordinary samples match their generated attribute values. If you edit those values, rerunning seeds can recreate
 the original sample instead of updating your edited record.
 
@@ -237,68 +239,14 @@ a spec may change.
 First Draft did not generate the items below, or generated only part of each, and no spec covers them yet. Each
 entry names the file where the item belongs and its place in the Plan, and says what is missing.
 
-- **`home.low_stock_levels`** (`app/controllers/homes_controller.rb`) at `/application/entities/1/scaffold/show/projection/3` in `.firstdraft/submitted-foundation-plan.json`: The selected Association is not target-admitted here. This authored Scaffold meaning is omitted from generated Rails.
-
 - **`planned_meal.meal_service.create_form`** (`app/controllers/planned_meals_controller.rb`) at `/application/entities/9/scaffold/show/projection/6/create_form` in `.firstdraft/submitted-foundation-plan.json`: Associated create requires an admitted direct collection Association. This authored Scaffold meaning is omitted from generated Rails.
 
 - **`meal_service.scaffold.create`** (`app/controllers/meal_services_controller.rb`) at `/application/entities/10/scaffold/create` in `.firstdraft/submitted-foundation-plan.json`: The create definition has no selected route or associated-form consumer. This authored Scaffold meaning is omitted from generated Rails.
-
-Each scope below raises `NotImplementedError` until you write it, so every page that calls it raises too and the
-specs that request those pages fail. `NotImplementedError` is a `ScriptError`, not a `StandardError`, so
-`rescue => error` does not catch it, and in production every request that reaches one answers 500.
-
-- **`StockLevel.low_stock`** (`app/models/stock_level.rb`) returns the records that the Predicate `stock_level.low_stock` at `/application/entities/13/predicates/0` in `.firstdraft/submitted-foundation-plan.json` selects. No page calls it yet. `spec/models/stock_level_spec.rb` has a placeholder example for it.
-
-No generated page, route, or action fires the events below, so a record changes state through one only when code
-you add calls it. Some events belong to a button, with its route and controller action, and some to a job or another
-caller. Each event's State Machine spec has a placeholder example that raises `NotImplementedError` until you write
-a real example of what you add and delete the placeholder.
-
-- **`MenuChangeRequest#approve!`** (`app/controllers/menu_change_requests_controller.rb`) moves `status` from `requested` to `approved`, as the transition `menu_change_request.status.approve` at `/application/entities/11/fields/1/settings/transitions/0` in `.firstdraft/submitted-foundation-plan.json` says, but no generated page, route, or action calls it. The event itself raises until you write it, as its entry under Rules says. The Plan says an Account that `menu_change_request.house_manager_decides` allows on the record may fire it, but First Draft generates a button only for an event it wrote. Add the code that calls it: a button with its route and controller action, or another caller such as a job. `spec/models/menu_change_request_state_machine_spec.rb` has a placeholder example for it.
-
-- **`ShoppingList#approve!`** (`app/controllers/shopping_lists_controller.rb`) moves `status` from `draft` to `approved`, as the transition `shopping_list.status.approve` at `/application/entities/15/fields/1/settings/transitions/0` in `.firstdraft/submitted-foundation-plan.json` says, but no generated page, route, or action calls it. The event itself raises until you write it, as its entry under Rules says. The Plan says an Account that `shopping_list.house_manager_approves` allows on the record may fire it, but First Draft generates a button only for an event it wrote. Add the code that calls it: a button with its route and controller action, or another caller such as a job. `spec/models/shopping_list_state_machine_spec.rb` has a placeholder example for it.
-
-### Rules
-
-Each Validation below is declared with `validate` and an empty private method in its model, so records it should
-reject still save. Rails calls the method on every validation, so it never raises. Add the error in that method, or
-replace the declaration with the Rails validator that expresses the rule; its spec expects the error kind that
-validator adds, such as `:taken` or `:greater_than`. A spec that names its Validation fails with an ordinary
-expectation error until the rule is written; where First Draft could not build a record the rule rejects, that spec
-is a placeholder.
-
-- **`MenuChangeRequest#proposes_a_recipe`** (`app/models/menu_change_request.rb`) enforces the Validation `menu_change_request.proposes_a_recipe` at `/application/entities/11/validations/0` in `.firstdraft/submitted-foundation-plan.json`. Its `owner` description says what it enforces: A request proposes a main recipe, an alternative recipe, or both; with neither, add an error on the proposed main recipe. Until then the model accepts records it should reject. `spec/models/menu_change_request_spec.rb` has a placeholder example for it.
-
-Each event below raises `NotImplementedError` until you write it, and so do its non-bang form and `may_` predicate.
-A details page has a button only for an event First Draft wrote, so no generated page fires one of these, and only
-its State Machine examples fail. Development seeds and spec setup never
-fire one: a development record whose state needs one is left out of `db/seeds/development.rb`, and an example whose
-setup needs one is listed under Test coverage to complete.
-
-- **`MenuChangeRequest#approve!`** (`app/models/menu_change_request.rb`) moves `status` from `requested` to `approved` and sets `decided_at` to the current time, as the transition `menu_change_request.status.approve` at `/application/entities/11/fields/1/settings/transitions/0` in `.firstdraft/submitted-foundation-plan.json` says. Its `owner` description says the rest: Also apply the change to this home's planned meal only: replace its main recipe with the proposed main recipe and/or its alternative recipe with the proposed alternative recipe, in the same transaction. The standard menu cycle and other homes' weeks stay unchanged. Until then, `approve!`, `approve`, and `may_approve?` raise. Add `event :approve` to the `aasm :status` block and delete the three stub methods below it. `spec/models/menu_change_request_state_machine_spec.rb` covers it and has a placeholder example for the rest.
-
-- **`ShoppingList#approve!`** (`app/models/shopping_list.rb`) moves `status` from `draft` to `approved` and sets `approved_at` to the current time, as the transition `shopping_list.status.approve` at `/application/entities/15/fields/1/settings/transitions/0` in `.firstdraft/submitted-foundation-plan.json` says. Its `owner` description says the rest: Also creates the home's pending order for this list, in the same transaction. Until then, `approve!`, `approve`, and `may_approve?` raise. Add `event :approve` to the `aasm :status` block and delete the three stub methods below it. `spec/models/shopping_list_state_machine_spec.rb` covers it and has a placeholder example for the rest.
 
 ### Data
 
 First Draft did not generate the items below, or generated only part of each, and no spec covers them yet. Each
 entry names the file where the item belongs and its place in the Plan, and says what is missing.
-
-- **`menu_change_request.softer_tuesday`** (`db/seeds/development.rb`) at `/application/development_data/59` in `.firstdraft/submitted-foundation-plan.json`: Required Field menu_change_request.status has no target-compatible seed value. The generated development seed omits this record and dependent links.
-
-- **`menu_change_request.softer_tuesday`** (`db/seeds/development.rb`) at `/application/development_data/59/fields/1/value` in `.firstdraft/submitted-foundation-plan.json`: Reaching the authored State Machine value fires menu_change_request.status.approve, which First Draft did not write. The generated development seed omits this Field value.
-
-- **`shopping_list.maple_nov_30`** (`db/seeds/development.rb`) at `/application/development_data/88`, **`shopping_list.birch_dec_7`** (`db/seeds/development.rb`) at `/application/development_data/92`, and **`shopping_list.maple_nov_23`** (`db/seeds/development.rb`) at `/application/development_data/97` in `.firstdraft/submitted-foundation-plan.json`: Required Field shopping_list.status has no target-compatible seed value. The generated development seed omits this record and dependent links.
-
-- **`shopping_list.maple_nov_30`** (`db/seeds/development.rb`) at `/application/development_data/88/fields/1/value`, **`shopping_list.birch_dec_7`** (`db/seeds/development.rb`) at `/application/development_data/92/fields/1/value`, and **`shopping_list.maple_nov_23`** (`db/seeds/development.rb`) at `/application/development_data/97/fields/1/value` in `.firstdraft/submitted-foundation-plan.json`: Reaching the authored State Machine value fires shopping_list.status.approve, which First Draft did not write. The generated development seed omits this Field value.
-
-- **`shopping_list_line.nov_30_eggs`** (`db/seeds/development.rb`) at `/application/development_data/89`, **`shopping_list_line.birch_soap`** (`db/seeds/development.rb`) at `/application/development_data/93`, and **`shopping_list_line.birch_rice`** (`db/seeds/development.rb`) at `/application/development_data/94` in `.firstdraft/submitted-foundation-plan.json`: Required Reference shopping_list_line.shopping_list has no available seed target. The generated development seed omits this record and dependent links.
-
-- **`shopping_list_line.nov_30_eggs`** (`db/seeds/development.rb`) at `/application/development_data/89/references/0/value`, **`purchase_order.maple_nov_30`** (`db/seeds/development.rb`) at `/application/development_data/90/references/1/value`, **`inventory_log.nov_30_eggs_received`** (`db/seeds/development.rb`) at `/application/development_data/91/references/3/value`, **`shopping_list_line.birch_soap`** (`db/seeds/development.rb`) at `/application/development_data/93/references/0/value`, **`shopping_list_line.birch_rice`** (`db/seeds/development.rb`) at `/application/development_data/94/references/0/value`, **`purchase_order.birch_dec_7`** (`db/seeds/development.rb`) at `/application/development_data/95/references/1/value`, **`inventory_log.birch_rice_received`** (`db/seeds/development.rb`) at `/application/development_data/96/references/3/value`, and **`purchase_order.maple_nov_23`** (`db/seeds/development.rb`) at `/application/development_data/98/references/1/value` in `.firstdraft/submitted-foundation-plan.json`: The referenced seeded record is omitted from generated seeds. The generated development seed omits this Reference value.
-
-- **`purchase_order.maple_nov_30`** (`db/seeds/development.rb`) at `/application/development_data/90`, **`purchase_order.birch_dec_7`** (`db/seeds/development.rb`) at `/application/development_data/95`, and **`purchase_order.maple_nov_23`** (`db/seeds/development.rb`) at `/application/development_data/98` in `.firstdraft/submitted-foundation-plan.json`: Required Reference purchase_order.shopping_list has no available seed target. The generated development seed omits this record and dependent links.
-
-- **`home.low_stock_levels`** (`app/models/home.rb`) at `/application/entities/1/associations/3` in `.firstdraft/submitted-foundation-plan.json`: A predicated Association requires an admitted Predicate scope on its result Entity. The Association declaration is omitted.
 
 - **`inventory_log.cost`** (`app/models/inventory_log.rb`) at `/application/entities/14/fields/2` in `.firstdraft/submitted-foundation-plan.json`: The Field is stored as a decimal with two decimal places, but currency-aware arithmetic, allocation, and rounding are not generated. Amounts are entered, stored, and displayed; splitting, rounding, and currency handling remain work after compilation.
 

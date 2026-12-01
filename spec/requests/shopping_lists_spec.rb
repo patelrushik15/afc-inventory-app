@@ -102,4 +102,84 @@ RSpec.describe "ShoppingList", type: :request do
     }.not_to change { ShoppingList.exists?(record.id) }
     expect(response).to have_http_status(:not_found)
   end
+
+  def sign_in(user)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+  end
+
+  it "approve moves status from draft to approved and creates the home's pending order" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    record = create(:shopping_list, home: home)
+    sign_in(user)
+    expect {
+      patch approve_shopping_list_path(record)
+    }.to change(PurchaseOrder, :count).by(1)
+    expect(response).to redirect_to(shopping_list_path(record))
+    expect(response).to have_http_status(:see_other)
+    expect(flash[:success]).to be_present
+    expect(record.reload.status).to eq("approved")
+    expect(record.approved_at).to be_present
+    expect(record.purchase_order).to have_attributes(home: home, status: "pending")
+    follow_redirect!
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.css("a[href='#{purchase_order_path(record.purchase_order)}']")).to be_present
+  end
+
+  it "approve is allowed to the home's House Manager" do
+    home = create(:home)
+    house_manager = create(:membership, home: home, role: "house_manager").user
+    record = create(:shopping_list, home: home)
+    sign_in(house_manager)
+    get shopping_list_path(record)
+    expect(response.parsed_body.css("form[action='#{approve_shopping_list_path(record)}']")).to be_present
+    patch approve_shopping_list_path(record)
+    expect(response).to have_http_status(:see_other)
+    expect(record.reload.status).to eq("approved")
+  end
+
+  it "approve refuses a caregiver of the home and hides the button" do
+    home = create(:home)
+    caregiver = create(:membership, home: home, role: "caregiver").user
+    record = create(:shopping_list, home: home)
+    sign_in(caregiver)
+    get shopping_list_path(record)
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.css("form[action='#{approve_shopping_list_path(record)}']")).to be_empty
+    expect {
+      patch approve_shopping_list_path(record)
+    }.not_to change(PurchaseOrder, :count)
+    expect(response).to have_http_status(:forbidden)
+    expect(record.reload.status).to eq("draft")
+  end
+
+  it "approve refuses another account" do
+    record = create(:shopping_list)
+    sign_in(create(:user))
+    patch approve_shopping_list_path(record)
+    expect(response).to have_http_status(:not_found)
+    expect(record.reload.status).to eq("draft")
+  end
+
+  it "approve sends a guest to sign in" do
+    record = create(:shopping_list)
+    patch approve_shopping_list_path(record)
+    expect(response).to redirect_to("/login")
+    expect(record.reload.status).to eq("draft")
+  end
+
+  it "approve refuses status approved without a second order" do
+    user = create(:user)
+    record = create(:shopping_list, home: create(:home, owner: user))
+    record.approve!
+    sign_in(user)
+    get shopping_list_path(record)
+    expect(response.parsed_body.css("form[action='#{approve_shopping_list_path(record)}']")).to be_empty
+    expect {
+      patch approve_shopping_list_path(record)
+    }.not_to change(PurchaseOrder, :count)
+    expect(response).to redirect_to(shopping_list_path(record))
+    expect(flash[:alert]).to be_present
+  end
 end

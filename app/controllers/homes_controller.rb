@@ -18,6 +18,7 @@ class HomesController < ApplicationController
     @home = authorized_scope(Home.all, type: :active_record_relation, as: :read, with: HomePolicy).preload(:memberships, :owner).find(params.expect(:id))
     authorize! @home, to: :read?, with: HomePolicy
     @weekly_menus_pagy, @weekly_menus = pagy(:countless, authorized_scope(@home.weekly_menus, type: :active_record_relation, as: :read, with: WeeklyMenuPolicy).newest_first, page: 1, limit: 5)
+    @low_stock_levels_pagy, @low_stock_levels = pagy(:countless, authorized_scope(@home.low_stock_levels, type: :active_record_relation, as: :read, with: StockLevelPolicy).order(:id).preload({supply_item: {owner: {owned_homes: :memberships}}}), page: 1, limit: 5)
     @census_entries_pagy, @census_entries = pagy(:countless, authorized_scope(@home.census_entries, type: :active_record_relation, as: :read, with: CensusEntryPolicy).newest_first, page: 1, limit: 5)
     @stock_levels_pagy, @stock_levels = pagy(:countless, authorized_scope(@home.stock_levels, type: :active_record_relation, as: :read, with: StockLevelPolicy).order(:id).preload({supply_item: {owner: {owned_homes: :memberships}}}), page: 1, limit: 5)
     @inventory_logs_pagy, @inventory_logs = pagy(:countless, authorized_scope(@home.inventory_logs, type: :active_record_relation, as: :read, with: InventoryLogPolicy).newest_first.preload({supply_item: {owner: {owned_homes: :memberships}}}), page: 1, limit: 5)

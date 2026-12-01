@@ -221,4 +221,43 @@ RSpec.describe "Home", type: :request do
     }.not_to change { Home.exists?(record.id) }
     expect(response).to have_http_status(:not_found)
   end
+
+  it "show lists the home's low stock items" do
+    user = create(:user)
+    record = create(:home, owner: user)
+    milk = create(:stock_level, home: record, supply_item: create(:supply_item, owner: user, name: "Whole milk"), on_hand: 1, buffer_quantity: 1)
+    turkey = create(:stock_level, home: record, supply_item: create(:supply_item, owner: user, name: "Frozen ground turkey"), on_hand: 1, buffer_quantity: 2)
+    towels = create(:stock_level, home: record, supply_item: create(:supply_item, owner: user, name: "Paper towels"), on_hand: 8, buffer_quantity: 6)
+    other_home_soap = create(:stock_level, supply_item: create(:supply_item, name: "Dish soap"), on_hand: 0, buffer_quantity: 1)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    get home_path(record)
+    expect(response).to have_http_status(:ok)
+    low_stock = response.parsed_body.css("[aria-labelledby='low-stock-levels-collection']")
+    expect(low_stock.css("[id]").pluck("id")).to include(dom_id(milk, dom_id(record, :low_stock_levels)), dom_id(turkey, dom_id(record, :low_stock_levels)))
+    expect(low_stock.css("[id]").pluck("id")).not_to include(dom_id(towels, dom_id(record, :low_stock_levels)), dom_id(other_home_soap, dom_id(record, :low_stock_levels)))
+    expect(low_stock.text).to include("Whole milk", "Frozen ground turkey")
+    expect(low_stock.text).not_to include("Paper towels", "Dish soap")
+  end
+
+  it "show lists low stock to a staff member of the home" do
+    record = create(:home)
+    caregiver = create(:membership, home: record, role: "caregiver").user
+    create(:stock_level, home: record, supply_item: create(:supply_item, owner: record.owner, name: "Laundry detergent"), on_hand: 1, buffer_quantity: 1)
+    post "/login", params: {email: caregiver.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    get home_path(record)
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.css("[aria-labelledby='low-stock-levels-collection']").text).to include("Laundry detergent")
+  end
+
+  it "show says when nothing is low" do
+    user = create(:user)
+    record = create(:home, owner: user)
+    create(:stock_level, home: record, on_hand: 5, buffer_quantity: 1)
+    post "/login", params: {email: user.email, password: "a sufficiently long password"}
+    expect(response).to have_http_status(:redirect)
+    get home_path(record)
+    expect(response.parsed_body.css("[aria-labelledby='low-stock-levels-collection']").text).to include(I18n.t("homes.show.low_stock.empty"))
+  end
 end

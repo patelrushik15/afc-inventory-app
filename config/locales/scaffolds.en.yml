@@ -33,6 +33,7 @@ en:
         weekly_menus: Weekly menus
         census_entries: Census
         stock_levels: Stock and ordering rules
+        low_stock_levels: Low stock
         inventory_logs: Usage and receipts
         shopping_lists: Shopping lists
         recipes: Home recipe versions
@@ -317,6 +318,9 @@ en:
         empty: No %{collection} yet.
         view_more: View more…
         add: Add %{entity}
+      low_stock:
+        empty: Nothing is at or below its buffer.
+        view_all: View all stock
     home:
       back: All homes
       edit_action: Edit
@@ -342,6 +346,8 @@ en:
       success: Home “%{descriptor}” deleted.
     stock_levels:
       stock_level:
+        view: View
+      low_stock_level:
         view: View
       index:
         title: "%{collection} for %{parent}"
@@ -709,10 +715,15 @@ en:
     menu_change_request:
       back: All menu change requests
       events:
+        approve: Approve
         reject: Reject
     form:
       errors: Please correct the highlighted fields
       cancel: Cancel
+    approve:
+      success: Status changed to Approved. The planned meal now uses the proposed recipes.
+      refused: Approve is not available for this menu change request in its current
+        state.
     reject:
       success: Status changed to Rejected.
       refused: Reject is not available for this menu change request in its current
@@ -801,6 +812,8 @@ en:
         add: Add %{entity}
     shopping_list:
       back: All shopping lists
+      events:
+        approve: Approve
       delete_action: Delete
       delete_confirmation: Delete this Shopping list?
       delete_description: Deleting this shopping list also deletes its items to order.
@@ -810,6 +823,9 @@ en:
       cancel: Cancel
     destroy:
       success: Shopping list deleted.
+    approve:
+      success: Status changed to Approved. A pending order was created for this list.
+      refused: Approve is not available for this shopping list in its current state.
     lines:
       index:
         title: "%{collection} for %{parent}"
