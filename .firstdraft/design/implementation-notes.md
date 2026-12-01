@@ -13,6 +13,20 @@ resident records; the census is a head count.
 
 ## What is built otherwise
 
+### Progress log (after Compile)
+- Written (commit 9125bca): MenuChangeRequest#approve! and ShoppingList#approve! (creates the pending order) with
+  Approve buttons for House Manager/Owner; proposes_a_recipe; StockLevel.low_stock and the home Low stock section;
+  on-hand updates from inventory logs (Used lowers, Received raises and creates a stock level if missing, a result
+  below 0 is refused; Owner edit/delete adjusts by the difference); omitted development seeds fired through events
+  (seeded logs use `skip_on_hand_adjustment` so authored on-hand values are not double-counted).
+- Decision: deleting a Received log is refused when on hand would go below 0 (its stock was already used).
+- First Draft defects fixed in generated specs: recipes create examples signed in a user owning no home (403 under
+  the own-homes rule); planned_meals/change_requests create example proposed no recipe (contradicts
+  proposes_a_recipe). Test data fixed, assertions kept.
+- Remaining: the custom flows below (dashboard, Meal Served, weekly grid/print, standard-week copy, list generation
+  and optimizer, order receipt/split/cancel form, recipe import, reports, ordering rules, inventory grouping, staff,
+  screen integration).
+
 ### Home dashboard (custom page, `sketches/home.html`)
 Compose the generated Home details page into a dashboard for one home: today's meals (main and alternative) from the
 home's current weekly menu, low-stock items, items waiting for approval (menu change requests in Requested and draft
