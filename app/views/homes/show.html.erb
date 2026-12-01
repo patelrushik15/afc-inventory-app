@@ -2,6 +2,7 @@
 <% content_for :title, t(".title", descriptor: descriptor) %>
 
 <section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :dashboard %>
   <%= render "home", home: @home %>
   <div class="dashboard-head">
     <p class="text-sm text-muted-foreground">

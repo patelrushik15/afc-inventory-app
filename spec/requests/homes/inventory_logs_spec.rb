@@ -156,4 +156,90 @@ RSpec.describe "Home usage and receipts", type: :request do
     expect(response.parsed_body.text).to include("Quantity is more than the 3 on hand")
     expect(stock_level.reload.on_hand).to eq(3)
   end
+
+  it "new prefills the item and kind from an inventory row, from the home owner's catalog only" do
+    home = create(:home)
+    caregiver = create(:membership, home:, role: "caregiver").user
+    oats = create(:supply_item, owner: home.owner, name: "Rolled oats")
+    foreign = create(:supply_item, name: "Someone else's item")
+    sign_in(caregiver)
+
+    get new_home_inventory_log_path(home, kind: "received", supply_item_id: oats.id)
+    form = response.parsed_body
+    expect(form.at_css("select[name='inventory_log[kind]'] option[selected]")["value"]).to eq("received")
+    expect(form.at_css("select[name='inventory_log[supply_item_id]'] option[selected]").text).to eq("Rolled oats")
+
+    get new_home_inventory_log_path(home, kind: "used", supply_item_id: foreign.id)
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.at_css("select[name='inventory_log[supply_item_id]'] option[selected]")).to be_nil
+  end
+
+  it "create persists the submitted values" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    milk = create(:supply_item, owner: user, name: "Whole milk")
+    sign_in(user)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: milk.id, kind: "received", quantity: "2", cost: "7.98", logged_on: "2026-11-25", note: "Weekly delivery"}}
+    }.to change(InventoryLog, :count).by(1)
+    expect(InventoryLog.last).to have_attributes(home:, supply_item: milk, kind: "received", quantity: 2, cost: BigDecimal("7.98"),
+      logged_on: Date.new(2026, 11, 25), note: "Weekly delivery", logged_by: user)
+  end
+
+  it "create refuses a cost on a used log" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    oats = create(:supply_item, owner: user)
+    create(:stock_level, home:, supply_item: oats, on_hand: 3)
+    sign_in(user)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: oats.id, kind: "used", quantity: "1", cost: "2", logged_on: "2026-11-25"}}
+    }.not_to change(InventoryLog, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
+  it "create prevents a guest from accessing protected records" do
+    home = create(:home)
+    milk = create(:supply_item, owner: home.owner)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: milk.id, kind: "received", quantity: "2", cost: "7.98"}}
+    }.not_to change(InventoryLog, :count)
+    expect(response).to redirect_to("/login")
+  end
+
+  it "create prevents another account from accessing protected records" do
+    home = create(:home)
+    milk = create(:supply_item, owner: home.owner)
+    sign_in(create(:user))
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: milk.id, kind: "received", quantity: "2", cost: "7.98"}}
+    }.not_to change(InventoryLog, :count)
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "create rejects a missing supply_item without persisting changes" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    sign_in(user)
+    expect {
+      post home_inventory_logs_path(home), params: {inventory_log: {supply_item_id: "", kind: "received", quantity: "2", cost: "7.98"}}
+    }.not_to change(InventoryLog, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
+  it "index lists accessible records" do
+    user = create(:user)
+    home = create(:home, owner: user)
+    milk = create(:supply_item, owner: user, name: "Whole milk")
+    log = create(:inventory_log, home:, supply_item: milk, kind: "received", quantity: 2, logged_by: user)
+    other = create(:inventory_log, kind: "received", quantity: 1)
+    sign_in(user)
+    get home_inventory_logs_path(home)
+    expect(response).to have_http_status(:ok)
+    ids = response.parsed_body.css("li[id]").pluck("id").join(" ")
+    expect(ids).to include(log.id)
+    expect(ids).not_to include(other.id)
+    get home_path(home)
+    expect(response.parsed_body.text).to include("Whole milk")
+  end
 end

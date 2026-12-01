@@ -2,7 +2,8 @@
 <% collection_title = t(".title", collection: Home.human_attribute_name(:shopping_lists), parent: descriptor) %>
 <% content_for :title, collection_title %>
 
-<section class="page-section content-detail hotwire-native:py-6">
+<section class="page-section content-detail space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :shopping_lists %>
   <article class="card scaffold-card">
     <header class="record-header">
       <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>

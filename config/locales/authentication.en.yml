@@ -2,6 +2,7 @@ en:
   shared:
     main_navigation:
       label: "Primary navigation"
+      homes: "Your homes"
       sign_in: "Sign in"
       sign_out: "Sign out"
       sign_up: "Create account"

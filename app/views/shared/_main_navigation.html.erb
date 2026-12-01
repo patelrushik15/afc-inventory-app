@@ -1,6 +1,18 @@
 <% navigation_account = current_account %>
 
+<% current_home = @home if @home.is_a?(Home) && @home.persisted? %>
 <nav aria-label="<%= t(".label") %>">
+  <% if navigation_account && switcher_homes.any? %>
+    <ul class="home-switch mb-1" aria-label="<%= t(".homes") %>">
+      <% switcher_homes.each do |home| %>
+        <li>
+          <%= link_to home.name, home_path(home), class: "btn",
+            data: {variant: ((home == current_home) ? "secondary" : "ghost"), size: "sm", home_switch: true},
+            aria: {current: ("true" if home == current_home)} %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
   <ul class="flex flex-wrap items-center gap-1">
     <% if navigation_account %>
       <li>
@@ -70,6 +82,13 @@
         <%= link_to t("purchase_orders.index.heading"), purchase_orders_path,
           class: "btn", data: {variant: "ghost", size: "sm"},
           aria: {current: ("page" if controller_path.split("/").first == "purchase_orders")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("reports.show.heading"), reports_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path == "reports")} %>
       </li>
     <% end %>
     <% if navigation_account %>

@@ -20,6 +20,11 @@ class Homes::InventoryLogsController < ApplicationController
     @inventory_log.logged_by = current_account
     # The dashboard's Log usage and Log received open this form with the kind chosen.
     @inventory_log.kind = params[:kind] if InventoryLog.kinds.key?(params[:kind])
+    # The inventory's per-row buttons also choose the item, from the home owner's catalog as this person may read it.
+    if params[:supply_item_id].present?
+      @inventory_log.supply_item = authorized_scope(SupplyItem.all, type: :active_record_relation, as: :read, with: SupplyItemPolicy)
+        .find_by(id: params[:supply_item_id], owner_id: @home.owner_id)
+    end
     authorize! @inventory_log, to: :read?, with: InventoryLogPolicy
     load_reference_options
   end

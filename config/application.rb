@@ -33,7 +33,8 @@ module PantryLedger
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # The homes are in America/New_York: "today", served times, log dates, and report weeks follow it.
+    config.time_zone = "Eastern Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Exceptions render through the router: branded 404/422/500 in the app layout.

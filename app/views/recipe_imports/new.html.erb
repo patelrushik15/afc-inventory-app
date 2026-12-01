@@ -1,0 +1,29 @@
+<% content_for :title, t(".heading") %>
+
+<section class="page-section content-detail space-y-6 hotwire-native:py-6">
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: t(".heading"), description: (@home ? t(".lede_home", home: @home.name) : t(".lede_shared")), hide_in_native: true %>
+  </header>
+  <section class="card scaffold-card" aria-labelledby="import-url-heading">
+    <header>
+      <h2 id="import-url-heading"><%= t(".paste") %></h2>
+    </header>
+    <section class="card-body">
+      <%= form_with url: import_form_path(:review), method: :post, html: {novalidate: true}, data: {turbo: false}, class: "space-y-4" do |form| %>
+        <div class="field">
+          <%= label_tag :url, t(".url"), class: "label" %>
+          <%= url_field_tag :url, @url, required: true, placeholder: t(".url_placeholder"), class: "input w-full", autocomplete: "url",
+            aria: {invalid: (true if @error), describedby: (@error ? "url_errors url_hint" : "url_hint")} %>
+          <% if @error %>
+            <p class="field-errors" id="url_errors" role="alert"><%= @error %></p>
+          <% end %>
+          <p class="text-sm text-muted-foreground" id="url_hint"><%= t(".hint") %></p>
+        </div>
+        <div class="content-actions">
+          <%= form.button t(".read"), class: "btn" %>
+          <%= link_to t(".cancel"), recipes_index_path, class: "btn", data: {variant: "ghost"} %>
+        </div>
+      <% end %>
+    </section>
+  </section>
+</section>

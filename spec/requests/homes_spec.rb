@@ -261,6 +261,29 @@ RSpec.describe "Home", type: :request do
     expect(response.parsed_body.css("[aria-labelledby='low-stock-levels-collection']").text).to include(I18n.t("homes.show.low_stock.empty"))
   end
 
+  describe "home switcher" do
+    it "lists only the homes a person owns or belongs to, marking the current one" do
+      owner = create(:user, name: "Dana Okafor")
+      maple = create(:home, owner:, name: "Maple House")
+      birch = create(:home, owner:, name: "Birch House")
+      create(:home, name: "Elm House")
+      marcus = create(:membership, home: maple, role: "house_manager", user: create(:user, name: "Marcus Lee")).user
+      create(:membership, home: birch, role: "caregiver", user: marcus)
+      carlos = create(:membership, home: maple, role: "caregiver", user: create(:user, name: "Carlos Rivera")).user
+      switcher = ->(page) { page.css("ul.home-switch").first.css("a").map { |link| [link.text, link["aria-current"]] } }
+
+      post "/login", params: {email: marcus.email, password: "a sufficiently long password"}
+      get home_path(maple)
+      expect(switcher.call(response.parsed_body)).to eq([["Birch House", nil], ["Maple House", "true"]])
+      expect(response.parsed_body.at_css(".home-sections").text).to include("Signed in as Marcus Lee · House Manager, Maple House")
+
+      reset!
+      post "/login", params: {email: carlos.email, password: "a sufficiently long password"}
+      get home_path(maple)
+      expect(switcher.call(response.parsed_body)).to eq([["Maple House", "true"]])
+    end
+  end
+
   describe "dashboard" do
     around do |example|
       travel_to(Time.zone.local(2026, 12, 7, 9, 0)) { example.run }
@@ -303,6 +326,17 @@ RSpec.describe "Home", type: :request do
       expect(meals[1].text).to include("Served ✓ 12:05 PM by Carlos Rivera")
       expect(meals[1].at_css("a[href='#{new_planned_meal_meal_service_path(data[:lunch])}']")).to be_nil
       expect(response.parsed_body.text).to include("Monday, December 7, 2026", "5 residents")
+    end
+
+    it "follows New York's date: at 11:30 PM Sunday (04:30 UTC Monday) Monday's meals and buttons are not offered yet" do
+      data = maple_dashboard
+      post "/login", params: {email: data[:carlos].email, password: "a sufficiently long password"}
+      travel_to(Time.utc(2026, 12, 7, 4, 30))
+      get home_path(data[:maple])
+
+      expect(response.parsed_body.css("[aria-labelledby='todays-meals-heading'] li.meal-row")).to be_empty
+      expect(response.parsed_body.at_css("a[href='#{new_planned_meal_meal_service_path(data[:breakfast])}']")).to be_nil
+      expect(response.parsed_body.text).to include("Sunday, December 6, 2026")
     end
 
     it "shows the House Manager what waits for approval at the home" do

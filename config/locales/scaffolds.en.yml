@@ -368,8 +368,9 @@ en:
         empty: Nothing in %{collection} yet
         add: Add %{entity}
       new:
-        title: New Inventory log entry
-        heading: New Inventory log entry
+        title: Log usage or items received
+        heading: Log usage or items received
+        logged_by: "Logged by %{name}. Food and household supplies only. Never medications."
       create:
         success: Inventory log entry created.
     weekly_menus:
@@ -674,8 +675,10 @@ en:
         empty: Nothing in %{collection} yet
         add: Add %{entity}
       new:
-        title: New Menu change request
-        heading: New Menu change request
+        title: Request a change
+        heading: Request a change
+        lede: "%{home} · requests change only this home's week"
+        context_html: "%{meal}, week of %{week} · now <b>%{main}</b>, alternative <b>%{alternative}</b>. Propose a main, an alternative, or both."
       create:
         success: Menu change request created.
   meal_services:

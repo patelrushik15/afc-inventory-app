@@ -13,8 +13,8 @@
 class ShoppingListGeneration
   include ActiveModel::Model
 
-  HISTORY = 4.weeks
-  DEFAULT_ALTERNATIVE_DINERS = 1
+  HISTORY = PlannedDiners::HISTORY
+  DEFAULT_ALTERNATIVE_DINERS = PlannedDiners::DEFAULT_ALTERNATIVE_DINERS
 
   attr_reader :shopping_list, :generated_at
 
@@ -45,20 +45,15 @@ class ShoppingListGeneration
 
   # {[day, meal] => planned alternative diners} for the slots with Meal Served history in the window.
   def alternative_history
-    @alternative_history ||= MealService
-      .joins(planned_meal: :weekly_menu)
-      .where(weekly_menus: {home_id: home.id}, served_at: (generated_at - HISTORY)...generated_at)
-      .group("planned_meals.day", "planned_meals.meal")
-      .pluck("planned_meals.day", "planned_meals.meal", Arel.sql("SUM(meal_services.diners_alternative)"), Arel.sql("COUNT(*)"))
-      .to_h { |day, meal, sum, count| [[day, meal], (BigDecimal(sum.to_s) / count).ceil] }
+    planned_diners.alternative_history
   end
 
   def alternative_diners(planned_meal)
-    alternative_history.fetch([planned_meal.day, planned_meal.meal], DEFAULT_ALTERNATIVE_DINERS)
+    planned_diners.alternative(planned_meal)
   end
 
   def main_diners(planned_meal)
-    [census.resident_count - alternative_diners(planned_meal), 0].max
+    planned_diners.main(planned_meal, census.resident_count)
   end
 
   # {supply_item_id => need} from the week's recipes and expected weekly usage, rounded to 2 decimals.
@@ -107,6 +102,10 @@ class ShoppingListGeneration
   end
 
   private
+
+  def planned_diners
+    @planned_diners ||= PlannedDiners.new(home:, as_of: generated_at)
+  end
 
   def planned_meals
     @planned_meals ||= weekly_menu.planned_meals.order(:id)

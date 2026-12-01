@@ -235,4 +235,51 @@ RSpec.describe "Planned meal Meal Served flow", type: :request do
     get new_planned_meal_meal_service_path(scenario.planned_meal)
     expect(response).to redirect_to(home_path(scenario.home))
   end
+
+  describe "today only (America/New_York)" do
+    it "refuses every step for a meal on another day with a clear message" do
+      scenario = maple_breakfast(day: "tuesday")
+      sign_in caregiver_of(scenario.home)
+      meal = scenario.planned_meal
+      message = "Meal Served is only for today's meals. Tuesday breakfast is on December 8, 2026."
+
+      [
+        -> { get new_planned_meal_meal_service_path(meal) },
+        -> { post confirm_planned_meal_meal_service_path(meal), params: counts("4", "1") },
+        -> { get confirm_planned_meal_meal_service_path(meal, **counts("4", "1")) },
+        -> { get options_planned_meal_meal_service_path(meal, **counts("4", "1")) },
+        -> { get usage_planned_meal_meal_service_path(meal, **counts("4", "1")) },
+        -> { post usage_planned_meal_meal_service_path(meal), params: counts("4", "1") },
+        -> { post planned_meal_meal_service_path(meal), params: counts("4", "1") }
+      ].each do |step|
+        expect { step.call }.to not_change(MealService, :count).and not_change(InventoryLog, :count)
+        expect(response).to redirect_to(home_path(scenario.home))
+        expect(flash[:alert]).to eq(message)
+      end
+      expect(scenario.stock[:oats].reload.on_hand).to eq(3)
+    end
+
+    it "accepts Monday's meal at 11:50 PM Monday in New York, when it is already Tuesday in UTC" do
+      scenario = maple_breakfast
+      sign_in caregiver_of(scenario.home)
+      travel_to(Time.utc(2026, 12, 8, 4, 50))
+
+      post planned_meal_meal_service_path(scenario.planned_meal), params: counts("4", "1")
+
+      expect(response).to redirect_to(home_path(scenario.home))
+      expect(flash[:success]).to be_present
+      expect(scenario.planned_meal.reload.meal_service.usage_logs.pluck(:logged_on).uniq).to eq([Date.new(2026, 12, 7)])
+    end
+
+    it "refuses yesterday's meal just after midnight in New York" do
+      scenario = maple_breakfast
+      sign_in caregiver_of(scenario.home)
+      travel_to(Time.zone.local(2026, 12, 8, 0, 1))
+
+      expect {
+        post planned_meal_meal_service_path(scenario.planned_meal), params: counts("4", "1")
+      }.not_to change(MealService, :count)
+      expect(flash[:alert]).to eq("Meal Served is only for today's meals. Monday breakfast is on December 7, 2026.")
+    end
+  end
 end

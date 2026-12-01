@@ -2,12 +2,18 @@
 <% descriptor = recipe.name %>
 <article id="<%= dom_id(recipe) %>" class="card scaffold-card">
   <header class="record-header">
-    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <% lede = [
+      (recipe.home ? t("recipes.lede.home_version", home: recipe.home.name) : t("recipes.lede.shared")),
+      (t("recipes.lede.based_on", recipe: recipe.based_on.name) if recipe.based_on && allowed_to?(:read?, recipe.based_on, with: RecipePolicy)),
+      t("recipes.lede.created_by", name: recipe.created_by.name)
+    ].compact.join(" · ") %>
+    <%= render "shared/ui/page_heading", title: descriptor, description: lede, hide_in_native: true %>
     <div class="record-toolbar">
       <div class="content-actions">
         <%= render "shared/ui/back", url: recipes_path, label: t(".back") %>
 
         <% if allowed_to?(:manage?, recipe, with: RecipePolicy) %>
+          <%= link_to t("recipes.import_action"), (recipe.home ? new_home_recipe_import_path(recipe.home) : new_recipe_import_path), class: "btn", data: {variant: "outline"} %>
           <%= render "shared/ui/edit", url: edit_recipe_path(recipe), label: t(".edit_action") %>
         <% end %>
 

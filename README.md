@@ -20,9 +20,17 @@ history), then expected weekly usage and the buffer are added, on hand is subtra
 to whole packs that meet the minimum order. Approving the list opens a pending order. On the Orders list and order
 page, any staff member of the home receives an order in one step (Order Received, or Edit the rows first) or in parts
 (Split Receipt); each received row logs a Received entry that raises on hand, and more than ordered is accepted. A House
-Manager or the Owner places an order and cancels it with a required reason; received items stay. The remaining custom
-flows (recipe import, reports, ordering rules) are listed in `.firstdraft/design/implementation-notes.md` and under
-Behavior to write below.
+Manager or the Owner places an order and cancels it with a required reason; received items stay.
+
+Times and dates follow America/New_York (`config.time_zone`), and Meal Served is offered and accepted only for today's
+meals. Each home has a section bar (dashboard, weekly menu, inventory, recipes, census, shopping lists, orders, menu
+requests, reports, ordering rules for the Owner, staff) and the header switches between the homes a person belongs to.
+The inventory groups a home's items by storage type with Log usage / Log received on each row, and House Managers and
+the Owner add and remove items there. The Owner edits every ordering rule of a home in one table and adds staff by email
+on the Staff page. Cooks, House Managers, and the Owner import a recipe from a link: the server reads the page's
+schema.org Recipe data (public http/https pages only, with timeouts, a size limit, and at most 3 redirects) into a
+review form, and nothing is saved until Save. Reports show spend, purchases, and usage over a date range for the homes a
+person can read, and expected vs actual usage per item for one home and week, highlighting more than 15% over.
 
 ## Setup and run
 
@@ -273,40 +281,6 @@ work and the next step.
 
 - **CensusEntry: update redirects to a page that loads** (`spec/requests/census_entries_spec.rb`): update redirects to the CensusEntry show page, which checks census_entry.read_with_home while the update checks census_entry.house_manager_records, so this example's account may not be able to read it. Return the write to a page that every account it admits may read, then follow the redirect in this example and expect the page to load. An account that the update admits and census_entry.read_with_home denies lands on a page that does not load, so an example account that both Policies admit would hide that.
 
-- **Home census: create persists the submitted values** (`spec/requests/homes/census_entries_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home census: create prevents another account from accessing protected records** (`spec/requests/homes/census_entries_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home census: create rejects a missing effective_on without persisting changes** (`spec/requests/homes/census_entries_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home census: index lists accessible records** (`spec/requests/homes/census_entries_spec.rb`): census_entry.read_with_home needs explicit setup for a CensusEntry on the Home page. Create a Home that this account may read, with a CensusEntry that census_entry.read_with_home admits for this account, then check that the collection page and the Home page list it.
-
-- **Home census: new accepts a permitted new-record request** (`spec/requests/homes/census_entries_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home census: new prevents another account from accessing protected records** (`spec/requests/homes/census_entries_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home usage and receipts: create persists the submitted values** (`spec/requests/homes/inventory_logs_spec.rb`): this write needs input satisfying inventory_log.cost.only_for_receipts and its condition. Create qualifying records and request values, then add this request example.
-
-- **Home usage and receipts: create prevents a guest from accessing protected records** (`spec/requests/homes/inventory_logs_spec.rb`): this write needs input satisfying inventory_log.cost.only_for_receipts and its condition. Create qualifying records and request values, then add this request example.
-
-- **Home usage and receipts: create prevents another account from accessing protected records** (`spec/requests/homes/inventory_logs_spec.rb`): this write needs input satisfying inventory_log.cost.only_for_receipts and its condition. Create qualifying records and request values, then add this request example.
-
-- **Home usage and receipts: create rejects a missing supply_item without persisting changes** (`spec/requests/homes/inventory_logs_spec.rb`): this write needs input satisfying inventory_log.cost.only_for_receipts and its condition. Create qualifying records and request values, then add this request example.
-
-- **Home usage and receipts: index lists accessible records** (`spec/requests/homes/inventory_logs_spec.rb`): inventory_log.read_with_home needs explicit setup for a InventoryLog on the Home page. Create a Home that this account may read, with a InventoryLog that inventory_log.read_with_home admits for this account, then check that the collection page and the Home page list it.
-
-- **Home staff: create persists the submitted values** (`spec/requests/homes/memberships_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home staff: create prevents another account from accessing protected records** (`spec/requests/homes/memberships_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home staff: create rejects a missing user without persisting changes** (`spec/requests/homes/memberships_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home staff: index lists accessible records** (`spec/requests/homes/memberships_spec.rb`): membership.read_with_home needs explicit setup for a Membership on the Home page. Create a Home that this account may read, with a Membership that membership.read_with_home admits for this account, then check that the collection page and the Home page list it.
-
-- **Home staff: new accepts a permitted new-record request** (`spec/requests/homes/memberships_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home staff: new prevents another account from accessing protected records** (`spec/requests/homes/memberships_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
 - **Home home recipe versions: create persists the submitted values** (`spec/requests/homes/recipes_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
 
 - **Home home recipe versions: create prevents another account from accessing protected records** (`spec/requests/homes/recipes_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
@@ -344,30 +318,6 @@ work and the next step.
 - **Home shopping lists: new accepts a permitted new-record request** (`spec/requests/homes/shopping_lists_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
 
 - **Home shopping lists: new prevents another account from accessing protected records** (`spec/requests/homes/shopping_lists_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: create persists the submitted values** (`spec/requests/homes/stock_levels_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: create prevents another account from accessing protected records** (`spec/requests/homes/stock_levels_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: create rejects a missing supply_item without persisting changes** (`spec/requests/homes/stock_levels_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: index lists accessible records** (`spec/requests/homes/stock_levels_spec.rb`): stock_level.read_with_home needs explicit setup for a StockLevel on the Home page. Create a Home that this account may read, with a StockLevel that stock_level.read_with_home admits for this account, then check that the collection page and the Home page list it.
-
-- **Home stock and ordering rules: new accepts a permitted new-record request** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new prevents another account from accessing protected records** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options ignores a NUL byte in the search** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options lists at most 20 supply items** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options lists the supply items whose name contains the search, ignoring case** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options matches % and _ in the search literally** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options never lists another account's supply items** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
-
-- **Home stock and ordering rules: new_supply_item_options refuses another account's parent** (`spec/requests/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
 
 - **Home weekly menus: create persists the submitted values** (`spec/requests/homes/weekly_menus_spec.rb`): the nested form needs explicit authorized record setup before editable inputs are supplied. Create qualifying records and request values, then add this request example.
 
@@ -665,15 +615,9 @@ work and the next step.
 
 - **Home census: create form browser coverage** (`spec/system/homes/census_entries_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
 
-- **Home usage and receipts: create form browser coverage** (`spec/system/homes/inventory_logs_spec.rb`): this write needs input satisfying inventory_log.cost.only_for_receipts and its condition. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
-
-- **Home staff: create form browser coverage** (`spec/system/homes/memberships_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
-
 - **Home home recipe versions: create form browser coverage** (`spec/system/homes/recipes_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
 
 - **Home shopping lists: create form browser coverage** (`spec/system/homes/shopping_lists_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
-
-- **Home stock and ordering rules: create form browser coverage** (`spec/system/homes/stock_levels_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
 
 - **Home weekly menus: create form browser coverage** (`spec/system/homes/weekly_menus_spec.rb`): the new form needs explicit authorized record setup before editable inputs are supplied. Add a system spec using qualifying records and browser input for this form; existing request coverage is separate.
 

@@ -1,0 +1,102 @@
+<% content_for :title, t(".heading") %>
+
+<section class="page-section content-detail space-y-6 hotwire-native:py-6">
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: t(".heading"),
+      description: t(".lede", source: @import.source_host || @import.source_url), hide_in_native: true %>
+  </header>
+  <%= form_with model: @import, scope: :recipe_import, url: import_form_path, method: :post, html: {novalidate: true}, data: {turbo: false}, class: "space-y-6" do |form| %>
+    <%= form.hidden_field :source_url %>
+    <%= render "shared/ui/form_errors", errors: @import.errors,
+      field_ids: {name: form.field_id(:name), servings: form.field_id(:servings), meal_type: form.field_id(:meal_type), instructions: form.field_id(:instructions)},
+      title: t(".errors"), id: form.field_id(:errors) %>
+
+    <section class="card scaffold-card" aria-labelledby="import-details-heading">
+      <header>
+        <h2 id="import-details-heading"><%= t(".recipe") %></h2>
+      </header>
+      <section class="card-body @container">
+        <div class="form-grid">
+          <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+            <%= form.label :name, class: "label" %>
+            <%= form.text_field :name, required: true, class: "input w-full", aria: %>
+          <% end %>
+          <%= render "shared/ui/field", form:, attribute: :servings do |aria| %>
+            <%= form.label :servings, class: "label" %>
+            <%= form.number_field :servings, min: 1, step: 1, required: true, class: "input w-full", aria: %>
+          <% end %>
+          <%= render "shared/ui/field", form:, attribute: :meal_type do |aria| %>
+            <%= form.label :meal_type, class: "label" %>
+            <%= form.select :meal_type, Recipe.meal_types.keys.map { |type| [t("enums.recipe.meal_type.#{type}"), type] }, {include_blank: true}, {class: "select w-full", aria:} %>
+          <% end %>
+          <div class="wide">
+            <%= render "shared/ui/field", form:, attribute: :instructions do |aria| %>
+              <%= form.label :instructions, class: "label" %>
+              <%= form.text_area :instructions, rows: 4, class: "textarea w-full", aria: %>
+            <% end %>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="card scaffold-card" aria-labelledby="import-ingredients-heading">
+      <header>
+        <h2 id="import-ingredients-heading"><%= t(".ingredients") %></h2>
+      </header>
+      <section class="card-body">
+        <% if @import.rows.any? %>
+          <ul class="receipt-rows" aria-label="<%= t(".ingredients") %>">
+            <% @import.rows.each_with_index do |row, index| %>
+              <% prefix = "recipe_import_rows_#{index}" %>
+              <% row_errors = Array(row.errors) %>
+              <li id="import-row-<%= index %>">
+                <span class="min-w-0 basis-full text-muted-foreground">
+                  <%= row.source_text ? t(".from_page", text: row.source_text) : t(".added") %>
+                </span>
+                <%= hidden_field_tag "recipe_import[rows][#{index}][source_text]", row.source_text, id: "#{prefix}_source_text" %>
+                <span class="inline-fields">
+                  <%= number_field_tag "recipe_import[rows][#{index}][quantity]", row.quantity.then { |value| value.is_a?(Numeric) ? quantity_text(value) : value },
+                    id: "#{prefix}_quantity", step: :any, min: 0, class: "input qty-input", autocomplete: "off",
+                    aria: {label: t(".quantity_for", line: row.source_text || index + 1), invalid: (true if row_errors.any?), describedby: ("#{prefix}_errors" if row_errors.any?)} %>
+                  <%= text_field_tag "recipe_import[rows][#{index}][unit]", row.unit, id: "#{prefix}_unit", class: "input qty-input", autocomplete: "off",
+                    aria: {label: t(".unit_for", line: row.source_text || index + 1)} %>
+                  <%= select_tag "recipe_import[rows][#{index}][supply_item_id]",
+                    options_for_select(@supply_item_options, row.supply_item_id), include_blank: t(".choose_item"),
+                    id: "#{prefix}_supply_item_id", class: "select",
+                    aria: {label: t(".item_for", line: row.source_text || index + 1), invalid: (true if row_errors.any?), describedby: ("#{prefix}_errors" if row_errors.any?)} %>
+                  <% unless row.matched? %>
+                    <span class="badge badge-alert"><%= t(".not_matched") %></span>
+                  <% end %>
+                  <%= button_tag name: "remove", value: index, type: :submit, formaction: import_form_path(:review), formnovalidate: true,
+                    class: "btn", data: {variant: "ghost", size: "sm", revise: true} do %>
+                    <%= t(".remove") %><span class="sr-only"> <%= row.source_text || index + 1 %></span>
+                  <% end %>
+                </span>
+                <% if row_errors.any? %>
+                  <p class="field-errors" id="<%= prefix %>_errors"><%= row_errors.to_sentence %></p>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-sm text-muted-foreground"><%= t(".no_ingredients") %></p>
+        <% end %>
+
+        <div class="usage-add">
+          <%= label_tag "recipe_import_add_supply_item_id", t(".add_ingredient"), class: "label" %>
+          <span class="inline-fields">
+            <%= select_tag "recipe_import[add_supply_item_id]", options_for_select(@supply_item_options), include_blank: t(".choose_item"), id: "recipe_import_add_supply_item_id", class: "select" %>
+            <%= number_field_tag "recipe_import[add_quantity]", nil, step: :any, min: 0, placeholder: t(".qty"), id: "recipe_import_add_quantity", class: "input qty-input", autocomplete: "off", aria: {label: t(".add_quantity")} %>
+            <%= button_tag t(".add"), name: "add", value: "1", type: :submit, formaction: import_form_path(:review), formnovalidate: true,
+              class: "btn", data: {variant: "outline", size: "sm", revise: true} %>
+          </span>
+        </div>
+        <p class="text-sm text-muted-foreground"><%= t(".notice") %></p>
+        <div class="content-actions">
+          <%= form.button t(".save"), class: "btn" %>
+          <%= link_to t(".back"), new_import_path.then { |path| "#{path}?#{{url: @import.source_url}.to_query}" }, class: "btn", data: {variant: "ghost"} %>
+        </div>
+      </section>
+    </section>
+  <% end %>
+</section>

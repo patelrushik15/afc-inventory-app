@@ -3,9 +3,13 @@
 <section class="page-section content-narrow hotwire-native:py-6">
   <article class="card scaffold-card">
     <header class="hotwire-native:sr-only">
-      <%= render "shared/ui/page_heading", title: t(".heading") %>
+      <%= render "shared/ui/page_heading", title: t(".heading"), description: t(".lede", home: @planned_meal.weekly_menu.home.name) %>
     </header>
     <section class="scaffold-form @container">
+      <p class="mb-6 text-sm text-muted-foreground" id="change-request-context">
+        <%= t(".context_html", meal: t("planned_meals.meal_services.meal_label", day: enum_label(@planned_meal, :day), meal: enum_label(@planned_meal, :meal).downcase),
+          week: l(@planned_meal.weekly_menu.week_of, format: :month_day), main: @planned_meal.main_recipe.name, alternative: @planned_meal.alternative_recipe.name) %>
+      </p>
       <%= render "menu_change_requests/form", menu_change_request: @menu_change_request, cancel_to: planned_meal_change_requests_path(@planned_meal),
         parent_record: @planned_meal, form_url: planned_meal_change_requests_path(@planned_meal), menu_change_request_proposed_main_recipe_id_options: @menu_change_request_proposed_main_recipe_id_options, menu_change_request_proposed_alternative_recipe_id_options: @menu_change_request_proposed_alternative_recipe_id_options, menu_change_request_proposed_main_recipe_id_search_url: new_planned_meal_change_request_proposed_main_recipe_options_path(@planned_meal), menu_change_request_proposed_alternative_recipe_id_search_url: new_planned_meal_change_request_proposed_alternative_recipe_options_path(@planned_meal) %>
     </section>

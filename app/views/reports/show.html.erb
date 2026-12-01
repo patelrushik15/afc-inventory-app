@@ -1,0 +1,194 @@
+<% content_for :title, t(".heading") %>
+<% range = t(".range", from: l(@from, format: :month_day_year), to: l(@to, format: :month_day_year)) %>
+
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <% if @home %>
+    <%= render "homes/sections", home: @home, current: :reports %>
+  <% end %>
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: t(".heading"), description: t(".lede", range: range, homes: @home ? @home.name : t(".all_homes")), hide_in_native: true %>
+    <% if @homes.size > 1 %>
+      <nav class="content-actions" aria-label="<%= t(".homes_label") %>">
+        <%= link_to t(".all_homes"), reports_path(from: @from, to: @to), class: "btn", data: {variant: (@home ? "outline" : "secondary")}, aria: {current: ("true" unless @home)} %>
+        <% @homes.each do |home| %>
+          <%= link_to home.name, reports_path(home_id: home.id, from: @from, to: @to), class: "btn", data: {variant: ((home == @home) ? "secondary" : "outline")}, aria: {current: ("true" if home == @home)} %>
+        <% end %>
+      </nav>
+    <% end %>
+  </header>
+
+  <section class="card scaffold-card" aria-labelledby="report-range-heading">
+    <header>
+      <h2 id="report-range-heading"><%= t(".range_heading") %></h2>
+    </header>
+    <section class="card-body @container">
+      <%= form_with url: reports_path, method: :get, class: "inline-fields" do |form| %>
+        <%= hidden_field_tag :home_id, @home&.id if @home %>
+        <div class="field">
+          <%= label_tag :from, t(".from"), class: "label" %>
+          <%= date_field_tag :from, @from, class: "input", autocomplete: "off" %>
+        </div>
+        <div class="field">
+          <%= label_tag :to, t(".to"), class: "label" %>
+          <%= date_field_tag :to, @to, class: "input", autocomplete: "off" %>
+        </div>
+        <%= form.button t(".show"), name: nil, class: "btn", data: {variant: "outline"} %>
+      <% end %>
+    </section>
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="card scaffold-card" aria-labelledby="report-spend-heading">
+      <header>
+        <h2 id="report-spend-heading"><%= t(".spend.heading") %></h2>
+      </header>
+      <section class="card-body">
+        <p class="stat-value" id="report-spend-total"><%= number_to_currency(@report.spend_total) %></p>
+        <% if @report.spend_by_storage_type.any? %>
+          <ul class="space-y-3" aria-label="<%= t(".spend.by_storage") %>">
+            <% @report.spend_by_storage_type.each do |total| %>
+              <li id="spend-<%= total.storage_type %>" class="space-y-1 text-sm">
+                <span class="flex justify-between gap-4">
+                  <span><%= t("enums.supply_item.storage_type.#{total.storage_type}") %></span>
+                  <b class="tabular-nums"><%= number_to_currency(total.spend) %></b>
+                </span>
+                <span class="spend-bar" aria-hidden="true"><span style="width: <%= (total.spend * 100 / @report.spend_total).round %>%"></span></span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-sm text-muted-foreground"><%= t(".spend.none") %></p>
+        <% end %>
+      </section>
+    </section>
+
+    <section class="card scaffold-card" aria-labelledby="report-usage-heading">
+      <header>
+        <h2 id="report-usage-heading"><%= t(".usage.heading") %></h2>
+      </header>
+      <% if @report.usage_by_item.any? %>
+        <ul class="ledger-rows" aria-label="<%= t(".usage.heading") %>">
+          <% @report.usage_by_item.each do |total| %>
+            <li class="ledger-row">
+              <span class="ledger-what"><%= total.supply_item.name %></span>
+              <span class="ledger-meta"><%= t(".item_meta", home: total.home.name, quantity: quantity_text(total.quantity), unit: total.supply_item.unit) %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".usage.none") %></p>
+      <% end %>
+    </section>
+
+    <section class="card scaffold-card" aria-labelledby="report-purchases-home-heading">
+      <header>
+        <h2 id="report-purchases-home-heading"><%= t(".purchases_by_home.heading") %></h2>
+      </header>
+      <ul class="ledger-rows" aria-label="<%= t(".purchases_by_home.heading") %>">
+        <% @report.purchases_by_home.each do |total| %>
+          <li id="<%= dom_id(total.home, :purchases) %>" class="ledger-row">
+            <span class="ledger-what"><%= total.home.name %></span>
+            <span class="ledger-meta">
+              <%= total.receipts.zero? ? t(".purchases_by_home.none") : t(".purchases_by_home.summary", count: total.receipts, spend: number_to_currency(total.spend)) %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="card scaffold-card" aria-labelledby="report-purchases-item-heading">
+      <header>
+        <h2 id="report-purchases-item-heading"><%= t(".purchases_by_item.heading") %></h2>
+      </header>
+      <% if @report.purchases_by_item.any? %>
+        <ul class="ledger-rows" aria-label="<%= t(".purchases_by_item.heading") %>">
+          <% @report.purchases_by_item.each do |total| %>
+            <li class="ledger-row">
+              <span class="ledger-what"><%= total.supply_item.name %></span>
+              <span class="ledger-meta">
+                <%= t(".item_meta", home: total.home.name, quantity: quantity_text(total.quantity), unit: total.supply_item.unit) %>
+                <% if total.cost %>
+                  · <%= number_to_currency(total.cost) %>
+                <% end %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".purchases_by_item.none") %></p>
+      <% end %>
+    </section>
+  </div>
+
+  <% if @expected_usage %>
+    <section class="card scaffold-card" aria-labelledby="expected-usage-heading">
+      <header>
+        <h2 id="expected-usage-heading"><%= t(".expected.heading") %></h2>
+      </header>
+      <section class="card-body @container">
+        <%= form_with url: reports_path(anchor: "expected-usage-heading"), method: :get, class: "inline-fields" do |form| %>
+          <%= hidden_field_tag :home_id, @home.id if @home %>
+          <%= hidden_field_tag :from, @from %>
+          <%= hidden_field_tag :to, @to %>
+          <div class="field">
+            <%= label_tag :q, t(".expected.search"), class: "label" %>
+            <%= search_field_tag :q, @expected_usage.query, placeholder: t(".expected.search_placeholder"), class: "input", autocomplete: "off" %>
+          </div>
+          <div class="field">
+            <%= label_tag :week, t(".expected.week"), class: "label" %>
+            <%= select_tag :week, options_for_select(@week_options.map { |monday| [t(monday == @week_options.first ? ".expected.week_current" : ".expected.week_option", date: l(monday, format: :month_day_year)), monday.iso8601] }, @week.iso8601), class: "select" %>
+          </div>
+          <%= form.button t(".show"), name: nil, class: "btn", data: {variant: "outline"} %>
+        <% end %>
+        <p class="text-sm text-muted-foreground" id="expected-usage-scope">
+          <%= t(".expected.scope", home: @usage_home.name, week: l(@expected_usage.week_of, format: :month_day_year)) %>
+        </p>
+      </section>
+      <% if @expected_usage.rows.any? %>
+        <div class="lines-table" role="region" tabindex="0" aria-label="<%= t(".expected.table_label") %>">
+          <table class="table" id="expected-usage-table">
+            <thead>
+              <tr>
+                <th scope="col"><%= t(".expected.item") %></th>
+                <th scope="col"><%= t(".expected.storage") %></th>
+                <th scope="col"><%= t(".expected.expected") %></th>
+                <th scope="col"><%= t(".expected.actual") %></th>
+                <th scope="col"><%= t(".expected.difference") %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @expected_usage.rows.each do |row| %>
+                <tr id="<%= dom_id(row.supply_item, :expected) %>" class="<%= "ledger-flag" if row.over? %>">
+                  <th scope="row" class="font-medium"><%= row.supply_item.name %></th>
+                  <td><%= t("enums.supply_item.storage_type.#{row.supply_item.storage_type}") %></td>
+                  <td class="tabular-nums"><%= t(".expected.quantity", quantity: quantity_text(row.expected), unit: row.supply_item.unit) %></td>
+                  <td class="tabular-nums"><%= quantity_text(row.actual) %></td>
+                  <td class="tabular-nums">
+                    <% difference = (row.difference.positive? ? "+" : "") + quantity_text(row.difference) %>
+                    <% if row.over? %>
+                      <span class="badge badge-alert">
+                        <%= row.percent_over ? t(".expected.over", difference: difference, percent: row.percent_over) : t(".expected.over_unexpected", difference: difference) %>
+                      </span>
+                    <% else %>
+                      <%= difference %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="px-6 pb-6 text-sm text-muted-foreground"><%= @expected_usage.query.present? ? t(".expected.no_match", query: @expected_usage.query) : t(".expected.none") %></p>
+      <% end %>
+      <section class="card-body pt-4">
+        <% if @expected_usage.unestimated_meals? %>
+          <p class="text-sm text-muted-foreground"><%= t(".expected.no_census") %></p>
+        <% end %>
+        <p class="text-sm text-muted-foreground"><%= t(".expected.hint") %></p>
+      </section>
+    </section>
+  <% else %>
+    <p class="text-sm text-muted-foreground"><%= t(".no_homes") %></p>
+  <% end %>
+</section>

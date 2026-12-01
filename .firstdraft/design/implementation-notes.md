@@ -32,9 +32,8 @@ resident records; the census is a head count.
 - Decisions (batch 2): the Meal Served steps are separate pages that carry the counts (and Edit's rows) in the query
   string, so nothing is stored until Log Usage and every step works without JavaScript; Edit's Add appends a row
   (adding an item already listed logs two entries) and lists the home owner's whole catalog; logging with every row
-  removed marks the meal served with no logs; a planned meal on any day can be served (no "today only" check; see the
-  open question); "today" and the served time use the app's time zone, which is still Rails' default UTC; copying a
-  standard week does not require week_of to be a Monday (the grid shows dates only for a Monday week).
+  removed marks the meal served with no logs; copying a standard week does not require week_of to be a Monday (the grid
+  shows dates only for a Monday week). (Superseded in batch 4: Meal Served is today-only, in America/New_York.)
 - First Draft defect: the generated home page read the signed-in User's owned_homes once per staff row when a home has
   two or more staff (`rspec ./spec/requests/homes_spec.rb:290` raised Bullet); the staff list now preloads
   `user: :owned_homes`.
@@ -67,8 +66,49 @@ resident records; the census is a head count.
   `receive_part` and `cancel` actions are unchanged but their bare buttons are replaced by Split Receipt and the Cancel
   order form (the generated `cancel` still requires a saved reason). Cancel order uses a primary button: the theme's
   destructive button fails the contrast audit.
-- Remaining: the custom flows below (recipe import, reports, ordering rules, inventory grouping, staff, home switcher,
-  and the other screens' integration).
+- Written (batch 4, uncommitted):
+  - Time zone (owner decision): `config.time_zone = "Eastern Time (US & Canada)"`. "Today", served_at, log dates,
+    report weeks and ranges use Time.zone / Date.current. Meal Served is today-only (owner decision): `PlannedMeal#date`
+    places a meal in its menu's week (week_of and the six days after, on the meal's weekday) and `#today?` compares it
+    with Date.current; the dashboard shows the button only for today's meals, every Meal Served step redirects other
+    days to the dashboard with "Meal Served is only for today's meals. <Meal> is on <date>.", and `MealServing#log`
+    refuses them too. Specs travel to Eastern times around midnight and the Nov 1 DST change.
+  - Inventory (`/homes/:id/stock_levels`): grouped by storage type (pantry, refrigerated, frozen, household), Low badge,
+    Log usage / Log received open the log form with the item and kind (the item only from the home owner's catalog);
+    Add item (inline form, catalog items not yet stocked, on hand) and Remove for House Manager/Owner; Remove returns
+    to the inventory. The log form is headed "Log usage or items received" with "Logged by <name>".
+  - Ordering rules (`/homes/:id/ordering_rules`, Owner only via StockLevelPolicy#manage?): one table of buffer, pack
+    size, minimum order, and expected weekly usage; saving validates every row and saves all or none.
+  - Staff (`/homes/:id/memberships`): list with role badges, Edit role and an inline Add staff form for the Owner.
+  - Home switcher (header, homes the person owns or belongs to, current marked) and a per-home section bar with the
+    signed-in person's role; a Reports link in the main navigation.
+  - Recipe import (`/homes/:id/recipe_import/new` for a home version, `/recipe_import/new` for a shared recipe):
+    `RecipeImport::Fetcher` (http/https only, no credentials in the URL, every resolved address must be public and the
+    connection goes to the checked address, ≤3 redirects re-checked, 5 s timeouts, 2 MB limit), `RecipeImport::Parser`
+    (JSON-LD Recipe in an object, array, @graph, or mainEntity; HowToStep/HowToSection instructions; recipeYield;
+    recipeCategory → meal type), `RecipeImport::IngredientLine` (quantity incl. fractions, unit, name; matched to the
+    catalog item whose last word appears in the line, most shared words first), and the `RecipeImport` review form
+    model. Remove/Add post back to review without refetching; Save creates the recipe and ingredients in one
+    transaction under RecipePolicy#manage? (same as the generated create). Rate limited to 20 reads a minute.
+  - Reports (`/reports`): `SupplyReport` (spend total and by storage type, purchases by home and by item, usage by item
+    and home, over from/to by logged_on; default this month so far) and `ExpectedUsageReport` (one home, one Monday
+    week; `PlannedDiners` is now shared with shopping list generation). Scoped to homes the person can read.
+  - Census page (form + history), change request form (meal context line, heading "Request a change"), and recipe
+    page (lede and Import from link) brought in line with their sketches. Biome warning fixed (`.dashboard-grid > *`).
+- Decisions (batch 4): Report weeks are Monday–Sunday; the week selector offers this week and the 11 before it. The
+  expected-usage history window is the 4 weeks before the week's Monday (so a week's estimate does not change as it is
+  served), and the census is the latest on or before that Monday, as in generation; with no census, unserved meals have
+  no estimate (a note says so). Expected = recipe needs + any stock level's expected weekly usage (as in generation);
+  a row is flagged when actual > expected × 1.15 or expected is 0 and actual > 0. Spend counts Received logs with a
+  cost; a receipt without a cost counts as a receipt with no spend. Recipe import: a saved recipe goes to its recipe
+  page; the unit defaults to the parsed unit, else the matched item's unit; the review form and URL form submit
+  without Turbo because the review step renders (nothing is saved) rather than redirects. Inventory and ordering rules
+  pages show up to 100 items per page; the Add item select lists up to 200 catalog items. The red "Low" / "Not
+  matched" / "over" badges use a fixed red-700 background (the theme's destructive badge fails the contrast audit).
+- Not changed (reported to the owner): the generated `PATCH /purchase_orders/:id/receive_part` still moves an order to
+  Partially received without logs, because its generated example (`spec/requests/purchase_orders_spec.rb:144`) asserts
+  exactly that; no page links to it. The generated `cancel` still requires a reason saved first (batch 3) and is not
+  linked; sending it to the Cancel order form instead would change batch-3 examples, so it awaits the owner's choice.
 
 ### Home dashboard (custom page, `sketches/home.html`)
 Compose the generated Home details page into a dashboard for one home: today's meals (main and alternative) from the
@@ -278,9 +318,11 @@ here.
 - Unit conversions: assumed ingredient quantities are in the supply item's counting unit; no conversion.
 - Used more than on hand: refuse or clamp at 0?
 - Default of 1 planned alternative diner when a meal slot has no history (owner may change it later).
-- Meal Served: whether serving should also be allowed for past days, and whether rounding to 2 decimals suits counting units like dozen.
-- Time zone: the app runs on UTC, so "today's meals" and served times follow UTC until `config.time_zone` is set to the
-  homes' zone (the seeds use -05:00).
+- Meal Served: today only, in America/New_York (owner decision, batch 4). Open: whether rounding to 2 decimals suits
+  counting units like dozen.
+- Time zone: America/New_York (owner decision, batch 4).
+- Purchase orders: should the generated `receive_part` and `cancel` actions be removed or redirected to Split Receipt /
+  Cancel order? `receive_part`'s generated example asserts its bare behavior.
 - Split receipt: a delivery larger than the remaining amount is accepted (owner decision, written in batch 3).
 - Shopping list: should an item below its buffer that this week's menu does not use (and that has no expected weekly
   usage) be added to the list to restock it? Currently not.

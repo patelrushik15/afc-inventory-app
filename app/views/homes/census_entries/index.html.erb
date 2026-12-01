@@ -1,25 +1,34 @@
-<% descriptor = @home.name %>
-<% collection_title = t(".title", collection: Home.human_attribute_name(:census_entries), parent: descriptor) %>
-<% content_for :title, collection_title %>
+<% heading = t(".heading", home: @home.name) %>
+<% content_for :title, heading %>
 
-<section class="page-section content-detail hotwire-native:py-6">
-  <article class="card scaffold-card">
-    <header class="record-header">
-      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
-      <div class="record-toolbar">
-        <div class="content-actions flex-nowrap">
-          <%= render "shared/ui/back", url: home_path(@home), label: t(".back", parent: descriptor) %>
-          <% if @can_create_census_entries %>
-            <%= link_to t(".add", entity: CensusEntry.model_name.human), new_home_census_entry_path(@home), class: "btn" %>
-          <% end %>
-        </div>
-      </div>
-    </header>
-    <section class="record-list-body">
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :census %>
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: heading, description: t(".lede"), hide_in_native: true %>
+  </header>
+  <div class="dashboard-grid">
+    <% if @new_census_entry %>
+      <section class="card scaffold-card" aria-labelledby="census-form-heading">
+        <header>
+          <h2 id="census-form-heading"><%= t(".update", home: @home.name) %></h2>
+        </header>
+        <section class="scaffold-form @container">
+          <%= render "census_entries/form", census_entry: @new_census_entry, cancel_to: home_path(@home), parent_record: @home %>
+        </section>
+      </section>
+    <% end %>
+    <section class="card scaffold-card" aria-labelledby="census-history-heading">
+      <header>
+        <h2 id="census-history-heading"><%= t(".history") %></h2>
+      </header>
       <% if @census_entries.load.any? %>
-        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:census_entries) %>">
-          <%= render partial: "census_entries/list_item", collection: @census_entries, as: :census_entry,
-            locals: {dom_prefix: dom_id(@home, :census_entries)} %>
+        <ul class="ledger-rows" aria-label="<%= t(".history") %>">
+          <% @census_entries.each do |census_entry| %>
+            <li id="<%= dom_id(census_entry, dom_id(@home, :census_entries)) %>" class="ledger-row">
+              <span class="ledger-what"><%= link_to t(".residents", count: census_entry.resident_count), census_entry_path(census_entry), class: "record-link" %></span>
+              <span class="ledger-meta"><%= t(".since", date: l(census_entry.effective_on, format: :month_day_year), name: census_entry.recorded_by.name) %></span>
+            </li>
+          <% end %>
         </ul>
         <%= render "shared/pagination", pagy: @pagy %>
       <% elsif @pagy.count.positive? %>
@@ -27,8 +36,8 @@
           description: t("shared.pagination.empty.body"),
           action_label: t("shared.pagination.empty.action"), action_path: home_census_entries_path(@home) %>
       <% else %>
-        <%= render "shared/ui/empty_state", title: t(".empty", collection: Home.human_attribute_name(:census_entries)) %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".none") %></p>
       <% end %>
     </section>
-  </article>
+  </div>
 </section>

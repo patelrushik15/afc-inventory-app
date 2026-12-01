@@ -6,7 +6,10 @@
       <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
 
       <% if allowed_to?(:manage?, @new_recipe, with: RecipePolicy) %>
-        <%= link_to t(".new_action"), new_recipe_path, class: "btn" %>
+        <div class="content-actions">
+          <%= link_to t("recipes.import_action"), new_recipe_import_path, class: "btn", data: {variant: "outline"} %>
+          <%= link_to t(".new_action"), new_recipe_path, class: "btn" %>
+        </div>
       <% end %>
     </header>
     <section class="record-list-body">

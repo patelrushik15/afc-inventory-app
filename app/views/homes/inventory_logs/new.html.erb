@@ -3,9 +3,10 @@
 <section class="page-section content-narrow hotwire-native:py-6">
   <article class="card scaffold-card">
     <header class="hotwire-native:sr-only">
-      <%= render "shared/ui/page_heading", title: t(".heading") %>
+      <%= render "shared/ui/page_heading", title: t(".heading"), description: @home.name %>
     </header>
     <section class="scaffold-form @container">
+      <p class="mb-6 text-sm text-muted-foreground" id="logged-by"><%= t(".logged_by", name: current_account.name) %></p>
       <%= render "inventory_logs/new_home_form", inventory_log: @inventory_log, cancel_to: home_inventory_logs_path(@home),
         parent_record: @home, inventory_log_supply_item_id_options: @inventory_log_supply_item_id_options, inventory_log_supply_item_id_search_url: new_home_inventory_log_supply_item_options_path(@home) %>
     </section>

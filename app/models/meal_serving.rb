@@ -4,6 +4,7 @@
 # scaled as quantity × diners ÷ servings for each recipe, summed by supply item, and rounded to 2 decimals.
 # Logging creates the meal service and one Used inventory log per row in one transaction; each log's own
 # callbacks lower the home's on hand, and any refused row (for example more than on hand) refuses everything.
+# Only today's meals (in the app's time zone) can be served.
 class MealServing
   include ActiveModel::Model
 
@@ -67,6 +68,11 @@ class MealServing
         logged_by: served_by, logged_on: Date.current, note: log_note)
     end
     return false unless valid?
+
+    unless planned_meal.today?
+      errors.add(:base, :not_today)
+      return false
+    end
 
     if served?
       errors.add(:base, :already_served)

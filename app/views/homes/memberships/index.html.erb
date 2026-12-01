@@ -1,25 +1,32 @@
-<% descriptor = @home.name %>
-<% collection_title = t(".title", collection: Home.human_attribute_name(:memberships), parent: descriptor) %>
-<% content_for :title, collection_title %>
+<% heading = t(".heading", home: @home.name) %>
+<% content_for :title, heading %>
 
-<section class="page-section content-detail hotwire-native:py-6">
-  <article class="card scaffold-card">
-    <header class="record-header">
-      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
-      <div class="record-toolbar">
-        <div class="content-actions flex-nowrap">
-          <%= render "shared/ui/back", url: home_path(@home), label: t(".back", parent: descriptor) %>
-          <% if @can_create_memberships %>
-            <%= link_to t(".add", entity: Membership.model_name.human), new_home_membership_path(@home), class: "btn" %>
-          <% end %>
-        </div>
-      </div>
-    </header>
-    <section class="record-list-body">
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :staff %>
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: heading, description: t(".lede"), hide_in_native: true %>
+  </header>
+
+  <div class="dashboard-grid">
+    <section class="card scaffold-card" aria-labelledby="staff-heading">
+      <header>
+        <h2 id="staff-heading"><%= t(".staff") %></h2>
+      </header>
       <% if @memberships.load.any? %>
-        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:memberships) %>">
-          <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
-            locals: {dom_prefix: dom_id(@home, :memberships)} %>
+        <ul class="ledger-rows" aria-label="<%= t(".staff") %>">
+          <% @memberships.each do |membership| %>
+            <li id="<%= dom_id(membership, dom_id(@home, :memberships)) %>" class="ledger-row">
+              <span class="ledger-what"><%= link_to membership.user.name, membership_path(membership), class: "record-link" %></span>
+              <span class="content-actions">
+                <span class="badge" data-variant="<%= membership.house_manager? ? "default" : "secondary" %>"><%= enum_label(membership, :role) %></span>
+                <% if @can_create_memberships %>
+                  <%= link_to edit_membership_path(membership), class: "btn", data: {variant: "ghost", size: "sm"} do %>
+                    <%= t(".edit_role") %><span class="sr-only"> <%= membership.user.name %></span>
+                  <% end %>
+                <% end %>
+              </span>
+            </li>
+          <% end %>
         </ul>
         <%= render "shared/pagination", pagy: @pagy %>
       <% elsif @pagy.count.positive? %>
@@ -27,8 +34,32 @@
           description: t("shared.pagination.empty.body"),
           action_label: t("shared.pagination.empty.action"), action_path: home_memberships_path(@home) %>
       <% else %>
-        <%= render "shared/ui/empty_state", title: t(".empty", collection: Home.human_attribute_name(:memberships)) %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".empty") %></p>
       <% end %>
     </section>
-  </article>
+
+    <% if @can_create_memberships %>
+      <section class="card scaffold-card" aria-labelledby="add-staff-heading">
+        <header>
+          <h2 id="add-staff-heading"><%= t(".add_form.heading") %></h2>
+        </header>
+        <section class="card-body @container">
+          <%= form_with model: [@home, Membership.new], html: {novalidate: true}, class: "space-y-4" do |form| %>
+            <div class="form-grid">
+              <div class="field">
+                <%= form.label :user_email, t(".add_form.email"), class: "label" %>
+                <%= form.email_field :user_email, autocomplete: "off", required: true, placeholder: t(".add_form.email_placeholder"), class: "input w-full" %>
+              </div>
+              <div class="field">
+                <%= form.label :role, class: "label" %>
+                <%= form.select :role, Membership.roles.keys.map { |role| [t("enums.membership.role.#{role}"), role] }, {}, {required: true, class: "select w-full"} %>
+              </div>
+            </div>
+            <%= form.button t(".add_form.submit", home: @home.name), class: "btn" %>
+          <% end %>
+          <p class="text-sm text-muted-foreground"><%= t(".add_form.hint") %></p>
+        </section>
+      </section>
+    <% end %>
+  </div>
 </section>

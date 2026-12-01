@@ -2,7 +2,8 @@
 <% collection_title = t(".title", collection: Home.human_attribute_name(:recipes), parent: descriptor) %>
 <% content_for :title, collection_title %>
 
-<section class="page-section content-detail hotwire-native:py-6">
+<section class="page-section content-detail space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :recipes %>
   <article class="card scaffold-card">
     <header class="record-header">
       <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
@@ -10,6 +11,7 @@
         <div class="content-actions flex-nowrap">
           <%= render "shared/ui/back", url: home_path(@home), label: t(".back", parent: descriptor) %>
           <% if @can_create_recipes %>
+            <%= link_to t("recipes.import_action"), new_home_recipe_import_path(@home), class: "btn", data: {variant: "outline"} %>
             <%= link_to t(".add", entity: Recipe.model_name.human), new_home_recipe_path(@home), class: "btn" %>
           <% end %>
         </div>

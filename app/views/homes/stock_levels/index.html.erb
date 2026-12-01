@@ -1,34 +1,96 @@
-<% descriptor = @home.name %>
-<% collection_title = t(".title", collection: Home.human_attribute_name(:stock_levels), parent: descriptor) %>
+<% collection_title = t(".heading", home: @home.name) %>
 <% content_for :title, collection_title %>
 
-<section class="page-section content-detail hotwire-native:py-6">
-  <article class="card scaffold-card">
-    <header class="record-header">
-      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
-      <div class="record-toolbar">
-        <div class="content-actions flex-nowrap">
-          <%= render "shared/ui/back", url: home_path(@home), label: t(".back", parent: descriptor) %>
-          <% if @can_create_stock_levels %>
-            <%= link_to t(".add", entity: StockLevel.model_name.human), new_home_stock_level_path(@home), class: "btn" %>
-          <% end %>
-        </div>
-      </div>
-    </header>
-    <section class="record-list-body">
-      <% if @stock_levels.load.any? %>
-        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:stock_levels) %>">
-          <%= render partial: "homes/stock_levels/stock_level", collection: @stock_levels,
-            locals: {dom_prefix: dom_id(@home, :stock_levels)} %>
-        </ul>
-        <%= render "shared/pagination", pagy: @pagy %>
-      <% elsif @pagy.count.positive? %>
-        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
-          description: t("shared.pagination.empty.body"),
-          action_label: t("shared.pagination.empty.action"), action_path: home_stock_levels_path(@home) %>
-      <% else %>
-        <%= render "shared/ui/empty_state", title: t(".empty", collection: Home.human_attribute_name(:stock_levels)) %>
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :inventory %>
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: collection_title, description: t(".lede"), hide_in_native: true %>
+    <div class="content-actions">
+      <% if @can_log %>
+        <%= link_to t(".log_entry"), new_home_inventory_log_path(@home), class: "btn", data: {variant: "outline"} %>
       <% end %>
+      <% if @can_create_stock_levels %>
+        <%= link_to t(".add_item"), "#add-item", class: "btn" %>
+      <% end %>
+    </div>
+  </header>
+
+  <% if @can_create_stock_levels %>
+    <section id="add-item" class="card scaffold-card" aria-labelledby="add-item-heading">
+      <header>
+        <h2 id="add-item-heading"><%= t(".add_form.heading") %></h2>
+      </header>
+      <section class="card-body @container">
+        <% if @add_item_options.any? %>
+          <%= form_with model: [@home, @new_stock_level], html: {novalidate: true}, class: "space-y-4" do |form| %>
+            <div class="form-grid">
+              <div class="field">
+                <%= form.label :supply_item_id, t(".add_form.supply_item"), class: "label" %>
+                <%= form.select :supply_item_id, @add_item_options, {}, class: "select w-full", required: true %>
+              </div>
+              <div class="field">
+                <%= form.label :on_hand, t(".add_form.on_hand"), class: "label" %>
+                <%= form.number_field :on_hand, min: 0, step: :any, required: true, class: "input w-full" %>
+              </div>
+            </div>
+            <%= form.button t(".add_form.submit"), class: "btn" %>
+          <% end %>
+        <% else %>
+          <p class="text-sm text-muted-foreground"><%= t(".add_form.none_left") %></p>
+        <% end %>
+        <p class="text-sm text-muted-foreground"><%= t(".add_form.hint") %></p>
+      </section>
     </section>
-  </article>
+  <% end %>
+
+  <% if @stock_levels.any? %>
+    <div class="dashboard-grid">
+      <% @stock_level_groups.each do |storage_type, stock_levels| %>
+        <section class="card scaffold-card" aria-labelledby="storage-<%= storage_type %>-heading">
+          <header>
+            <h2 id="storage-<%= storage_type %>-heading"><%= t(".storage.#{storage_type}") %></h2>
+          </header>
+          <ul class="ledger-rows" aria-label="<%= t(".storage.#{storage_type}") %>">
+            <% stock_levels.each do |stock_level| %>
+              <% supply_item = stock_level.supply_item %>
+              <li id="<%= dom_id(stock_level, :inventory) %>" class="ledger-row">
+                <span class="ledger-what">
+                  <%= link_to supply_item.name, stock_level_path(stock_level), class: "record-link" %>
+                  <% if stock_level.low_stock? %>
+                    <span class="badge badge-alert"><%= t(".low") %></span>
+                  <% end %>
+                </span>
+                <span class="ledger-nums">
+                  <span><%= t(".on_hand_html", quantity: quantity_text(stock_level.on_hand), unit: supply_item.unit) %></span>
+                  <span><%= t(".buffer_html", quantity: quantity_text(stock_level.buffer_quantity)) %></span>
+                </span>
+                <span class="content-actions">
+                  <% if @can_log %>
+                    <%= link_to new_home_inventory_log_path(@home, kind: "used", supply_item_id: supply_item.id), class: "btn", data: {variant: "outline", size: "sm"} do %>
+                      <%= t(".log_usage") %><span class="sr-only"> <%= supply_item.name %></span>
+                    <% end %>
+                    <%= link_to new_home_inventory_log_path(@home, kind: "received", supply_item_id: supply_item.id), class: "btn", data: {variant: "outline", size: "sm"} do %>
+                      <%= t(".log_received") %><span class="sr-only"> <%= supply_item.name %></span>
+                    <% end %>
+                  <% end %>
+                  <% if @can_create_stock_levels %>
+                    <%= button_to stock_level_path(stock_level), method: :delete, class: "btn", data: {variant: "ghost", size: "sm"} do %>
+                      <%= t(".remove") %><span class="sr-only"> <%= supply_item.name %></span>
+                    <% end %>
+                  <% end %>
+                </span>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+    </div>
+    <%= render "shared/pagination", pagy: @pagy %>
+  <% elsif @pagy.count.positive? %>
+    <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+      description: t("shared.pagination.empty.body"),
+      action_label: t("shared.pagination.empty.action"), action_path: home_stock_levels_path(@home) %>
+  <% else %>
+    <%= render "shared/ui/empty_state", title: t(".empty") %>
+  <% end %>
 </section>

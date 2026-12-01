@@ -98,7 +98,7 @@ class HomesController < ApplicationController
     @todays_meals = if @current_weekly_menu
       authorized_scope(@current_weekly_menu.planned_meals, type: :active_record_relation, as: :read, with: PlannedMealPolicy)
         .where(day: @today.strftime("%A").downcase).in_order_of(:meal, PlannedMeal.meals.keys)
-        .preload(:main_recipe, :alternative_recipe, :change_requests, meal_service: :served_by)
+        .preload(:weekly_menu, :main_recipe, :alternative_recipe, :change_requests, meal_service: :served_by)
     else
       PlannedMeal.none
     end

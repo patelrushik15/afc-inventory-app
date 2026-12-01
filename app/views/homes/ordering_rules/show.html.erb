@@ -1,0 +1,74 @@
+<% heading = t(".heading", home: @home.name) %>
+<% content_for :title, heading %>
+
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
+  <%= render "homes/sections", home: @home, current: :ordering_rules %>
+  <header class="page-header">
+    <%= render "shared/ui/page_heading", title: heading, description: t(".lede"), hide_in_native: true %>
+    <div class="content-actions">
+      <%= link_to t(".edit_home"), edit_home_path(@home), class: "btn", data: {variant: "outline"} %>
+      <%= link_to t(".add_item"), home_stock_levels_path(@home, anchor: "add-item"), class: "btn" %>
+    </div>
+  </header>
+
+  <section class="card scaffold-card" aria-labelledby="rules-heading">
+    <header>
+      <h2 id="rules-heading"><%= t(".items") %></h2>
+    </header>
+    <% if @stock_levels.any? %>
+      <%= form_with url: home_ordering_rules_path(@home, page: (@pagy.page if @pagy.page > 1)), method: :patch, html: {novalidate: true} do |form| %>
+        <% if @stock_levels.any? { |stock_level| stock_level.errors.any? } %>
+          <div class="px-6 pt-6 text-sm text-destructive" role="alert" tabindex="-1" autofocus>
+            <p class="font-medium"><%= t(".errors") %></p>
+          </div>
+        <% end %>
+        <div class="lines-table rules-table" role="region" tabindex="0" aria-label="<%= t(".table_label") %>">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col"><%= t(".item") %></th>
+                <th scope="col"><%= StockLevel.human_attribute_name(:buffer_quantity) %></th>
+                <th scope="col"><%= StockLevel.human_attribute_name(:pack_size) %></th>
+                <th scope="col"><%= StockLevel.human_attribute_name(:minimum_order_quantity) %></th>
+                <th scope="col"><%= StockLevel.human_attribute_name(:expected_weekly_usage) %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @stock_levels.each do |stock_level| %>
+                <% item = stock_level.supply_item %>
+                <tr id="<%= dom_id(stock_level, :rules) %>">
+                  <th scope="row" class="rules-item font-medium">
+                    <%= item.name %>
+                    <span class="block text-xs font-normal text-muted-foreground"><%= t(".unit", unit: item.unit) %></span>
+                  </th>
+                  <% Homes::OrderingRulesController::RULE_FIELDS.each do |field| %>
+                    <% field_id = "stock_levels_#{stock_level.id}_#{field}" %>
+                    <% errors = stock_level.errors.full_messages_for(field) %>
+                    <td>
+                      <%= number_field_tag "stock_levels[#{stock_level.id}][#{field}]", stock_level.public_send(field).then { |value| value && quantity_text(value) },
+                        id: field_id, step: :any, min: 0, class: "input", autocomplete: "off",
+                        aria: {label: t(".field_label", field: StockLevel.human_attribute_name(field), item: item.name), invalid: (true if errors.any?), describedby: ("#{field_id}_errors" if errors.any?)} %>
+                      <% if errors.any? %>
+                        <p class="field-errors" id="<%= field_id %>_errors"><%= errors.to_sentence %></p>
+                      <% end %>
+                    </td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-body pt-4">
+          <p class="text-sm text-muted-foreground"><%= t(".hint") %></p>
+          <div class="content-actions">
+            <%= form.button t(".save"), class: "btn" %>
+            <%= link_to t(".cancel"), home_ordering_rules_path(@home), class: "btn", data: {variant: "ghost"} %>
+          </div>
+        </div>
+      <% end %>
+      <%= render "shared/pagination", pagy: @pagy %>
+    <% else %>
+      <p class="p-6 text-sm text-muted-foreground"><%= t(".empty") %></p>
+    <% end %>
+  </section>
+</section>

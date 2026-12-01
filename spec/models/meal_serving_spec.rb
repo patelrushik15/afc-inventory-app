@@ -1,6 +1,11 @@
 require "rails_helper"
 
 RSpec.describe MealServing do
+  # The scenario's meal is Monday, Dec 7, 2026; Meal Served takes only today's meals (America/New_York).
+  around do |example|
+    travel_to(Time.zone.local(2026, 12, 7, 7, 0)) { example.run }
+  end
+
   def serving(scenario, main, alternative, served_by: scenario.owner)
     described_class.new(planned_meal: scenario.planned_meal, served_by:, diners_main: main, diners_alternative: alternative)
   end
@@ -61,9 +66,8 @@ RSpec.describe MealServing do
     carlos = create(:membership, home: scenario.home, role: "caregiver", user: create(:user, name: "Carlos Rivera")).user
     meal_serving = serving(scenario, "4", "1", served_by: carlos)
 
-    travel_to Time.zone.local(2026, 12, 7, 8, 30) do
-      expect(meal_serving.log(meal_serving.scaled_rows)).to be(true)
-    end
+    travel_to Time.zone.local(2026, 12, 7, 8, 30)
+    expect(meal_serving.log(meal_serving.scaled_rows)).to be(true)
 
     meal_service = scenario.planned_meal.reload.meal_service
     expect(meal_service).to have_attributes(served_by: carlos, diners_main: 4, diners_alternative: 1,
@@ -131,5 +135,39 @@ RSpec.describe MealServing do
       expect(second.log(second.scaled_rows)).to be(false)
     }.to not_change(InventoryLog, :count)
     expect(second.errors.of_kind?(:base, :already_served)).to be(true)
+  end
+
+  describe "today only (America/New_York)" do
+    it "refuses a meal on another day without saving anything" do
+      scenario = maple_breakfast(day: "tuesday")
+      meal_serving = serving(scenario, "4", "1")
+
+      expect {
+        expect(meal_serving.log(meal_serving.scaled_rows)).to be(false)
+      }.to not_change(MealService, :count).and not_change(InventoryLog, :count)
+      expect(meal_serving.errors.full_messages).to eq(["Meal Served is only for today's meals."])
+      expect(scenario.stock[:oats].reload.on_hand).to eq(3)
+    end
+
+    it "treats 11:30 PM Monday in New York (04:30 UTC Tuesday) as Monday, and stamps that day on the logs" do
+      scenario = maple_breakfast
+      meal_serving = serving(scenario, "4", "1")
+
+      travel_to(Time.utc(2026, 12, 8, 4, 30))
+      expect(meal_serving.log(meal_serving.scaled_rows)).to be(true)
+
+      meal_service = scenario.planned_meal.reload.meal_service
+      expect(meal_service.served_at.in_time_zone.to_date).to eq(Date.new(2026, 12, 7))
+      expect(meal_service.usage_logs.pluck(:logged_on).uniq).to eq([Date.new(2026, 12, 7)])
+    end
+
+    it "refuses Monday's meal once it is past midnight in New York" do
+      scenario = maple_breakfast
+      meal_serving = serving(scenario, "4", "1")
+
+      travel_to(Time.zone.local(2026, 12, 8, 0, 5))
+      expect(meal_serving.log(meal_serving.scaled_rows)).to be(false)
+      expect(meal_serving.errors.of_kind?(:base, :not_today)).to be(true)
+    end
   end
 end

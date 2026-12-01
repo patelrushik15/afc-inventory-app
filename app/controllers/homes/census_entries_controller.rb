@@ -8,10 +8,11 @@ class Homes::CensusEntriesController < ApplicationController
 
   def index
     authorize! @home, to: :read?, with: HomePolicy
-    @pagy, @census_entries = pagy(:offset, authorized_scope(@home.census_entries, type: :active_record_relation, as: :read, with: CensusEntryPolicy).newest_first, limit: PAGE_LIMIT)
-    new_census_entry = @home.census_entries.build
-    new_census_entry.recorded_by = current_account
+    @pagy, @census_entries = pagy(:offset, authorized_scope(@home.census_entries, type: :active_record_relation, as: :read, with: CensusEntryPolicy).newest_first.preload(:recorded_by), limit: PAGE_LIMIT)
+    new_census_entry = CensusEntry.new(home: @home, recorded_by: current_account)
     @can_create_census_entries = allowed_to?(:manage?, new_census_entry, with: CensusEntryPolicy)
+    # The census page's Update form (House Manager or Owner) posts to create, as the New page does.
+    @new_census_entry = new_census_entry if @can_create_census_entries
   end
 
   def new

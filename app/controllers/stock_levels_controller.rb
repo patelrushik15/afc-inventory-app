@@ -35,7 +35,8 @@ class StockLevelsController < ApplicationController
     @stock_level = authorized_scope(StockLevel.all, type: :active_record_relation, as: :stock, with: StockLevelPolicy).preload({home: :memberships}).find(params.expect(:id))
     authorize! @stock_level, to: :stock?, with: StockLevelPolicy
     @stock_level.destroy!
-    redirect_to stock_levels_path, status: :see_other,
+    # Remove is offered on the home's inventory; the item's logs stay.
+    redirect_to home_stock_levels_path(@stock_level.home), status: :see_other,
       success: t(".success")
   end
 

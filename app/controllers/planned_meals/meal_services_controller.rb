@@ -6,6 +6,7 @@ class PlannedMeals::MealServicesController < ApplicationController
   before_action :set_planned_meal
   verify_authorized
   before_action :authorize_serving
+  before_action :refuse_unless_today
   before_action :refuse_when_served
   before_action :build_serving
 
@@ -66,7 +67,7 @@ class PlannedMeals::MealServicesController < ApplicationController
     if @serving.log(rows)
       redirect_to home_path(@planned_meal.weekly_menu.home), status: :see_other,
         success: t(".success", meal: meal_label)
-    elsif @serving.errors.of_kind?(:base, :already_served)
+    elsif @serving.errors.of_kind?(:base, :already_served) || @serving.errors.of_kind?(:base, :not_today)
       redirect_to home_path(@planned_meal.weekly_menu.home), status: :see_other, alert: @serving.errors.full_messages.to_sentence
     elsif edited_rows
       @rows = edited_rows.each_with_index.map { |row, index| row.with(errors: @serving.logs[index].errors.full_messages_for(:quantity) + @serving.logs[index].errors.full_messages_for(:supply_item)) }
@@ -95,6 +96,14 @@ class PlannedMeals::MealServicesController < ApplicationController
     # Built apart from @planned_meal so its has_one stays the stored service (or none).
     meal_service = MealService.new(planned_meal_id: @planned_meal.id, served_by: current_account)
     authorize! meal_service, to: :read?, with: MealServicePolicy
+  end
+
+  # Meal Served is offered and accepted only for today's meals, at every step.
+  def refuse_unless_today
+    return if @planned_meal.today?
+
+    redirect_to home_path(@planned_meal.weekly_menu.home), status: :see_other,
+      alert: t("planned_meals.meal_services.not_today", meal: meal_label, date: l(@planned_meal.date, format: :full_date))
   end
 
   def refuse_when_served

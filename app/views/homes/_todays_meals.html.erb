@@ -26,7 +26,7 @@
               <span class="badge" data-variant="secondary">
                 <%= t("homes.todays_meals.served", time: l(meal_service.served_at, format: :clock), name: meal_service.served_by.name) %>
               </span>
-            <% else %>
+            <% elsif planned_meal.today? %>
               <%= link_to new_planned_meal_meal_service_path(planned_meal), class: "btn", data: {size: "sm"} do %>
                 <%= t("homes.todays_meals.meal_served") %><span class="sr-only"><%= t("homes.todays_meals.meal_served_for", meal: enum_label(planned_meal, :meal)) %></span>
               <% end %>

@@ -1,0 +1,187 @@
+---
+en:
+  homes:
+    sections:
+      label: "%{home} sections"
+      owner: Owner
+      viewer: "Signed in as %{name} · %{role}, %{home}"
+      weekly_menus: Weekly menu
+      inventory: Inventory
+      recipes: Recipes
+      census: Census
+      shopping_lists: Shopping lists
+      orders: Orders
+      menu_requests: Menu requests
+      reports: Reports
+      ordering_rules: Ordering rules
+      staff: Staff
+    stock_levels:
+      index:
+        heading: "%{home} inventory"
+        lede: Food and household supplies only. Never medications.
+        log_entry: Log an entry
+        add_item: Add item
+        empty: No items in this home's inventory yet
+        low: Low
+        on_hand_html: "On hand <b>%{quantity}</b> %{unit}"
+        buffer_html: "Buffer <b>%{quantity}</b>"
+        log_usage: Log usage
+        log_received: Log received
+        remove: Remove
+        storage:
+          pantry: Pantry
+          refrigerated: Refrigerated
+          frozen: Frozen
+          household: Household supplies
+        add_form:
+          heading: Add an item to this home
+          supply_item: Supply item (Owner's catalog)
+          on_hand: On hand
+          submit: Add to inventory
+          none_left: Every item in the Owner's catalog is already in this home's inventory.
+          hint: House Managers and the Owner add or remove items. Removing keeps the item's logs. Only the Owner sets ordering rules and adds new catalog items.
+    ordering_rules:
+      show:
+        heading: "Ordering rules · %{home}"
+        lede: Only the Owner changes these.
+        edit_home: Edit home
+        add_item: Add item
+        items: Items
+        table_label: Ordering rules for each item
+        item: Item
+        unit: "Counted in %{unit}"
+        field_label: "%{field} for %{item}"
+        hint: Leave minimum order or weekly use blank for none. Shopping lists use these rules when they are generated.
+        save: Save rules
+        cancel: Cancel
+        empty: No items in this home's inventory yet. Add items on the Inventory page.
+        errors: Some rules could not be saved. Fix the highlighted fields; nothing was changed.
+      update:
+        success: Ordering rules saved.
+    census_entries:
+      index:
+        heading: "Census · %{home}"
+        lede: Head count only. No resident names or records.
+        update: "Update %{home} census"
+        history: History
+        none: No census recorded yet.
+        since: "Since %{date} · %{name}"
+        residents:
+          one: 1 resident
+          other: "%{count} residents"
+    memberships:
+      index:
+        heading: "Staff · %{home}"
+        lede: Roles apply to this home only.
+        staff: Staff
+        empty: No staff at this home yet.
+        edit_role: Edit role
+        add_form:
+          heading: Add staff
+          email: Staff member's email
+          email_placeholder: name@example.com
+          submit: Add to %{home}
+          hint: The person signs up for Pantry Ledger first, then you add them here.
+  reports:
+    show:
+      heading: Reports
+      lede: "%{range} · %{homes}"
+      range: "%{from} – %{to}"
+      all_homes: All homes
+      homes_label: Report homes
+      range_heading: Dates
+      from: From
+      to: To
+      show: Show
+      no_homes: You are not on the staff of any home yet.
+      item_meta: "%{home} · %{quantity} %{unit}"
+      spend:
+        heading: Spend
+        by_storage: Spend by storage type
+        none: No receipts with a cost in these dates.
+      usage:
+        heading: Usage by item
+        none: Nothing was logged as used in these dates.
+      purchases_by_home:
+        heading: Purchases by home
+        none: No receipts
+        summary:
+          one: "1 receipt · %{spend}"
+          other: "%{count} receipts · %{spend}"
+      purchases_by_item:
+        heading: Purchases by item
+        none: Nothing was logged as received in these dates.
+      expected:
+        heading: Expected vs actual usage
+        search: Search items
+        search_placeholder: Item name, such as milk
+        week: Week
+        week_current: "Week of %{date} (this week)"
+        week_option: "Week of %{date}"
+        scope: "%{home}, week of %{week}."
+        table_label: Expected and actual usage by item
+        item: Item
+        storage: Storage
+        expected: Expected
+        actual: Actual
+        difference: Difference
+        quantity: "%{quantity} %{unit}"
+        over: "%{difference} (%{percent}% over)"
+        over_unexpected: "%{difference} (none expected)"
+        none: Nothing was expected or used this week.
+        no_match: "No items match “%{query}” this week."
+        no_census: Meals not yet served have no estimate because the home has no census on or before this week.
+        hint: "Food: menu needs from served meals' entered diners, and planned meals × census for meals not yet served. Household: the expected weekly usage rule. Actual: used logs that week. More than 15% over is highlighted."
+  recipes:
+    import_action: Import from link
+    lede:
+      home_version: "Home version for %{home}"
+      shared: Shared recipe
+      based_on: "based on %{recipe}"
+      created_by: "created by %{name}"
+  recipe_imports:
+    rate_limited: Too many links read in a minute. Wait a moment and try again.
+    errors:
+      no_recipe: No recipe found at that link. The page has no schema.org Recipe data; enter the recipe by hand instead.
+      invalid_url: Enter a full web address starting with http:// or https://.
+      blocked_address: That link points to a private or local address, which can't be read.
+      unreachable: That page could not be reached. Check the link and try again.
+      too_many_redirects: That link redirects too many times.
+      too_large: That page is too large to read.
+      http_error: That page could not be read (the site returned an error).
+    row:
+      not_matched: Not matched. Choose a supply item or remove this line.
+    new:
+      heading: Import a recipe from a link
+      lede_home: "For %{home} · a home version"
+      lede_shared: For your shared recipes
+      paste: Paste a link
+      url: Recipe link
+      url_placeholder: https://recipes.example.com/easy-turkey-chili
+      hint: Reads the page's schema.org Recipe data. You review and edit everything before it is saved.
+      read: Read recipe
+      cancel: Cancel
+    review:
+      heading: Review imported recipe
+      lede: "From %{source} · nothing is saved until you press Save"
+      errors: The recipe could not be saved
+      recipe: Recipe
+      ingredients: Ingredients
+      from_page: "From page: %{text}"
+      added: Added here
+      quantity_for: "Quantity for %{line}"
+      unit_for: "Unit for %{line}"
+      item_for: "Supply item for %{line}"
+      choose_item: Choose a supply item
+      not_matched: Not matched
+      remove: Remove
+      no_ingredients: No ingredients yet. Add them below.
+      add_ingredient: Add ingredient
+      add_quantity: Quantity to add
+      qty: Qty
+      add: Add
+      notice: Unmatched lines must be matched to a supply item or removed before saving.
+      save: Save recipe
+      back: Back
+    create:
+      success: "%{name} saved from the link."

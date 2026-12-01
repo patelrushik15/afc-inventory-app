@@ -19,6 +19,7 @@ en:
             base:
               no_diners: Enter at least one diner
               already_served: This meal was already marked served.
+              not_today: Meal Served is only for today's meals.
   meal_serving:
     log_note: "%{day} %{meal} served"
   homes:
@@ -80,6 +81,7 @@ en:
     meal_services:
       meal_label: "%{day} %{meal}"
       already_served: "%{meal} was already marked served."
+      not_today: "Meal Served is only for today's meals. %{meal} is on %{date}."
       new:
         title: Who ate %{meal}?
         heading: Who ate %{meal}?

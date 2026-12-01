@@ -1,16 +1,33 @@
 class Homes::StockLevelsController < ApplicationController
-  PAGE_LIMIT = 24
+  # The inventory page groups one page of stock levels by storage type; a home rarely stocks more than this.
+  PAGE_LIMIT = 100
+  ADD_OPTIONS_LIMIT = 200
 
   before_action :authenticate, only: %i[index new create]
   before_action :set_home
   verify_authorized
   verify_authorized_scoped only: %i[index]
 
+  # Inventory: the home's stock levels grouped by storage type, with Log usage / Log received on each row, and Add
+  # item / Remove for the House Manager and Owner.
   def index
     authorize! @home, to: :read?, with: HomePolicy
-    @pagy, @stock_levels = pagy(:offset, authorized_scope(@home.stock_levels, type: :active_record_relation, as: :read, with: StockLevelPolicy).order(:id).preload({supply_item: {owner: {owned_homes: :memberships}}}), limit: PAGE_LIMIT)
+    relation = authorized_scope(@home.stock_levels, type: :active_record_relation, as: :read, with: StockLevelPolicy)
+      .joins(:supply_item)
+      .merge(SupplyItem.in_order_of(:storage_type, SupplyItem.storage_types.keys))
+      .order(SupplyItem.arel_table[:name], :id)
+      .preload({supply_item: {owner: {owned_homes: :memberships}}})
+    @pagy, @stock_levels = pagy(:offset, relation, limit: PAGE_LIMIT)
+    @stock_level_groups = @stock_levels.group_by { |stock_level| stock_level.supply_item.storage_type }
     new_stock_level = @home.stock_levels.build
     @can_create_stock_levels = allowed_to?(:stock?, new_stock_level, with: StockLevelPolicy)
+    new_inventory_log = @home.inventory_logs.build
+    new_inventory_log.logged_by = current_account
+    @can_log = allowed_to?(:read?, new_inventory_log, with: InventoryLogPolicy)
+    return unless @can_create_stock_levels
+
+    @new_stock_level = StockLevel.new(home: @home, on_hand: 0)
+    @add_item_options = addable_supply_items.pluck(:name, :id)
   end
 
   def new
@@ -54,6 +71,14 @@ class Homes::StockLevelsController < ApplicationController
 
   def stock_level_params
     params.expect(stock_level: [:supply_item_id, :on_hand])
+  end
+
+  # Items the inventory's Add form offers: the home owner's catalog, as this person may read it, not yet stocked here.
+  def addable_supply_items
+    authorized_scope(SupplyItem.all, type: :active_record_relation, as: :read, with: SupplyItemPolicy)
+      .where(owner_id: @home.owner_id)
+      .where.not(id: @home.stock_levels.select(:supply_item_id))
+      .order(:name, :id).limit(ADD_OPTIONS_LIMIT)
   end
 
   def load_reference_options

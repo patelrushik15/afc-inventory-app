@@ -208,7 +208,7 @@
   .dashboard-grid {
     @apply grid items-start gap-6 lg:grid-cols-2;
   }
-  .dashboard-grid > .scaffold-card {
+  .dashboard-grid > * {
     @apply min-w-0;
   }
   .census-summary {
@@ -319,6 +319,74 @@
   }
   .lines-table .table :is(th, td):last-child {
     @apply pr-6;
+  }
+  /* Inventory, ordering rules, staff, reports, and recipe import */
+  .ledger-rows {
+    @apply divide-y divide-border;
+  }
+  .ledger-row {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 text-sm;
+  }
+  .ledger-what {
+    @apply min-w-0 flex-1 basis-40 font-medium break-words;
+  }
+  .ledger-meta {
+    @apply text-muted-foreground break-words;
+  }
+  .ledger-nums {
+    @apply flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground tabular-nums;
+  }
+  .ledger-nums b {
+    @apply font-semibold text-foreground;
+  }
+  .ledger-head {
+    @apply text-xs font-medium uppercase tracking-wide text-muted-foreground;
+  }
+  .ledger-flag {
+    @apply bg-destructive/10;
+  }
+  .badge-alert {
+    @apply border-transparent bg-red-700 text-white;
+  }
+  .card-body {
+    @apply space-y-4 px-6 py-6;
+  }
+  .form-grid {
+    @apply grid gap-4 @md:grid-cols-2;
+  }
+  .form-grid > .wide {
+    @apply @md:col-span-2;
+  }
+  .inline-fields {
+    @apply flex flex-wrap items-end gap-2;
+  }
+  .inline-fields > .field {
+    @apply w-auto min-w-40;
+  }
+  .inline-fields .input,
+  .inline-fields .select {
+    @apply w-auto min-w-0;
+  }
+  .qty-input {
+    @apply w-24;
+  }
+  .rules-table .input {
+    @apply w-24;
+  }
+  .rules-item {
+    @apply min-w-40;
+  }
+  .spend-bar {
+    @apply h-2 overflow-hidden rounded-full bg-muted;
+  }
+  .spend-bar > span {
+    @apply block h-full bg-primary;
+  }
+  .home-switch {
+    @apply flex flex-wrap items-center gap-1;
+  }
+  .home-sections {
+    @apply flex flex-wrap gap-1 border-b border-border pb-3;
   }
   .mobile-records {
     @apply hidden;

@@ -17,6 +17,16 @@ class ApplicationController < ActionController::Base
   end
   helper_method :current_account
 
+  # The header's home switcher: only homes the person owns or belongs to.
+  def switcher_homes
+    return [] unless current_account
+
+    @switcher_homes ||= authorized_scope(Home.all, type: :active_record_relation, as: :read, with: HomePolicy)
+      .order(:name, :id).limit(SWITCHER_HOMES_LIMIT).to_a
+  end
+  helper_method :switcher_homes
+  SWITCHER_HOMES_LIMIT = 12
+
   def authenticate
     rodauth.require_account
   end

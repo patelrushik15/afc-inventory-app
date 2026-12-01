@@ -45,7 +45,18 @@ Rails.application.routes.draw do
     resources :shopping_lists, only: %i[index new create], module: :homes
     resources :recipes, only: %i[index new create], module: :homes
     resources :memberships, only: %i[index new create], module: :homes
+    # The Owner's one editable table of this home's stock level rules.
+    resource :ordering_rules, only: %i[show update], module: :homes
+    # Recipe import for a home version: link → review (nothing saved) → Save.
+    resource :recipe_import, only: %i[new create], controller: "recipe_imports" do
+      post :review
+    end
   end
+  # Recipe import for a shared recipe (the Owner's library).
+  resource :recipe_import, only: %i[new create] do
+    post :review
+  end
+  get "reports", to: "reports#show", as: :reports
   resources :memberships, only: %i[show edit update destroy]
   resources :supply_items, only: %i[index show new create edit update destroy]
   resources :recipes, only: %i[index show new create edit update destroy] do

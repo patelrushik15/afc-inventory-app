@@ -63,4 +63,35 @@ RSpec.describe PlannedMeal, type: :model do
     expect(MenuChangeRequest.exists?(referencing_record.id)).to be(false)
     expect(User.exists?(retained_requested_by.id)).to be(true)
   end
+
+  describe "#date and #today?" do
+    it "places each day in its menu's week" do
+      menu = build(:weekly_menu, week_of: Date.new(2026, 12, 7))
+      expect(build(:planned_meal, weekly_menu: menu, day: "monday").date).to eq(Date.new(2026, 12, 7))
+      expect(build(:planned_meal, weekly_menu: menu, day: "sunday").date).to eq(Date.new(2026, 12, 13))
+    end
+
+    it "keeps a week that starts on another weekday within its seven days" do
+      menu = build(:weekly_menu, week_of: Date.new(2026, 12, 9))
+      expect(build(:planned_meal, weekly_menu: menu, day: "wednesday").date).to eq(Date.new(2026, 12, 9))
+      expect(build(:planned_meal, weekly_menu: menu, day: "monday").date).to eq(Date.new(2026, 12, 14))
+    end
+
+    it "follows New York's date, not UTC's, around midnight and the DST change" do
+      menu = build(:weekly_menu, week_of: Date.new(2026, 11, 2))
+      sunday = build(:planned_meal, weekly_menu: menu, day: "sunday")
+      monday = build(:planned_meal, weekly_menu: menu, day: "monday")
+
+      # Sunday, Nov 1, 2026 is the fall-back day; 11:30 PM EST is 04:30 UTC Monday.
+      travel_to(Time.utc(2026, 11, 2, 4, 30)) do
+        expect(monday.today?).to be(false)
+      end
+      travel_to(Time.utc(2026, 11, 2, 5, 0)) do
+        expect(monday.today?).to be(true)
+      end
+      travel_to(Time.utc(2026, 11, 9, 4, 59)) do
+        expect(sunday.today?).to be(true)
+      end
+    end
+  end
 end

@@ -67,7 +67,7 @@ class PlannedMeals::ChangeRequestsController < ApplicationController
   private
 
   def set_planned_meal
-    @planned_meal = authorized_scope(PlannedMeal.all, type: :active_record_relation, as: :read, with: PlannedMealPolicy).preload({weekly_menu: {home: :memberships}}).find(params.expect(:planned_meal_id))
+    @planned_meal = authorized_scope(PlannedMeal.all, type: :active_record_relation, as: :read, with: PlannedMealPolicy).preload(:main_recipe, :alternative_recipe, {weekly_menu: {home: :memberships}}).find(params.expect(:planned_meal_id))
   end
 
   def menu_change_request_params
