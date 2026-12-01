@@ -1,0 +1,56 @@
+<% content_for :title, t(".title", order: order_label(@purchase_order)) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", home: @home.name, week: @week), description: t(".description") %>
+    </header>
+    <section class="space-y-6">
+      <h2 class="text-base font-semibold"><%= t(".rows_heading") %></h2>
+      <%= form_with url: purchase_order_split_receipt_path(@purchase_order), method: :post, scope: :split_receipt,
+        html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <% if @receipt.errors[:base].any? %>
+          <div class="alert" data-variant="destructive" role="alert" id="split_receipt_errors">
+            <p><%= @receipt.errors.full_messages_for(:base).to_sentence %></p>
+          </div>
+        <% end %>
+        <ul class="receipt-rows" aria-label="<%= t(".rows_heading") %>">
+          <% @rows.each do |row| %>
+            <% line = row.line %>
+            <% prefix = "split_receipt_lines_#{line.id}" %>
+            <% error_id = "#{prefix}_errors" %>
+            <% aria = row.errors.any? ? {invalid: true, describedby: error_id} : nil %>
+            <li id="<%= dom_id(line, :split) %>">
+              <span class="flex items-center gap-2">
+                <%= hidden_field_tag "split_receipt[lines][#{line.id}][received]", "0", id: nil %>
+                <%= check_box_tag "split_receipt[lines][#{line.id}][received]", "1", row.checked, id: "#{prefix}_received", class: "input" %>
+                <label for="<%= prefix %>_received" class="font-medium"><%= line.supply_item.name %></label>
+              </span>
+              <span class="content-actions">
+                <label class="sr-only" for="<%= prefix %>_quantity"><%= t(".quantity_label", item: line.supply_item.name) %></label>
+                <%= number_field_tag "split_receipt[lines][#{line.id}][quantity]", quantity_text(row.quantity), id: "#{prefix}_quantity",
+                  step: "any", min: 0, autocomplete: "off", class: "input w-24", aria: %>
+                <span class="text-sm"><%= t(".remaining", remaining: quantity_text(OrderReceipt.remaining(line)), unit: line.supply_item.unit) %></span>
+                <label class="sr-only" for="<%= prefix %>_cost"><%= t(".cost_label", item: line.supply_item.name) %></label>
+                <%= number_field_tag "split_receipt[lines][#{line.id}][cost]", row.cost, id: "#{prefix}_cost",
+                  step: "0.01", min: 0, autocomplete: "off", placeholder: t(".cost_placeholder"), class: "input w-28", aria: %>
+              </span>
+              <%= render "shared/ui/field_errors", errors: row.errors.map { |message| "#{line.supply_item.name}: #{message}" }, id: error_id %>
+            </li>
+          <% end %>
+        </ul>
+        <% if @received_lines.any? %>
+          <p class="text-sm text-muted-foreground">
+            <%= t(".already_received", items: @received_lines.map { |line| "#{line.supply_item.name} #{quantity_text(line.received_quantity)} #{line.supply_item.unit}" }.to_sentence) %>
+          </p>
+        <% end %>
+        <p class="text-sm text-muted-foreground"><%= t(".hint") %></p>
+
+        <div class="form-actions">
+          <%= form.button t(".log_receipt"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".cancel"), purchase_order_path(@purchase_order), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>

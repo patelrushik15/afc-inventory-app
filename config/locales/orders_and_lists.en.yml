@@ -1,0 +1,168 @@
+---
+en:
+  date:
+    formats:
+      full_date: "%B %-d, %Y"
+      month_day_year: "%b %-d, %Y"
+  activemodel:
+    errors:
+      models:
+        order_receipt:
+          attributes:
+            base:
+              nothing_checked: Check at least one item
+              not_receivable: This order can no longer be received.
+        shopping_list_generation:
+          attributes:
+            base:
+              not_draft: An approved shopping list cannot be regenerated.
+              no_weekly_menu: There is no weekly menu for the week of %{week}. Create it first.
+              no_census: There is no census on or before %{week}. Record the census first.
+  activerecord:
+    errors:
+      models:
+        purchase_order:
+          attributes:
+            base:
+              not_cancellable: This order can no longer be cancelled.
+  order_receipt:
+    log_note: Order for week of %{week}
+  shopping_lists:
+    show:
+      page_title: Shopping list · week of %{week}
+      lines:
+        item: Item
+        needed: Need
+        on_hand: On hand
+        packs: Packs
+        order: Order
+        received: Received
+        table_label: Items to order, scrollable table
+        empty_generate: No items yet. Generate fills this list from the week's menu and census.
+    shopping_list:
+      heading: Shopping list · week of %{week}
+      residents:
+        one: "%{count} resident"
+        other: "%{count} residents"
+      planned_from: alternatives planned from recent meals served
+      generate: Generate
+      regenerate: Regenerate
+    generate:
+      success:
+        zero: List generated. Nothing needs ordering this week.
+        one: List generated with 1 item to order.
+        other: List generated with %{count} items to order.
+  purchase_orders:
+    label: "%{home} · week of %{week}"
+    index:
+      description: Your homes' orders, newest first
+    show:
+      lines:
+        heading: Items on this order
+        item: Item
+        ordered: Ordered
+        received: Received
+        status: Status
+        empty: This order has no items.
+        table_label: Order items, scrollable table
+    line:
+      received: "%{received} of %{ordered} received"
+      received_extra: "%{text} (+%{extra} extra)"
+      status:
+        pending: Pending
+        received: Received
+        cancelled: Cancelled
+    summary:
+      pending: Pending · created %{date}
+      open: "%{state} · %{progress}"
+      progress:
+        one: "%{received} of 1 item received"
+        other: "%{received} of %{count} items received"
+      received_items: "%{progress} (%{items})"
+      placed: Placed %{date}
+      cancelled: "Cancelled %{date} · Reason: %{reason}"
+    badges:
+      received: Received ✓
+      received_on: Received ✓ %{date}
+    actions:
+      place: Order Placed
+      split_receipt: Split Receipt
+      receive: Order Received
+      cancel: Cancel order
+      for: ": %{order}"
+    receiving:
+      not_receivable: This order is %{state} and cannot be received.
+    receipts:
+      new:
+        title: "Order Received: %{order}"
+        heading:
+          one: Log receipt of Order for week of %{week} — 1 remaining item?
+          other: Log receipt of Order for week of %{week} — %{count} remaining items?
+        already_received:
+          one: "%{items} was already received."
+          other: "%{items} were already received."
+        rows_label: Remaining items
+        no_rows: Nothing on this order is still pending.
+        log_receipt: Log Receipt
+        edit: Edit
+        cancel: Cancel
+        hint:
+          zero: Log Receipt adds no entries and marks the order received.
+          one: Log Receipt adds 1 received entry tied to this order, raises on hand, and marks the order received.
+          other: Log Receipt adds %{count} received entries tied to this order, raises on hand, and marks the order received.
+      edit:
+        title: "Edit receipt: %{order}"
+        heading: Edit receipt · %{home}, week of %{week}
+        description: What actually arrived
+        rows_heading: Items received
+        quantity_label: Quantity of %{item}
+        cost_label: Cost of %{item}
+        cost_placeholder: Cost $
+        remove: Remove
+        no_rows: No items. Add what arrived below, or Log Receipt to mark the order received with nothing logged.
+        add_heading: Add item
+        add_item_label: Supply item to add
+        add_prompt: Choose a supply item
+        add_quantity_label: Quantity to add
+        add_quantity_placeholder: Qty
+        add_cost_label: Cost to add
+        add: Add
+        notice: Log Receipt records exactly these rows as received, raises on hand, and marks the order received.
+        log_receipt: Log Receipt
+        back: Back
+        cancel: Cancel
+      create:
+        success:
+          zero: Order for week of %{week} marked received.
+          one: Logged 1 item received. Order for week of %{week} marked received.
+          other: Logged %{count} items received. Order for week of %{week} marked received.
+    split_receipts:
+      new:
+        title: "Split Receipt: %{order}"
+        heading: Split receipt · %{home}, week of %{week}
+        description: Check what arrived in this delivery
+        rows_heading: Still pending
+        quantity_label: Quantity of %{item}
+        cost_label: Cost of %{item}
+        cost_placeholder: Cost $
+        remaining: of %{remaining} %{unit} remaining
+        already_received: "Already received: %{items}."
+        hint: Check at least one item. Quantities default to what is still pending.
+        log_receipt: Log Receipt
+        cancel: Cancel
+      create:
+        success:
+          one: Logged 1 item received for week of %{week}.
+          other: Logged %{count} items received for week of %{week}.
+    cancellations:
+      not_cancellable: This order is %{state} and cannot be cancelled.
+      new:
+        title: "Cancel order: %{order}"
+        heading: Cancel %{home} order for week of %{week}?
+        partial: "Partially received: %{received} stays received. Only %{pending} still pending is cancelled."
+        reason_label: Reason (required)
+        hint: Received items and their logs stay. A blank reason keeps the order open.
+        cancel_order: Cancel order
+        keep_order: Keep order
+      create:
+        success: Order cancelled.

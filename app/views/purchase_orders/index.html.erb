@@ -3,12 +3,12 @@
 <section class="page-section content-list hotwire-native:py-6">
   <article class="card scaffold-card">
     <header>
-      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+      <%= render "shared/ui/page_heading", title: t(".heading"), description: t(".description"), hide_in_native: true %>
 
     </header>
     <section class="record-list-body">
       <% if @purchase_orders.load.any? %>
-        <ul class="item-group record-list">
+        <ul id="order_rows" class="order-rows" aria-label="<%= t(".heading") %>">
           <%= render partial: "purchase_orders/list_item", collection: @purchase_orders, as: :purchase_order,
             locals: {dom_prefix: :list} %>
         </ul>

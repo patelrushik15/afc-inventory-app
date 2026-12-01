@@ -86,6 +86,7 @@ Rails.application.routes.draw do
   resources :shopping_lists, only: %i[index show destroy] do
     member do
       patch :approve
+      patch :generate
     end
     resources :lines, only: %i[index new create], module: :shopping_lists
   end
@@ -97,6 +98,14 @@ Rails.application.routes.draw do
       patch :receive
     end
     resources :receipt_logs, only: %i[index], module: :purchase_orders
+    # Order Received: confirm (new) → Log Receipt, or Edit the rows → Log Receipt. Only create saves.
+    resource :receipt, only: %i[new create edit], module: :purchase_orders do
+      post :edit, action: :revise
+    end
+    # Split Receipt: a checklist of the still-pending lines.
+    resource :split_receipt, only: %i[new create], module: :purchase_orders
+    # Cancel order: the reason and the cancellation in one step.
+    resource :cancellation, only: %i[new create], module: :purchase_orders
   end
   resources :shopping_list_lines, only: %i[show edit update destroy]
   resource :account, only: %i[show edit update]

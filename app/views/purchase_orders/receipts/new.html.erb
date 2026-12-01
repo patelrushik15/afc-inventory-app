@@ -1,0 +1,32 @@
+<% content_for :title, t(".title", order: order_label(@purchase_order)) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", week: @week, count: @rows.size) %>
+    </header>
+    <section class="space-y-6">
+      <p class="text-sm text-muted-foreground">
+        <%= @home.name %><% if @received_lines.any? %> · <%= t(".already_received", count: @received_lines.size, items: @received_lines.map { |line| line.supply_item.name }.to_sentence) %><% end %>
+      </p>
+      <% if @rows.any? %>
+        <ul class="receipt-rows" aria-label="<%= t(".rows_label") %>">
+          <% @rows.each do |row| %>
+            <li>
+              <span class="font-medium"><%= row.supply_item.name %></span>
+              <span class="tabular-nums"><strong><%= quantity_text(row.quantity) %></strong> <%= row.supply_item.unit %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm"><%= t(".no_rows") %></p>
+      <% end %>
+      <div class="content-actions">
+        <%= button_to t(".log_receipt"), purchase_order_receipt_path(@purchase_order), method: :post, class: "btn", form_class: "contents" %>
+        <%= link_to t(".edit"), edit_purchase_order_receipt_path(@purchase_order), class: "btn", data: {variant: "outline"} %>
+        <%= link_to t(".cancel"), purchase_order_path(@purchase_order), class: "btn", data: {variant: "ghost"} %>
+      </div>
+      <p class="text-sm text-muted-foreground"><%= t(".hint", count: @rows.size) %></p>
+    </section>
+  </article>
+</section>

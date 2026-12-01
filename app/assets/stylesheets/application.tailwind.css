@@ -271,6 +271,34 @@
   .usage-add {
     @apply space-y-2;
   }
+  /* Shopping lists and orders */
+  .order-rows {
+    @apply divide-y divide-border;
+  }
+  .order-row {
+    @apply flex flex-wrap items-center justify-between gap-3 px-6 py-4;
+  }
+  .order-summary {
+    @apply grid min-w-0 flex-1 basis-60 gap-0.5;
+  }
+  .order-title {
+    @apply text-sm font-semibold break-words;
+  }
+  a.order-title {
+    @apply rounded-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  }
+  .order-meta {
+    @apply text-sm text-muted-foreground break-words;
+  }
+  .receipt-rows {
+    @apply divide-y divide-border;
+  }
+  .receipt-rows > li {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-sm first:pt-0 last:pb-0;
+  }
+  .receipt-rows > li > .field-errors {
+    @apply basis-full;
+  }
   .print-sheet {
     @apply overflow-x-auto rounded-xl border border-border bg-card p-4;
   }
@@ -279,6 +307,18 @@
   }
   .print-sheet :is(th, td) {
     @apply border border-border p-2 align-top whitespace-normal break-words;
+  }
+  .lines-table {
+    @apply overflow-x-auto;
+  }
+  .lines-table .table :is(th, td) {
+    @apply px-3 whitespace-nowrap;
+  }
+  .lines-table .table :is(th, td):first-child {
+    @apply pl-6 whitespace-normal;
+  }
+  .lines-table .table :is(th, td):last-child {
+    @apply pr-6;
   }
   .mobile-records {
     @apply hidden;

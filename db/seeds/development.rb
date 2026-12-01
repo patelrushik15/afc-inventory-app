@@ -384,6 +384,7 @@ ShoppingListLine.find_or_create_by!(shopping_list: maple_nov_30, supply_item: eg
   shopping_list_line.on_hand_at_generation = BigDecimal(0)
   shopping_list_line.packs_to_order = 2
   shopping_list_line.order_quantity = BigDecimal(2)
+  shopping_list_line.received_quantity = BigDecimal(2)
 end
 
 maple_nov_30.approve! if maple_nov_30.draft?

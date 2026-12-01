@@ -1,14 +1,40 @@
-<%
-  descriptor = if allowed_to?(:read?, @purchase_order.shopping_list, with: ShoppingListPolicy)
-    l(@purchase_order.shopping_list.week_of, format: :long)
-  else
-    PurchaseOrder.model_name.human
-  end
-%>
-<% content_for :title, t(".title", descriptor: descriptor) %>
+<% content_for :title, t(".title", descriptor: order_label(@purchase_order)) %>
 
 <section class="page-section content-detail hotwire-native:py-6">
   <%= render "purchase_order", purchase_order: @purchase_order %>
+  <section class="card scaffold-card" aria-labelledby="order-lines-heading">
+    <header>
+      <h2 id="order-lines-heading"><%= t(".lines.heading") %></h2>
+    </header>
+    <section class="record-list-body">
+      <% if @lines.any? %>
+        <div class="lines-table" role="region" tabindex="0" aria-label="<%= t(".lines.table_label") %>">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col"><%= t(".lines.item") %></th>
+                <th scope="col"><%= t(".lines.ordered") %></th>
+                <th scope="col"><%= t(".lines.received") %></th>
+                <th scope="col"><%= t(".lines.status") %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @lines.each do |line| %>
+                <tr id="<%= dom_id(line, :order) %>">
+                  <th scope="row" class="font-medium"><%= line.supply_item.name %></th>
+                  <td class="tabular-nums"><%= quantity_text(line.order_quantity) %> <%= line.supply_item.unit %></td>
+                  <td class="tabular-nums"><%= received_text(line) %></td>
+                  <td><%= line_status(@purchase_order, line) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".lines.empty") %></p>
+      <% end %>
+    </section>
+  </section>
   <section class="card scaffold-card" aria-labelledby="receipt-logs-collection">
     <header>
       <h2 id="receipt-logs-collection"><%= PurchaseOrder.human_attribute_name(:receipt_logs) %></h2>

@@ -1,0 +1,77 @@
+<% content_for :title, t(".title", order: order_label(@purchase_order)) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", home: @home.name, week: @week), description: t(".description") %>
+    </header>
+    <section class="space-y-6">
+      <h2 class="text-base font-semibold"><%= t(".rows_heading") %></h2>
+      <%= form_with url: purchase_order_receipt_path(@purchase_order), method: :post, scope: :receipt,
+        html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <%= form.hidden_field :edited, value: 1 %>
+        <% if @receipt.errors[:base].any? %>
+          <div class="alert" data-variant="destructive" role="alert">
+            <p><%= @receipt.errors.full_messages_for(:base).to_sentence %></p>
+          </div>
+        <% end %>
+        <%# Enter in a quantity logs the rows rather than pressing the first row's Remove. %>
+        <%= form.button t(".log_receipt"), class: "sr-only", tabindex: -1, aria: {hidden: true} %>
+        <% if @rows.any? %>
+          <ul class="receipt-rows" aria-label="<%= t(".rows_heading") %>">
+            <% @rows.each_with_index do |row, index| %>
+              <% field_id = "receipt_rows_#{index}_quantity" %>
+              <% cost_id = "receipt_rows_#{index}_cost" %>
+              <% error_id = "receipt_rows_#{index}_errors" %>
+              <% aria = row.errors.any? ? {invalid: true, describedby: error_id} : nil %>
+              <li id="receipt_row_<%= index %>">
+                <span class="font-medium"><%= row.supply_item.name %></span>
+                <span class="content-actions">
+                  <%= hidden_field_tag "receipt[rows][#{index}][supply_item_id]", row.supply_item.id, id: nil %>
+                  <label class="sr-only" for="<%= field_id %>"><%= t(".quantity_label", item: row.supply_item.name) %></label>
+                  <%= number_field_tag "receipt[rows][#{index}][quantity]", quantity_text(row.quantity), id: field_id,
+                    step: "any", min: 0, autocomplete: "off", class: "input w-24", aria: %>
+                  <span class="text-sm"><%= row.supply_item.unit %></span>
+                  <label class="sr-only" for="<%= cost_id %>"><%= t(".cost_label", item: row.supply_item.name) %></label>
+                  <%= number_field_tag "receipt[rows][#{index}][cost]", row.cost, id: cost_id,
+                    step: "0.01", min: 0, autocomplete: "off", placeholder: t(".cost_placeholder"), class: "input w-28", aria: %>
+                  <%= button_tag type: "submit", name: "remove", value: index,
+                    formaction: edit_purchase_order_receipt_path(@purchase_order), formnovalidate: true,
+                    class: "btn", data: {size: "sm", variant: "ghost"} do %>
+                    <%= t(".remove") %><span class="sr-only"> <%= row.supply_item.name %></span>
+                  <% end %>
+                </span>
+                <%= render "shared/ui/field_errors", errors: row.errors.map { |message| "#{row.supply_item.name}: #{message}" }, id: error_id %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-sm"><%= t(".no_rows") %></p>
+        <% end %>
+
+        <fieldset class="usage-add">
+          <legend class="label"><%= t(".add_heading") %></legend>
+          <div class="content-actions">
+            <label class="sr-only" for="receipt_add_supply_item_id"><%= t(".add_item_label") %></label>
+            <%= form.select :add_supply_item_id, @add_options, {include_blank: t(".add_prompt")}, class: "select" %>
+            <label class="sr-only" for="receipt_add_quantity"><%= t(".add_quantity_label") %></label>
+            <%= form.number_field :add_quantity, step: "any", min: 0, placeholder: t(".add_quantity_placeholder"), class: "input w-24" %>
+            <label class="sr-only" for="receipt_add_cost"><%= t(".add_cost_label") %></label>
+            <%= form.number_field :add_cost, step: "0.01", min: 0, placeholder: t(".cost_placeholder"), class: "input w-28" %>
+            <%= button_tag t(".add"), type: "submit", name: "add", value: 1,
+              formaction: edit_purchase_order_receipt_path(@purchase_order), formnovalidate: true,
+              class: "btn", data: {size: "sm", variant: "outline"} %>
+          </div>
+        </fieldset>
+
+        <p class="text-sm text-muted-foreground"><%= t(".notice") %></p>
+
+        <div class="form-actions">
+          <%= form.button t(".log_receipt"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".back"), new_purchase_order_receipt_path(@purchase_order), class: "btn", data: {variant: "outline", size: "lg"} %>
+          <%= link_to t(".cancel"), purchase_order_path(@purchase_order), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>

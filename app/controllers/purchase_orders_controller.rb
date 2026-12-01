@@ -8,13 +8,14 @@ class PurchaseOrdersController < ApplicationController
   verify_authorized_scoped only: %i[index show]
 
   def index
-    relation = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).newest_first.preload({home: :memberships}, {shopping_list: {home: :memberships}})
+    relation = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).newest_first.preload({home: :memberships}, {shopping_list: [{home: :memberships}, {lines: :supply_item}]})
     @pagy, @purchase_orders = pagy(:offset, relation, limit: PAGE_LIMIT)
   end
 
   def show
-    @purchase_order = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).preload({home: :memberships}, {shopping_list: {home: :memberships}}).find(params.expect(:id))
+    @purchase_order = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).preload({home: :memberships}, {shopping_list: [{home: :memberships}, {lines: :supply_item}]}).find(params.expect(:id))
     authorize! @purchase_order, to: :read?, with: PurchaseOrderPolicy
+    @lines = authorized_scope(@purchase_order.shopping_list.lines, type: :active_record_relation, as: :read, with: ShoppingListLinePolicy).order(:id).preload(:supply_item).to_a
     @receipt_logs_pagy, @receipt_logs = pagy(:countless, authorized_scope(@purchase_order.receipt_logs, type: :active_record_relation, as: :read, with: InventoryLogPolicy).order(:id).preload({home: :memberships}, {supply_item: {owner: {owned_homes: :memberships}}}), page: 1, limit: 5)
   end
 
@@ -79,7 +80,12 @@ class PurchaseOrdersController < ApplicationController
   def receive
     @purchase_order = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).preload({home: :memberships}).find(params.expect(:id))
     authorize! @purchase_order, to: :read?, with: PurchaseOrderPolicy
-    @purchase_order.receive!
+    # The one-click Order Received: logs every still-pending line for its remaining quantity, then receive!.
+    receipt = OrderReceipt.new(@purchase_order, received_by: current_account)
+    unless receipt.log(receipt.remaining_rows, mode: :full)
+      refusal = receipt.errors.of_kind?(:base, :not_receivable) ? t(".refused") : receipt.refused_logs.flat_map { |log| log.errors.full_messages }.to_sentence
+      return redirect_to(purchase_order_path(@purchase_order), alert: refusal, status: :see_other)
+    end
     destination = PurchaseOrderPolicy.new(@purchase_order, user: current_account).apply(:read?) ? purchase_order_path(@purchase_order) : purchase_orders_path
     redirect_to destination, status: :see_other,
       success: t(".success")

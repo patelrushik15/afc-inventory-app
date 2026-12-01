@@ -38,8 +38,37 @@ resident records; the census is a head count.
 - First Draft defect: the generated home page read the signed-in User's owned_homes once per staff row when a home has
   two or more staff (`rspec ./spec/requests/homes_spec.rb:290` raised Bullet); the staff list now preloads
   `user: :owned_homes`.
-- Remaining: the custom flows below (list generation and optimizer, order receipt/split/cancel form, recipe import,
-  reports, ordering rules, inventory grouping, staff, home switcher, screen integration).
+- Written (batch 3, uncommitted): shopping list Generate/Regenerate (`PATCH /shopping_lists/:id/generate`, House
+  Manager/Owner, drafts only; `ShoppingListGeneration` replaces the lines in one transaction with the list locked) and
+  the pure-Ruby `PackOptimizer`; shopping list page per `shopping-list.html` (heading, residents, status badge, lines
+  table with need, on hand, packs, order, received). Orders list and order page per `orders.html` (state line, buttons
+  only for those allowed, received date badge, cancel reason, an Items table with "12 of 10 received (+2 extra)").
+  Order Received (`/purchase_orders/:id/receipt/new` confirm → Log Receipt, or `/receipt/edit` rows → Log Receipt),
+  Split Receipt (`/purchase_orders/:id/split_receipt/new`), and Cancel order (`/purchase_orders/:id/cancellation/new`,
+  `PurchaseOrder#cancel_with_reason`). `OrderReceipt` logs each row as a Received log linked to the order through the
+  InventoryLog on-hand callbacks, raises received quantities, and fires `receive!`/`receive_part!`, all in one
+  transaction with the order locked. The seeded Nov 30 eggs line now records its 2 received.
+- Decisions (batch 3): Generate is refused with a message when the week has no weekly menu or the home has no census
+  on or before week_of (rather than generating from expected usage alone or a census of 0). Each item's need is rounded
+  to 2 decimals before the buffer and packs are applied, and the stored `quantity_needed` is that need (before buffer
+  and on hand), as in the seeded lines. Only items needed by this week's recipes or with an expected weekly usage are
+  considered; an item below its buffer but needed by neither is not restocked by the list (Low stock shows it). The
+  history window is the 28 days before the moment of generation, by `served_at`, matching slots by the planned meal's
+  day and meal. Planned alternatives are not capped by the census (census 1 with 1 alternative plans 0 main).
+  Generated lines are created in recipe/consolidation order.
+- Decisions (batch 3, orders): the receipt steps are separate pages; Edit carries its rows (item, quantity, cost) in the
+  query string like Meal Served's Edit, so nothing is stored until Log Receipt. Edit's Add lists the home owner's whole
+  catalog; an added item that is on the order raises that line's received quantity, one that is not is only logged.
+  Logging Edit with every row removed marks the order Received with no logs (as with Meal Served). Order Received
+  marks the order Received even when Edit logged less than remaining (the notes' "dish soap changed to 1" example).
+  Split Receipt's checkboxes start unchecked (the person checks what arrived; the sketch's single row was shown
+  checked). The generated one-click `PATCH /purchase_orders/:id/receive` now logs every remaining line before
+  `receive!` (same as Log Receipt), so no path marks an order received without its logs; the generated
+  `receive_part` and `cancel` actions are unchanged but their bare buttons are replaced by Split Receipt and the Cancel
+  order form (the generated `cancel` still requires a saved reason). Cancel order uses a primary button: the theme's
+  destructive button fails the contrast audit.
+- Remaining: the custom flows below (recipe import, reports, ordering rules, inventory grouping, staff, home switcher,
+  and the other screens' integration).
 
 ### Home dashboard (custom page, `sketches/home.html`)
 Compose the generated Home details page into a dashboard for one home: today's meals (main and alternative) from the
@@ -252,7 +281,11 @@ here.
 - Meal Served: whether serving should also be allowed for past days, and whether rounding to 2 decimals suits counting units like dozen.
 - Time zone: the app runs on UTC, so "today's meals" and served times follow UTC until `config.time_zone` is set to the
   homes' zone (the seeds use -05:00).
-- Split receipt: should a delivery larger than the remaining amount be accepted?
+- Split receipt: a delivery larger than the remaining amount is accepted (owner decision, written in batch 3).
+- Shopping list: should an item below its buffer that this week's menu does not use (and that has no expected weekly
+  usage) be added to the list to restock it? Currently not.
+- Order receipt: should Order Received refuse logging with every row removed, instead of marking the order Received
+  with nothing logged?
 - Expected weekly usage for food items: also added to shopping lists when set (assumed yes).
 - Should shopping-list lines be editable only while the list is Draft? (Plan allows House Manager/Owner edits any time.)
 - Deleting an Account is not offered; References to people use restrict.

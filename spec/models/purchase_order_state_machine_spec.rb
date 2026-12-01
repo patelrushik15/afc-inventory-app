@@ -165,6 +165,45 @@ RSpec.describe PurchaseOrder, type: :model do
     expect(record.status).to eq("cancelled")
   end
 
+  it "cancel transitions status from pending" do
+    record = build(:purchase_order)
+    record.write_attribute(:status, "pending")
+    record.cancel_reason = "Supplier closed for the holiday; bought locally instead."
+    record.save!
+
+    expect(record.may_cancel?).to be(true)
+    record.cancel!
+    record.reload
+    expect(record.status).to eq("cancelled")
+    expect(record.cancelled_at).to be_present
+  end
+
+  it "cancel transitions status from placed" do
+    record = build(:purchase_order)
+    record.write_attribute(:status, "placed")
+    record.cancel_reason = "Supplier closed for the holiday; bought locally instead."
+    record.save!
+
+    expect(record.may_cancel?).to be(true)
+    record.cancel!
+    record.reload
+    expect(record.status).to eq("cancelled")
+    expect(record.cancelled_at).to be_present
+  end
+
+  it "cancel transitions status from partially_received" do
+    record = build(:purchase_order)
+    record.write_attribute(:status, "partially_received")
+    record.cancel_reason = "Supplier closed for the holiday; bought locally instead."
+    record.save!
+
+    expect(record.may_cancel?).to be(true)
+    record.cancel!
+    record.reload
+    expect(record.status).to eq("cancelled")
+    expect(record.cancelled_at).to be_present
+  end
+
   it "cancel rejects status from received" do
     record = build(:purchase_order)
     record.write_attribute(:status, "received")

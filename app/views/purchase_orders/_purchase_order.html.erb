@@ -1,36 +1,28 @@
 <%# locals: (purchase_order:) %>
-<%
-  descriptor = if allowed_to?(:read?, purchase_order.shopping_list, with: ShoppingListPolicy)
-    l(purchase_order.shopping_list.week_of, format: :long)
-  else
-    PurchaseOrder.model_name.human
-  end
-%>
+<% can_decide = allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
+<% can_receive = purchase_order.may_receive? && allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
 <article id="<%= dom_id(purchase_order) %>" class="card scaffold-card">
   <header class="record-header">
-    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <%= render "shared/ui/page_heading", title: order_label(purchase_order), description: order_summary(purchase_order), hide_in_native: true %>
     <div class="record-toolbar">
       <div class="content-actions">
         <%= render "shared/ui/back", url: purchase_orders_path, label: t(".back") %>
 
-        <% if allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
+        <% if can_decide %>
           <%= render "shared/ui/edit", url: edit_purchase_order_path(purchase_order), label: t(".edit_action") %>
         <% end %>
-        <% if purchase_order.may_place? && allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
-          <%= button_to t(".events.place"), place_purchase_order_path(purchase_order),
+        <% if purchase_order.may_place? && can_decide %>
+          <%= button_to t("purchase_orders.actions.place"), place_purchase_order_path(purchase_order),
             method: :patch, class: "btn" %>
         <% end %>
-        <% if purchase_order.may_receive_part? && allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
-          <%= button_to t(".events.receive_part"), receive_part_purchase_order_path(purchase_order),
-            method: :patch, class: "btn" %>
+        <% if can_receive %>
+          <%= link_to t("purchase_orders.actions.split_receipt"), new_purchase_order_split_receipt_path(purchase_order),
+            class: "btn", data: {variant: "outline"} %>
+          <%= link_to t("purchase_orders.actions.receive"), new_purchase_order_receipt_path(purchase_order), class: "btn" %>
         <% end %>
-        <% if purchase_order.may_cancel? && allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
-          <%= button_to t(".events.cancel"), cancel_purchase_order_path(purchase_order),
-            method: :patch, class: "btn" %>
-        <% end %>
-        <% if purchase_order.may_receive? && allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
-          <%= button_to t(".events.receive"), receive_purchase_order_path(purchase_order),
-            method: :patch, class: "btn" %>
+        <% if purchase_order.may_cancel? && can_decide %>
+          <%= link_to t("purchase_orders.actions.cancel"), new_purchase_order_cancellation_path(purchase_order),
+            class: "btn", data: {variant: "ghost"} %>
         <% end %>
       </div>
     </div>

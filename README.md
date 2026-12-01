@@ -12,9 +12,17 @@ Each home's page is its dashboard: today's meals from the current weekly menu wi
 member enters how many ate the main and the alternative, confirms, and logs the scaled ingredients as used, or edits
 the rows first), low stock, what waits for approval (House Manager and Owner), the census, recent logs, and quick
 actions. A weekly menu shows the week as days by meals with Request change links and a printer-friendly view, and a
-House Manager or the Owner can create a home's week by copying a standard week. The remaining custom flows (order
-receipt, list generation and the pack optimizer, recipe import, reports) are listed in
-`.firstdraft/design/implementation-notes.md` and under Behavior to write below.
+House Manager or the Owner can create a home's week by copying a standard week.
+
+A House Manager or the Owner fills a draft shopping list with Generate (Regenerate replaces its lines): each meal of
+the week's menu is scaled to the latest census, planning the slot's recent average of alternative diners (1 with no
+history), then expected weekly usage and the buffer are added, on hand is subtracted, and each shortfall is rounded up
+to whole packs that meet the minimum order. Approving the list opens a pending order. On the Orders list and order
+page, any staff member of the home receives an order in one step (Order Received, or Edit the rows first) or in parts
+(Split Receipt); each received row logs a Received entry that raises on hand, and more than ordered is accepted. A House
+Manager or the Owner places an order and cancels it with a required reason; received items stay. The remaining custom
+flows (recipe import, reports, ordering rules) are listed in `.firstdraft/design/implementation-notes.md` and under
+Behavior to write below.
 
 ## Setup and run
 
@@ -251,12 +259,6 @@ entry names the file where the item belongs and its place in the Plan, and says 
 The following behaviors do not yet have runnable tests. Each entry describes the missing setup or implementation
 work and the next step.
 
-- **PurchaseOrder: cancel transitions status from partially_received** (`spec/models/purchase_order_state_machine_spec.rb`): status locks and reloads its record before an event fires, so the values that cancelled needs must be saved while status is partially_received, and setup cannot show that partially_received accepts them. Save the values the cancelled status needs on a partially_received record, then test cancel from partially_received.
-
-- **PurchaseOrder: cancel transitions status from pending** (`spec/models/purchase_order_state_machine_spec.rb`): status locks and reloads its record before an event fires, so the values that cancelled needs must be saved while status is pending, and setup cannot show that pending accepts them. Save the values the cancelled status needs on a pending record, then test cancel from pending.
-
-- **PurchaseOrder: cancel transitions status from placed** (`spec/models/purchase_order_state_machine_spec.rb`): status locks and reloads its record before an event fires, so the values that cancelled needs must be saved while status is placed, and setup cannot show that placed accepts them. Save the values the cancelled status needs on a placed record, then test cancel from placed.
-
 - **StandardMeal: manage allows the authorized account and denies other accounts** (`spec/policies/standard_meal_policy_spec.rb`): user.owns_a_home requires membership setup on the existing account. Create a record satisfying this Policy and two accounts, then check the allowed and denied results.
 
 - **StandardMeal: manage shows only records visible to the account** (`spec/policies/standard_meal_policy_spec.rb`): user.owns_a_home requires membership setup on the existing account. Create records visible to two different accounts, then check that each account sees only its records.
@@ -412,22 +414,6 @@ work and the next step.
 - **MenuChangeRequest: reject sends a guest to sign in** (`spec/requests/menu_change_requests_spec.rb`): MenuChangeRequest assigns planned_meal both related_planned_meal and related_planned_meal_2; setup cannot satisfy both. Create a menu change request in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
 
 - **Planned meal change requests: index lists accessible records** (`spec/requests/planned_meals/change_requests_spec.rb`): menu_change_request.read_with_meal needs explicit setup for a MenuChangeRequest on the PlannedMeal page. Create a PlannedMeal that this account may read, with a MenuChangeRequest that menu_change_request.read_with_meal admits for this account, then check that the collection page and the PlannedMeal page list it.
-
-- **PurchaseOrder: cancel moves status from pending to cancelled** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: cancel refuses another account** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: cancel refuses status received** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: cancel sends a guest to sign in** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: place moves status from pending to placed** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: place refuses another account** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: place refuses status placed** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
-
-- **PurchaseOrder: place sends a guest to sign in** (`spec/requests/purchase_orders_spec.rb`): PurchaseOrder assigns home both related_home and related_home_2; setup cannot satisfy both. Create an order in that state that the account reaches through its details page, with the account and the values the example needs, then add this request example.
 
 - **PurchaseOrder: update redirects to a page that loads** (`spec/requests/purchase_orders_spec.rb`): update redirects to the PurchaseOrder show page, which checks purchase_order.read_with_home while the update checks purchase_order.house_manager_places, so this example's account may not be able to read it. Return the write to a page that every account it admits may read, then follow the redirect in this example and expect the page to load. An account that the update admits and purchase_order.read_with_home denies lands on a page that does not load, so an example account that both Policies admit would hide that.
 

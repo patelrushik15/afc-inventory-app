@@ -1,11 +1,18 @@
-<%# locals: (shopping_list:) %>
-<% descriptor = l(shopping_list.week_of, format: :long) %>
+<%# locals: (shopping_list:, census: nil, can_generate: false) %>
+<% descriptor = l(shopping_list.week_of, format: :full_date) %>
 <article id="<%= dom_id(shopping_list) %>" class="card scaffold-card">
   <header class="record-header">
-    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <%= render "shared/ui/page_heading", title: t(".heading", week: descriptor),
+      description: [shopping_list.home.name, (t(".residents", count: census.resident_count) if census), t(".planned_from")].compact.join(" · "),
+      hide_in_native: true %>
     <div class="record-toolbar">
       <div class="content-actions">
         <%= render "shared/ui/back", url: shopping_lists_path, label: t(".back") %>
+        <span class="badge" data-variant="secondary"><%= shopping_list.aasm(:status).human_state %></span>
+        <% if can_generate %>
+          <%= button_to (shopping_list.lines.exists? ? t(".regenerate") : t(".generate")), generate_shopping_list_path(shopping_list),
+            method: :patch, class: "btn", data: {variant: "outline"} %>
+        <% end %>
         <% if shopping_list.may_approve? && allowed_to?(:decide?, shopping_list, with: ShoppingListPolicy) %>
           <%= button_to t(".events.approve"), approve_shopping_list_path(shopping_list),
             method: :patch, class: "btn" %>

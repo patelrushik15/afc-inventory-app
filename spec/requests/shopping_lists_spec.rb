@@ -182,4 +182,103 @@ RSpec.describe "ShoppingList", type: :request do
     expect(response).to redirect_to(shopping_list_path(record))
     expect(flash[:alert]).to be_present
   end
+
+  describe "generate" do
+    around do |example|
+      travel_to(Time.zone.local(2026, 12, 3, 10)) { example.run }
+    end
+
+    def line_names(shopping_list)
+      shopping_list.lines.reload.preload(:supply_item).map { |line| line.supply_item.name }
+    end
+
+    it "fills the owner's draft list from the week's menu and census" do
+      scenario = maple_week
+      sign_in(scenario.owner)
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+
+      expect(response).to redirect_to(shopping_list_path(scenario.shopping_list))
+      expect(flash[:success]).to eq("List generated with 6 items to order.")
+      expect(line_names(scenario.shopping_list)).to contain_exactly("Frozen ground turkey", "Whole milk", "Frozen mixed vegetables",
+        "Rolled oats", "Laundry detergent", "Paper towels")
+      follow_redirect!
+      page = response.parsed_body
+      turkey_row = page.at_css("##{dom_id(scenario.shopping_list.lines.find_by!(supply_item: scenario.items[:turkey]), dom_id(scenario.shopping_list, :lines))}")
+      expect(turkey_row.css("th, td").map { |cell| cell.text.squish }).to eq(["Frozen ground turkey", "1 lb", "1", "2", "2 lb", "0 of 2 received"])
+      expect(page.at_css("h1").text).to eq("Shopping list · week of December 7, 2026")
+      expect(page.text).to include("Maple House · 5 residents")
+      expect(page.css("form[action='#{generate_shopping_list_path(scenario.shopping_list)}'] button").text.squish).to eq("Regenerate")
+    end
+
+    it "is allowed to the home's House Manager, who sees Generate on an empty draft" do
+      scenario = maple_week
+      house_manager = create(:membership, home: scenario.home, role: "house_manager").user
+      sign_in(house_manager)
+
+      get shopping_list_path(scenario.shopping_list)
+      expect(response.parsed_body.css("form[action='#{generate_shopping_list_path(scenario.shopping_list)}'] button").text.squish).to eq("Generate")
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+      expect(response).to have_http_status(:see_other)
+      expect(scenario.shopping_list.lines.count).to eq(6)
+    end
+
+    it "refuses a caregiver of the home and hides the button" do
+      scenario = maple_week
+      caregiver = create(:membership, home: scenario.home, role: "caregiver").user
+      sign_in(caregiver)
+
+      get shopping_list_path(scenario.shopping_list)
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body.css("form[action='#{generate_shopping_list_path(scenario.shopping_list)}']")).to be_empty
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+      expect(response).to have_http_status(:forbidden)
+      expect(scenario.shopping_list.lines.count).to eq(0)
+    end
+
+    it "refuses another account" do
+      scenario = maple_week
+      sign_in(create(:user))
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+
+      expect(response).to have_http_status(:not_found)
+      expect(scenario.shopping_list.lines.count).to eq(0)
+    end
+
+    it "sends a guest to sign in" do
+      scenario = maple_week
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+
+      expect(response).to redirect_to("/login")
+    end
+
+    it "refuses an approved list, keeps its lines, and hides Regenerate" do
+      scenario = maple_week
+      line = create(:shopping_list_line, shopping_list: scenario.shopping_list, supply_item: scenario.items[:eggs])
+      scenario.shopping_list.approve!
+      sign_in(scenario.owner)
+
+      get shopping_list_path(scenario.shopping_list)
+      expect(response.parsed_body.css("form[action='#{generate_shopping_list_path(scenario.shopping_list)}']")).to be_empty
+
+      patch generate_shopping_list_path(scenario.shopping_list)
+      expect(response).to redirect_to(shopping_list_path(scenario.shopping_list))
+      expect(flash[:alert]).to eq("An approved shopping list cannot be regenerated.")
+      expect(scenario.shopping_list.lines.reload).to eq([line])
+    end
+
+    it "explains a week with no weekly menu" do
+      scenario = maple_week
+      later = create(:shopping_list, home: scenario.home, week_of: Date.new(2026, 12, 14))
+      sign_in(scenario.owner)
+
+      patch generate_shopping_list_path(later)
+
+      expect(flash[:alert]).to eq("There is no weekly menu for the week of December 14, 2026. Create it first.")
+    end
+  end
 end

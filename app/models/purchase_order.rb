@@ -37,6 +37,36 @@ class PurchaseOrder < ApplicationRecord
 
   validates :cancel_reason, presence: true, if: :cancel_reason_required_when_cancelled_condition?
 
+  # The Cancel order form: saves the reason and fires cancel! in one transaction with the order locked.
+  # A blank reason, or an order that can no longer be cancelled, leaves it unchanged and returns false with
+  # the error on cancel_reason or base. Lines still pending are what the cancellation drops; received lines,
+  # their receipt logs, and on hand stay as they are.
+  def cancel_with_reason(reason)
+    cancelled = false
+    transaction do
+      lock!
+      unless may_cancel?
+        errors.add(:base, :not_cancellable)
+        raise ActiveRecord::Rollback
+      end
+
+      self.cancel_reason = reason
+      if cancel_reason.blank?
+        errors.add(:cancel_reason, :blank)
+        raise ActiveRecord::Rollback
+      end
+      save!
+      cancel!
+      cancelled = true
+    end
+    cancelled
+  end
+
+  # Lines whose received quantity is below their order quantity.
+  def pending_lines
+    shopping_list.lines.where(ShoppingListLine.arel_table[:received_quantity].lt(ShoppingListLine.arel_table[:order_quantity]))
+  end
+
   private
 
   def cancel_reason_required_when_cancelled_condition?

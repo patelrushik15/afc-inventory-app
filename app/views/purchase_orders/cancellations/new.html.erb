@@ -1,0 +1,36 @@
+<% content_for :title, t(".title", order: order_label(@purchase_order)) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading",
+        title: t(".heading", home: @purchase_order.home.name, week: l(@purchase_order.shopping_list.week_of, format: :month_day)) %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= form_with model: @purchase_order, url: purchase_order_cancellation_path(@purchase_order), method: :post,
+        html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <% if @purchase_order.errors[:base].any? %>
+          <div class="alert" data-variant="destructive" role="alert">
+            <p><%= @purchase_order.errors.full_messages_for(:base).to_sentence %></p>
+          </div>
+        <% end %>
+        <% if @received_lines.any? %>
+          <p class="text-sm text-muted-foreground">
+            <%= t(".partial", received: @received_lines.map { |line| line.supply_item.name }.to_sentence,
+              pending: @pending_lines.map { |line| "#{line.supply_item.name} (#{quantity_text(OrderReceipt.remaining(line))} #{line.supply_item.unit})" }.to_sentence) %>
+          </p>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :cancel_reason do |aria| %>
+          <%= form.label :cancel_reason, t("purchase_orders.cancellations.new.reason_label"), class: "label" %>
+          <%= form.text_area :cancel_reason, rows: 3, required: true, class: "textarea w-full", aria: %>
+        <% end %>
+        <p class="text-sm text-muted-foreground"><%= t(".hint") %></p>
+
+        <div class="form-actions">
+          <%= form.button t(".cancel_order"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".keep_order"), purchase_order_path(@purchase_order), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>
