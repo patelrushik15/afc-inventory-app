@@ -101,7 +101,8 @@ RSpec.describe ShoppingListGeneration do
 
     expect(generation.main_diners(scenario.planned_meals[:monday_dinner])).to eq(0)
     generation.generate
-    expect(lines_by_name(scenario.shopping_list)).not_to have_key("Frozen ground turkey")
+    # No main diners means no turkey from the menu; it is still restocked from on hand 1 to its buffer of 2.
+    expect(lines_by_name(scenario.shopping_list)["Frozen ground turkey"]).to include(quantity_needed: 0)
   end
 
   it "uses the latest census on or before the week, not a later one" do
@@ -110,6 +111,29 @@ RSpec.describe ShoppingListGeneration do
     create(:census_entry, home: scenario.home, recorded_by: scenario.owner, resident_count: 7, effective_on: Date.new(2026, 12, 7))
 
     expect(described_class.new(scenario.shopping_list).census.resident_count).to eq(7)
+  end
+
+  def unused_item_stock(scenario, on_hand:)
+    soap = create(:supply_item, owner: scenario.owner, name: "Dish soap", unit: "bottle", storage_type: "household")
+    create(:stock_level, home: scenario.home, supply_item: soap, on_hand:, buffer_quantity: 2, pack_size: 3)
+  end
+
+  it "restocks an item below its buffer even when this week's menu does not use it" do
+    scenario = maple_week
+    unused_item_stock(scenario, on_hand: 1) # no recipe uses it and it has no expected weekly usage
+
+    described_class.new(scenario.shopping_list).generate
+
+    expect(lines_by_name(scenario.shopping_list)["Dish soap"]).to eq(quantity_needed: 0, on_hand_at_generation: 1, packs_to_order: 1, order_quantity: 3)
+  end
+
+  it "leaves out an unused item sitting exactly at its buffer" do
+    scenario = maple_week
+    unused_item_stock(scenario, on_hand: 2)
+
+    described_class.new(scenario.shopping_list).generate
+
+    expect(lines_by_name(scenario.shopping_list)).not_to have_key("Dish soap")
   end
 
   it "uses on hand 0, buffer 0, and pack size 1 for an item with no stock level at the home" do

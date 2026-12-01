@@ -7,6 +7,8 @@
 # 2. Each planned meal adds its main recipe's ingredients × main diners ÷ servings and its alternative's × A ÷
 #    servings, summed by supply item.
 # 3. Each of the home's stock levels with an expected weekly usage adds that usage to its item's need.
+#    A stock level below its buffer is considered too, with no extra need, so it is restocked to the buffer
+#    even when this week's menu does not use it (owner decision).
 # 4. PackOptimizer turns each need (rounded to 2 decimals) into packs using the home's ordering rules.
 #
 # Generating replaces a draft's lines in one transaction with the list locked; an approved list is refused.
@@ -71,6 +73,7 @@ class ShoppingListGeneration
       end
       stock_levels.each_value do |stock_level|
         requirements << [stock_level.supply_item_id, stock_level.expected_weekly_usage] if stock_level.expected_weekly_usage
+        requirements << [stock_level.supply_item_id, 0] if stock_level.on_hand < stock_level.buffer_quantity
       end
       PackOptimizer.consolidate(requirements).transform_values { |need| need.round(2) }
     end

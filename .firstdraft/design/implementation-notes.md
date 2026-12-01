@@ -50,8 +50,9 @@ resident records; the census is a head count.
 - Decisions (batch 3): Generate is refused with a message when the week has no weekly menu or the home has no census
   on or before week_of (rather than generating from expected usage alone or a census of 0). Each item's need is rounded
   to 2 decimals before the buffer and packs are applied, and the stored `quantity_needed` is that need (before buffer
-  and on hand), as in the seeded lines. Only items needed by this week's recipes or with an expected weekly usage are
-  considered; an item below its buffer but needed by neither is not restocked by the list (Low stock shows it). The
+  and on hand), as in the seeded lines. Items needed by this week's recipes, with an expected weekly usage, or below their
+  buffer are considered; an item below its buffer that neither the menu nor expected usage needs is restocked to its
+  buffer (owner decision, Dec 1: e.g. dish soap on hand 1, buffer 2, pack 3 → 1 pack, need 0). The
   history window is the 28 days before the moment of generation, by `served_at`, matching slots by the planned meal's
   day and meal. Planned alternatives are not capped by the census (census 1 with 1 alternative plans 0 main).
   Generated lines are created in recipe/consolidation order.
@@ -324,8 +325,6 @@ here.
 - Purchase orders: should the generated `receive_part` and `cancel` actions be removed or redirected to Split Receipt /
   Cancel order? `receive_part`'s generated example asserts its bare behavior.
 - Split receipt: a delivery larger than the remaining amount is accepted (owner decision, written in batch 3).
-- Shopping list: should an item below its buffer that this week's menu does not use (and that has no expected weekly
-  usage) be added to the list to restock it? Currently not.
 - Order receipt: should Order Received refuse logging with every row removed, instead of marking the order Received
   with nothing logged?
 - Expected weekly usage for food items: also added to shopping lists when set (assumed yes).
