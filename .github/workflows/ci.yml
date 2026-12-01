@@ -1,0 +1,116 @@
+# Application-quality steps live in config/ci.rb; production has a separate gate below.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    env:
+      # libpq-style vars so database.yml keeps its per-env database names.
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+    steps:
+      - name: Install packages
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      # One step per config/ci.rb group, so each reports on its own. A group
+      # still runs after an earlier one fails, as every step does in plain bin/ci.
+      - name: Run bin/ci setup
+        run: bin/ci setup
+
+      - name: Run bin/ci checks
+        if: ${{ !cancelled() }}
+        run: bin/ci checks
+
+      - name: Run bin/ci specs
+        if: ${{ !cancelled() }}
+        run: bin/ci specs
+
+      - name: Run bin/ci system
+        if: ${{ !cancelled() }}
+        run: bin/ci system
+
+      # bin/ci has run every step by now, so this also reports drift when a
+      # group failed. It skips a cancelled run, whose tree may be half-built.
+      - name: Check for generated changes
+        if: ${{ !cancelled() }}
+        run: git diff --exit-code
+
+      - name: Keep screenshots from failed system tests
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screenshots
+          path: ${{ github.workspace }}/tmp/screenshots
+          if-no-files-found: ignore
+
+  production-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      # Each layer comes from the GitHub Actions cache until the Dockerfile or
+      # the files copied before it change. Only pushes to the default branch
+      # write it, so a pull request never waits on an export, and every branch
+      # can read the default branch's layers. A failed export only costs the
+      # next build its cache.
+      - name: Build the production image
+        uses: docker/build-push-action@v7
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
+        with:
+          context: .
+          load: true
+          tags: rails-app-production-smoke:ci
+          cache-from: type=gha
+          cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max,ignore-error=true' || '' }}
+
+      - name: Exercise the production image
+        env:
+          PRODUCTION_SMOKE_IMAGE: rails-app-production-smoke:ci
+        run: bin/production-smoke

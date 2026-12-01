@@ -1,0 +1,889 @@
+---
+en:
+  activerecord:
+    models:
+      user: Staff member
+      home: Home
+      membership: Home membership
+      supply_item: Supply item
+      recipe: Recipe
+      recipe_ingredient: Ingredient
+      standard_week: Standard menu week
+      standard_meal: Standard meal
+      weekly_menu: Weekly menu
+      planned_meal: Planned meal
+      meal_service: Meal served
+      menu_change_request: Menu change request
+      census_entry: Census entry
+      stock_level: Stock level
+      inventory_log: Inventory log entry
+      shopping_list: Shopping list
+      purchase_order: Order
+      shopping_list_line: Shopping list item
+    attributes:
+      user:
+        name: Name
+        memberships: Home memberships
+        owned_homes: Homes owned
+      home:
+        name: Name
+        owner: Owner
+        owner_id: Owner
+        memberships: Staff
+        weekly_menus: Weekly menus
+        census_entries: Census
+        stock_levels: Stock and ordering rules
+        inventory_logs: Usage and receipts
+        shopping_lists: Shopping lists
+        recipes: Home recipe versions
+      membership:
+        role: Role
+        home: Home
+        home_id: Home
+        user: Staff member
+        user_id: Staff member
+        user_email: Staff member email
+      supply_item:
+        name: Name
+        storage_type: Storage type
+        unit: Counting unit
+        notes: Notes
+        owner: Owner
+        owner_id: Owner
+      recipe:
+        name: Name
+        meal_type: Meal type
+        servings: Servings per batch
+        instructions: Instructions
+        source_url: Source link
+        home: Home
+        home_id: Home
+        based_on: Based on
+        based_on_id: Based on
+        created_by: Created by
+        created_by_id: Created by
+        ingredients: Ingredients
+      recipe_ingredient:
+        quantity: Quantity per batch
+        unit: Unit
+        recipe: Recipe
+        recipe_id: Recipe
+        supply_item: Supply item
+        supply_item_id: Supply item
+      standard_week:
+        name: Name
+        week_number: Week in cycle
+        owner: Owner
+        owner_id: Owner
+        standard_meals: Meals
+      standard_meal:
+        day: Day
+        meal: Meal
+        standard_week: Standard week
+        standard_week_id: Standard week
+        main_recipe: Main recipe
+        main_recipe_id: Main recipe
+        alternative_recipe: Alternative recipe
+        alternative_recipe_id: Alternative recipe
+      weekly_menu:
+        week_of: Week of
+        home: Home
+        home_id: Home
+        standard_week: Copied from
+        standard_week_id: Copied from
+        planned_meals: Meals
+      planned_meal:
+        day: Day
+        meal: Meal
+        weekly_menu: Weekly menu
+        weekly_menu_id: Weekly menu
+        main_recipe: Main recipe
+        main_recipe_id: Main recipe
+        alternative_recipe: Alternative recipe
+        alternative_recipe_id: Alternative recipe
+        change_requests: Change requests
+        meal_service: Meal served
+      meal_service:
+        served_at: Served at
+        diners_main: Diners (main recipe)
+        diners_alternative: Diners (alternative recipe)
+        note: Note
+        planned_meal: Planned meal
+        planned_meal_id: Planned meal
+        served_by: Served by
+        served_by_id: Served by
+        usage_logs: Usage logged
+      menu_change_request:
+        reason: Reason
+        status: Status
+        decided_at: Decided at
+        status/requested: Requested
+        status/approved: Approved
+        status/rejected: Rejected
+        planned_meal: Planned meal
+        planned_meal_id: Planned meal
+        requested_by: Requested by
+        requested_by_id: Requested by
+        proposed_main_recipe: Proposed main recipe
+        proposed_main_recipe_id: Proposed main recipe
+        proposed_alternative_recipe: Proposed alternative recipe
+        proposed_alternative_recipe_id: Proposed alternative recipe
+      census_entry:
+        effective_on: Effective date
+        resident_count: Residents
+        home: Home
+        home_id: Home
+        recorded_by: Recorded by
+        recorded_by_id: Recorded by
+      stock_level:
+        on_hand: On hand
+        buffer_quantity: Buffer stock
+        pack_size: Pack size
+        minimum_order_quantity: Minimum order
+        expected_weekly_usage: Expected weekly usage
+        home: Home
+        home_id: Home
+        supply_item: Supply item
+        supply_item_id: Supply item
+      inventory_log:
+        kind: Kind
+        quantity: Quantity
+        cost: Cost
+        logged_on: Date
+        note: Note
+        home: Home
+        home_id: Home
+        supply_item: Supply item
+        supply_item_id: Supply item
+        logged_by: Logged by
+        logged_by_id: Logged by
+        meal_service: Meal served
+        meal_service_id: Meal served
+        purchase_order: Order
+        purchase_order_id: Order
+      shopping_list:
+        week_of: For week of
+        status: Status
+        approved_at: Approved at
+        status/draft: Draft
+        status/approved: Approved
+        home: Home
+        home_id: Home
+        lines: Items to order
+        purchase_order: Order
+      purchase_order:
+        status: Status
+        placed_at: Placed at
+        received_at: Received at
+        cancelled_at: Cancelled at
+        cancel_reason: Cancel reason
+        status/pending: Pending
+        status/placed: Placed
+        status/partially_received: Partially received
+        status/received: Received
+        status/cancelled: Cancelled
+        home: Home
+        home_id: Home
+        shopping_list: Shopping list
+        shopping_list_id: Shopping list
+        receipt_logs: Items received
+      shopping_list_line:
+        quantity_needed: Needed for the week
+        on_hand_at_generation: On hand when generated
+        packs_to_order: Packs to order
+        order_quantity: Order quantity
+        received_quantity: Received so far
+        shopping_list: Shopping list
+        shopping_list_id: Shopping list
+        supply_item: Supply item
+        supply_item_id: Supply item
+  enums:
+    membership:
+      role:
+        caregiver: Caregiver
+        cook: Cook
+        house_manager: House Manager
+    supply_item:
+      storage_type:
+        pantry: Pantry
+        refrigerated: Refrigerated
+        frozen: Frozen
+        household: Household supplies
+    recipe:
+      meal_type:
+        breakfast: Breakfast
+        lunch: Lunch
+        dinner: Dinner
+        snack: Snack
+    standard_meal:
+      day:
+        monday: Monday
+        tuesday: Tuesday
+        wednesday: Wednesday
+        thursday: Thursday
+        friday: Friday
+        saturday: Saturday
+        sunday: Sunday
+      meal:
+        breakfast: Breakfast
+        lunch: Lunch
+        dinner: Dinner
+        snack: Snack
+    planned_meal:
+      day:
+        monday: Monday
+        tuesday: Tuesday
+        wednesday: Wednesday
+        thursday: Thursday
+        friday: Friday
+        saturday: Saturday
+        sunday: Sunday
+      meal:
+        breakfast: Breakfast
+        lunch: Lunch
+        dinner: Dinner
+        snack: Snack
+    inventory_log:
+      kind:
+        used: Used
+        received: Received
+  helpers:
+    submit:
+      home:
+        create: Create Home
+        update: Update Home
+      membership:
+        create: Create Home membership
+        update: Update Home membership
+      supply_item:
+        create: Create Supply item
+        update: Update Supply item
+      recipe:
+        create: Create Recipe
+        update: Update Recipe
+      recipe_ingredient:
+        create: Create Ingredient
+        update: Update Ingredient
+      standard_week:
+        create: Create Standard menu week
+        update: Update Standard menu week
+      standard_meal:
+        create: Create Standard meal
+        update: Update Standard meal
+      weekly_menu:
+        create: Create Weekly menu
+        update: Update Weekly menu
+      planned_meal:
+        create: Create Planned meal
+        update: Update Planned meal
+      meal_service:
+        update: Update Meal served
+      menu_change_request:
+        create: Create Menu change request
+      census_entry:
+        create: Create Census entry
+        update: Update Census entry
+      stock_level:
+        create: Create Stock level
+        update: Update Stock level
+      inventory_log:
+        create: Create Inventory log entry
+        update: Update Inventory log entry
+      shopping_list:
+        create: Create Shopping list
+      purchase_order:
+        update: Update Order
+      shopping_list_line:
+        create: Create Shopping list item
+        update: Update Shopping list item
+  shared:
+    values:
+      missing: Not set
+    pagination:
+      label: Pagination
+      empty:
+        heading: That page is empty
+        body: Return to the first page to keep browsing this collection.
+        action: Back to the first page
+  homes:
+    index:
+      title: Homes
+      heading: Homes
+      empty: No homes yet
+      new_action: Add Home
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    home:
+      back: All homes
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Home?
+      delete_description: Deleting this home also deletes its staff, home recipe versions,
+        weekly menus, census, and stock and ordering rules. This action cannot be
+        undone.
+    new:
+      title: New Home
+      heading: New Home
+    edit:
+      title: Edit Home
+      heading: Edit Home
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Home created.
+    update:
+      success: Home updated.
+    destroy:
+      success: Home “%{descriptor}” deleted.
+    stock_levels:
+      stock_level:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Stock level
+        heading: New Stock level
+      create:
+        success: Stock level created.
+    inventory_logs:
+      inventory_log:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Inventory log entry
+        heading: New Inventory log entry
+      create:
+        success: Inventory log entry created.
+    weekly_menus:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No weekly menus yet
+        add: Add %{entity}
+      new:
+        title: New Weekly menu
+        heading: New Weekly menu
+      create:
+        success: Weekly menu created.
+    census_entries:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Census entry
+        heading: New Census entry
+      create:
+        success: Census entry created.
+    shopping_lists:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No shopping lists yet
+        add: Add %{entity}
+      new:
+        title: New Shopping list
+        heading: New Shopping list
+      create:
+        success: Shopping list created.
+    recipes:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Recipe
+        heading: New Recipe
+      create:
+        success: Recipe created.
+    memberships:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Home membership
+        heading: New Home membership
+      create:
+        success: Home membership created.
+  memberships:
+    show:
+      title: "%{descriptor}"
+    membership:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Home membership?
+    edit:
+      title: Edit Home membership
+      heading: Edit Home membership
+    edit_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    new_home_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Home membership updated.
+    destroy:
+      success: Home membership deleted.
+  supply_items:
+    index:
+      title: Supply items
+      heading: Supply items
+      empty: No supply items yet
+      new_action: Add Supply item
+    show:
+      title: "%{descriptor}"
+    supply_item:
+      back: All supply items
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Supply item?
+    new:
+      title: New Supply item
+      heading: New Supply item
+    edit:
+      title: Edit Supply item
+      heading: Edit Supply item
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Supply item created.
+    update:
+      success: Supply item updated.
+    destroy:
+      success: Supply item “%{descriptor}” deleted.
+  recipes:
+    index:
+      title: Recipes
+      heading: Recipes
+      empty: No recipes yet
+      new_action: Add Recipe
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    recipe:
+      back: All recipes
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Recipe?
+      delete_description: Deleting this recipe also deletes its ingredients. This
+        action cannot be undone.
+    new:
+      title: New Recipe
+      heading: New Recipe
+    edit:
+      title: Edit Recipe
+      heading: Edit Recipe
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Recipe created.
+    update:
+      success: Recipe updated.
+    destroy:
+      success: Recipe “%{descriptor}” deleted.
+    ingredients:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No ingredients yet
+        add: Add %{entity}
+      new:
+        title: New Ingredient
+        heading: New Ingredient
+      create:
+        success: Ingredient created.
+  recipe_ingredients:
+    show:
+      title: "%{descriptor}"
+    recipe_ingredient:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Ingredient?
+    edit:
+      title: Edit Ingredient
+      heading: Edit Ingredient
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Ingredient updated.
+    destroy:
+      success: Ingredient deleted.
+    list_item:
+      view: View
+  standard_weeks:
+    index:
+      title: Standard menu weeks
+      heading: Standard menu weeks
+      empty: No standard menu weeks yet
+      new_action: Add Standard menu week
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    standard_week:
+      back: All standard menu weeks
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Standard menu week?
+      delete_description: Deleting this standard menu week also deletes its meals.
+        This action cannot be undone.
+    new:
+      title: New Standard menu week
+      heading: New Standard menu week
+    edit:
+      title: Edit Standard menu week
+      heading: Edit Standard menu week
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Standard menu week created.
+    update:
+      success: Standard menu week updated.
+    destroy:
+      success: Standard menu week “%{descriptor}” deleted.
+    standard_meals:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Standard meal
+        heading: New Standard meal
+      create:
+        success: Standard meal created.
+  standard_meals:
+    show:
+      title: "%{descriptor}"
+    standard_meal:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Standard meal?
+    edit:
+      title: Edit Standard meal
+      heading: Edit Standard meal
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Standard meal updated.
+    destroy:
+      success: Standard meal deleted.
+    list_item:
+      view: View
+  weekly_menus:
+    index:
+      title: Weekly menus
+      heading: Weekly menus
+      empty: No weekly menus yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    weekly_menu:
+      back: All weekly menus
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Weekly menu?
+      delete_description: Deleting this weekly menu also deletes its meals. This action
+        cannot be undone.
+    edit:
+      title: Edit Weekly menu
+      heading: Edit Weekly menu
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Weekly menu updated.
+    destroy:
+      success: Weekly menu deleted.
+    planned_meals:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Planned meal
+        heading: New Planned meal
+      create:
+        success: Planned meal created.
+  planned_meals:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    planned_meal:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Planned meal?
+      delete_description: Deleting this planned meal also deletes its change requests.
+        This action cannot be undone.
+    edit:
+      title: Edit Planned meal
+      heading: Edit Planned meal
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Planned meal updated.
+    destroy:
+      success: Planned meal deleted.
+    list_item:
+      view: View
+    change_requests:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Menu change request
+        heading: New Menu change request
+      create:
+        success: Menu change request created.
+  meal_services:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+    meal_service:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Meal served?
+    edit:
+      title: Edit Meal served
+      heading: Edit Meal served
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Meal served updated.
+    destroy:
+      success: Meal served deleted.
+    usage_logs:
+      inventory_log:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+  menu_change_requests:
+    index:
+      title: Menu change requests
+      heading: Menu change requests
+      empty: No menu change requests yet
+    show:
+      title: "%{descriptor}"
+    menu_change_request:
+      back: All menu change requests
+      events:
+        reject: Reject
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    reject:
+      success: Status changed to Rejected.
+      refused: Reject is not available for this menu change request in its current
+        state.
+  census_entries:
+    show:
+      title: "%{descriptor}"
+    census_entry:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Census entry?
+    edit:
+      title: Edit Census entry
+      heading: Edit Census entry
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Census entry updated.
+    destroy:
+      success: Census entry deleted.
+  stock_levels:
+    index:
+      title: Stock levels
+      heading: Stock levels
+      empty: No stock levels yet
+    show:
+      title: "%{descriptor}"
+    stock_level:
+      back: All stock levels
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Stock level?
+    edit:
+      title: Edit Stock level
+      heading: Edit Stock level
+    edit_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    new_home_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Stock level updated.
+    destroy:
+      success: Stock level deleted.
+    list_item:
+      view: View
+  inventory_logs:
+    index:
+      title: Inventory log entries
+      heading: Inventory log entries
+      empty: No inventory log entries yet
+    show:
+      title: "%{descriptor}"
+    inventory_log:
+      back: All inventory log entries
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Inventory log entry?
+    edit:
+      title: Edit Inventory log entry
+      heading: Edit Inventory log entry
+    edit_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    new_home_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Inventory log entry updated.
+    destroy:
+      success: Inventory log entry deleted.
+    list_item:
+      view: View
+  shopping_lists:
+    index:
+      title: Shopping lists
+      heading: Shopping lists
+      empty: No shopping lists yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    shopping_list:
+      back: All shopping lists
+      delete_action: Delete
+      delete_confirmation: Delete this Shopping list?
+      delete_description: Deleting this shopping list also deletes its items to order.
+        This action cannot be undone.
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    destroy:
+      success: Shopping list deleted.
+    lines:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Shopping list item
+        heading: New Shopping list item
+      create:
+        success: Shopping list item created.
+  purchase_orders:
+    index:
+      title: Orders
+      heading: Orders
+      empty: No orders yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+    purchase_order:
+      back: All orders
+      edit_action: Edit
+      events:
+        place: Place
+        receive_part: Receive part
+        cancel: Cancel
+        receive: Receive
+    edit:
+      title: Edit Order
+      heading: Edit Order
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Order updated.
+    place:
+      success: Status changed to Placed.
+      refused: Place is not available for this order in its current state.
+    receive_part:
+      success: Status changed to Partially received.
+      refused: Receive part is not available for this order in its current state.
+    cancel:
+      success: Status changed to Cancelled.
+      refused: Cancel is not available for this order in its current state.
+    receive:
+      success: Status changed to Received.
+      refused: Receive is not available for this order in its current state.
+    receipt_logs:
+      inventory_log:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+    list_item:
+      view: View
+  shopping_list_lines:
+    show:
+      title: "%{descriptor}"
+    shopping_list_line:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Shopping list item?
+    edit:
+      title: Edit Shopping list item
+      heading: Edit Shopping list item
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Shopping list item updated.
+    destroy:
+      success: Shopping list item deleted.
+    list_item:
+      view: View

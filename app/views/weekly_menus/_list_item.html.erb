@@ -1,0 +1,34 @@
+<%# locals: (weekly_menu:, dom_prefix: :list) %>
+<li id="<%= dom_id(weekly_menu, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= WeeklyMenu.human_attribute_name(:week_of) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, weekly_menu, with: WeeklyMenuPolicy) %>
+          <%= link_to l(weekly_menu.week_of, format: :long), weekly_menu_path(weekly_menu), class: "record-link" %>
+        <% else %>
+          <%= l(weekly_menu.week_of, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= WeeklyMenu.human_attribute_name(:home) %></dt>
+          <dd class="whitespace-normal"><% home = weekly_menu.home %>
+        <% if home %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+            <% if allowed_to?(:read?, home, with: HomePolicy) %>
+              <%= link_to home.name, home_path(home) %>
+            <% else %>
+              <%= home.name %>
+            <% end %>
+
+          <% end %>
+        <% end %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

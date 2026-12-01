@@ -1,0 +1,18 @@
+<%# locals: (membership:, cancel_to:) %>
+<%= form_with model: membership,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: membership.errors,
+    field_ids: {role: form.field_id(:role)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :role do |aria| %>
+    <%= form.label :role, class: "label" %>
+    <%= form.select :role, [[I18n.t("enums.membership.role.caregiver"), "caregiver"], [I18n.t("enums.membership.role.cook"), "cook"], [I18n.t("enums.membership.role.house_manager"), "house_manager"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

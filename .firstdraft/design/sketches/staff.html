@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Dana Okafor · Owner</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html" aria-current="page">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: memberships on the home's page with an Add form (staff email and role) and Edit role / Remove for the Owner. Staff sign up first; there are no invitations.</p>
+<div class="page-head"><div><h1>Staff · Maple House</h1><p class="lede">Roles apply to this home only.</p></div></div>
+<div class="grid">
+<section class="card" data-sketch-key="staff-list"><header><h2>Staff</h2></header>
+<section class="rows">
+<div class="row"><span class="what">Carlos Rivera</span><span class="inline"><span class="badge" data-variant="secondary">Caregiver</span><a class="btn" data-size="sm" data-variant="ghost" href="staff.html">Edit role</a></span></div>
+<div class="row"><span class="what">Priya Shah</span><span class="inline"><span class="badge" data-variant="secondary">Cook</span><a class="btn" data-size="sm" data-variant="ghost" href="staff.html">Edit role</a></span></div>
+<div class="row"><span class="what">Marcus Lee</span><span class="inline"><span class="badge">House Manager</span><a class="btn" data-size="sm" data-variant="ghost" href="staff.html">Edit role</a></span></div>
+</section></section>
+<section class="card" data-sketch-key="staff-add"><header><h2>Add staff</h2></header>
+<section class="stack"><div class="form-grid">
+<div class="field"><label class="label" for="em">Staff member's email</label><input class="input" id="em" type="email" placeholder="name@example.com"></div>
+<div class="field"><label class="label" for="role">Role</label><select class="select" id="role"><option>Caregiver</option><option>Cook</option><option>House Manager</option></select></div>
+</div><button class="btn" type="button">Add to Maple House</button>
+<p class="notice">The person signs up for Pantry Ledger first, then you add them here.</p></section></section>
+</div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

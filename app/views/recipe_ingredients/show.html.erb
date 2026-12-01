@@ -1,0 +1,13 @@
+<%
+  descriptor = if allowed_to?(:read?, @recipe_ingredient.supply_item, with: SupplyItemPolicy)
+    @recipe_ingredient.supply_item.name
+  else
+    RecipeIngredient.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "recipe_ingredient", recipe_ingredient: @recipe_ingredient %>
+
+</section>

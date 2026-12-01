@@ -1,0 +1,31 @@
+<% descriptor = l(@meal_service.served_at, format: :long) %>
+<% collection_title = t(".title", collection: MealService.human_attribute_name(:usage_logs), parent: descriptor) %>
+<% content_for :title, collection_title %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="record-header">
+      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
+      <div class="record-toolbar">
+        <div class="content-actions flex-nowrap">
+          <%= render "shared/ui/back", url: meal_service_path(@meal_service), label: t(".back", parent: descriptor) %>
+        </div>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @usage_logs.load.any? %>
+        <ul class="item-group record-list" aria-label="<%= MealService.human_attribute_name(:usage_logs) %>">
+          <%= render partial: "meal_services/usage_logs/inventory_log", collection: @usage_logs,
+            locals: {dom_prefix: dom_id(@meal_service, :usage_logs)} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: meal_service_usage_logs_path(@meal_service) %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty", collection: MealService.human_attribute_name(:usage_logs)) %>
+      <% end %>
+    </section>
+  </article>
+</section>

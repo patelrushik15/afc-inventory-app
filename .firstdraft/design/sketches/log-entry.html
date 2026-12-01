@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log an entry · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Carlos Rivera · Caregiver, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: the Add form for an inventory log entry on the home's page. Logged by and the date are filled in. Prefilling the item from an inventory row is custom.</p>
+<div class="page-head"><div><h1>Log usage or items received</h1><p class="lede">Maple House</p></div></div>
+<section class="card" data-sketch-key="log-form"><header><h2>New entry</h2></header>
+<section class="stack">
+<div class="form-grid">
+  <div class="field"><label class="label" for="item">Supply item</label><select class="select" id="item"><option>Whole milk (refrigerated, gallon)</option><option>Frozen ground turkey</option></select></div>
+  <div class="field"><label class="label" for="kind">Kind</label><select class="select" id="kind"><option>Received</option><option>Used</option></select></div>
+  <div class="field"><label class="label" for="qty">Quantity</label><input class="input" id="qty" type="number" value="2"></div>
+  <div class="field"><label class="label" for="cost">Cost (USD)</label><input class="input" id="cost" type="number" value="7.98"><p class="field-hint">Only for items received.</p></div>
+  <div class="field"><label class="label" for="on">Date</label><input class="input" id="on" type="date" value="2026-11-25"></div>
+  <div class="field wide"><label class="label" for="note">Note</label><textarea class="textarea" id="note" rows="2"></textarea></div>
+</div>
+<p class="notice">Logged by Carlos Rivera. Food and household supplies only. Never medications.</p>
+<div class="inline"><button class="btn" type="button">Save entry</button><a class="btn" data-variant="ghost" href="inventory.html">Cancel</a></div>
+</section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

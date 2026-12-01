@@ -1,0 +1,18 @@
+<%# locals: (purchase_order:, cancel_to:) %>
+<%= form_with model: purchase_order,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: purchase_order.errors,
+    field_ids: {cancel_reason: form.field_id(:cancel_reason)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :cancel_reason do |aria| %>
+    <%= form.label :cancel_reason, class: "label" %>
+    <%= form.text_area :cancel_reason, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

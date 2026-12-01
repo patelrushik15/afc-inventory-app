@@ -1,0 +1,71 @@
+<%# locals: (recipe_ingredient:) %>
+<%
+  descriptor = if allowed_to?(:read?, recipe_ingredient.supply_item, with: SupplyItemPolicy)
+    recipe_ingredient.supply_item.name
+  else
+    RecipeIngredient.model_name.human
+  end
+%>
+<article id="<%= dom_id(recipe_ingredient) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, recipe_ingredient, with: RecipeIngredientPolicy) %>
+          <%= render "shared/ui/edit", url: edit_recipe_ingredient_path(recipe_ingredient), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, recipe_ingredient, with: RecipeIngredientPolicy) %>
+          <%= render "shared/ui/destroy", url: recipe_ingredient_path(recipe_ingredient),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= RecipeIngredient.human_attribute_name(:recipe) %></dt>
+        <dd class="whitespace-normal"><% recipe = recipe_ingredient.recipe %>
+      <% if recipe %>
+
+        <% if allowed_to?(:read?, recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, recipe, with: RecipePolicy) %>
+            <%= link_to recipe.name, recipe_path(recipe) %>
+          <% else %>
+            <%= recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= RecipeIngredient.human_attribute_name(:supply_item) %></dt>
+        <dd class="whitespace-normal"><% supply_item = recipe_ingredient.supply_item %>
+      <% if supply_item %>
+
+        <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+            <%= link_to supply_item.name, supply_item_path(supply_item) %>
+          <% else %>
+            <%= supply_item.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= RecipeIngredient.human_attribute_name(:quantity) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe_ingredient.quantity %></dd>
+      </div>
+      <div>
+        <dt><%= RecipeIngredient.human_attribute_name(:unit) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe_ingredient.unit %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

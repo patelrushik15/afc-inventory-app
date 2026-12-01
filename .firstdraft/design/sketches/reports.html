@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Dana Okafor · Owner</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html" aria-current="page">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: purchases and usage over time by item, storage type, and home, with spend; expected vs actual usage per item with search and a week selector.</p>
+<div class="page-head"><div><h1>Reports</h1><p class="lede">November 2026 · all homes</p></div>
+<div class="actions"><a class="btn" data-variant="outline" href="reports.html">Maple House</a><a class="btn" data-variant="outline" href="reports.html">Birch House</a></div></div>
+<div class="grid">
+<section class="card" data-sketch-key="report-spend"><header><h2>Spend</h2></header>
+<section class="stack"><p class="stat">$13.92</p>
+<div class="rows"><div class="row"><span>Refrigerated</span><span class="nums"><span><b>$7.98</b></span></span></div>
+<div class="bar"><span style="width:57%"></span></div>
+<div class="row"><span>Pantry</span><span class="nums"><span><b>$5.94</b></span></span></div>
+<div class="bar"><span style="width:43%"></span></div></div></section></section>
+<section class="card" data-sketch-key="report-usage"><header><h2>Usage by item</h2></header>
+<section class="rows">
+<div class="row"><span class="what">Frozen ground turkey</span><span class="meta">Maple · 2 lb</span></div>
+<div class="row"><span class="what">Rolled oats</span><span class="meta">Maple · 1.5 lb</span></div>
+<div class="row"><span class="what">Dish soap</span><span class="meta">Birch · 1 bottle</span></div>
+</section></section>
+<section class="card" data-sketch-key="report-purchases"><header><h2>Purchases by home</h2></header>
+<section class="rows">
+<div class="row"><span class="what">Maple House</span><span class="meta">2 receipts · $13.92</span></div>
+<div class="row"><span class="what">Birch House</span><span class="meta">No receipts</span></div>
+</section></section></div>
+<section class="card" data-sketch-key="report-expected-vs-actual"><header><h2>Expected vs actual usage</h2></header>
+<section class="stack">
+<div class="form-grid"><div class="field"><label class="label" for="q">Search items</label><input class="input" id="q" type="search" placeholder="Item name, such as milk"></div>
+<div class="field"><label class="label" for="wk">Week</label><select class="select" id="wk"><option>Week of Dec 7, 2026 (in progress)</option><option>Week of Nov 30, 2026</option></select></div></div>
+<div class="rows">
+<div class="row"><span class="what">Item <span class="meta">· storage</span></span><span class="nums"><span>Expected</span><span>Actual</span><span>Difference</span></span></div>
+<div class="row"><span class="what">Rolled oats <span class="meta">· Pantry</span></span><span class="nums"><span><b>1.25</b> lb</span><span><b>0</b></span><span>−1.25</span></span></div>
+<div class="row"><span class="what">Long-grain rice <span class="meta">· Pantry</span></span><span class="nums"><span><b>1</b> lb</span><span><b>1</b></span><span>0</span></span></div>
+<div class="row"><span class="what">Canned black beans <span class="meta">· Pantry</span></span><span class="nums"><span><b>2.33</b> cans</span><span><b>1.33</b></span><span>−1</span></span></div>
+<div class="row"><span class="what">Whole milk <span class="meta">· Refrigerated</span></span><span class="nums"><span><b>0.6</b> gallon</span><span><b>0.03</b></span><span>−0.57</span></span></div>
+<div class="row"><span class="what">Laundry detergent <span class="meta">· Household</span></span><span class="nums"><span><b>0.5</b> bottle</span><span><b>1</b></span><span class="badge" data-variant="destructive">+0.5 (100% over)</span></span></div>
+<div class="row"><span class="what">Paper towels <span class="meta">· Household</span></span><span class="nums"><span><b>6</b> rolls</span><span><b>0</b></span><span>−6</span></span></div>
+</div>
+<p class="field-hint">Maple House. Food: menu needs from served meals' entered diners, and planned meals × census for meals not yet served. Household: the expected weekly usage rule. Actual: used logs that week. More than 15% over is highlighted.</p>
+</section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many ate · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Carlos Rivera · Caregiver, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: asks how many ate the main (prefilled with the census count) and the alternative (blank). Both are required.</p>
+<div class="dimmed" aria-hidden="true"><h1>Maple House</h1><p class="lede">Monday, December 7, 2026 · Today's meals</p>
+<div class="rows"><div class="row"><span class="what">Breakfast · Overnight oats</span><span class="meta">Alternative: Veggie scrambled eggs</span></div>
+<div class="row"><span class="what">Lunch · Black bean and rice bowls</span><span class="meta">Served ✓ 12:05 by Carlos</span></div>
+<div class="row"><span class="what">Dinner · Turkey chili (Maple, mild)</span><span class="meta">Alternative: Cheesy pasta bake</span></div></div></div><div class="overlay"><section class="card dialog-card" role="dialog" aria-labelledby="d-title" data-sketch-key="serve-diners">
+<header><h2 id="d-title">Who ate breakfast?</h2></header>
+<section class="stack"><p class="small muted">Monday breakfast at Maple House</p>
+<div class="form-grid">
+<div class="field"><label class="label" for="dm">Eating the main meal: Overnight oats</label><input class="input" id="dm" type="number" min="0" step="1" required value="5"></div>
+<div class="field"><label class="label" for="da">Eating the alternative: Veggie scrambled eggs</label><input class="input" id="da" type="number" min="0" step="1" required placeholder="Required"></div>
+</div>
+<p class="field-hint">Census: 5 residents. Lower the main count for anyone who took the alternative.</p>
+<div class="inline"><a class="btn" href="meal-served-confirm.html">Continue</a><a class="btn" data-variant="outline" href="home.html">Cancel</a></div></section>
+</section></div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

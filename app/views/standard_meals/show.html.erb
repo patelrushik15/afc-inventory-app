@@ -1,0 +1,13 @@
+<%
+  descriptor = if allowed_to?(:read?, @standard_meal.main_recipe, with: RecipePolicy)
+    @standard_meal.main_recipe.name
+  else
+    StandardMeal.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "standard_meal", standard_meal: @standard_meal %>
+
+</section>

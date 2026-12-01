@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit meal usage · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Carlos Rivera · Caregiver, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: every ingredient the meal needs, scaled to diners. Change quantities, remove rows, or add any supply item, then log exactly those rows.</p>
+<div class="page-head"><div><h1>Edit usage · Monday breakfast</h1><p class="lede">Maple House · Overnight oats for 4, Veggie scrambled eggs for 1</p></div></div>
+<section class="card" data-sketch-key="usage-edit-list"><header><h2>Ingredients used</h2></header>
+<section class="stack"><div class="rows"><div class="row edit-row"><span class="what">Rolled oats<span class="meta"> · Overnight oats</span></span><span class="inline"><label class="sr" for="q0">Quantity of Rolled oats</label><input class="input qty" id="q0" type="number" step="any" value="1"> lb<button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="what">Whole milk<span class="meta"> · Overnight oats</span></span><span class="inline"><label class="sr" for="q1">Quantity of Whole milk</label><input class="input qty" id="q1" type="number" step="any" value="0.33"> gallon<button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="what">Large eggs<span class="meta"> · Veggie scrambled eggs</span></span><span class="inline"><label class="sr" for="q2">Quantity of Large eggs</label><input class="input qty" id="q2" type="number" step="any" value="0.17"> dozen<button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="what">Frozen mixed vegetables<span class="meta"> · Veggie scrambled eggs</span></span><span class="inline"><label class="sr" for="q3">Quantity of Frozen mixed vegetables</label><input class="input qty" id="q3" type="number" step="any" value="0.08"> lb<button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="what">Cheddar cheese<span class="meta"> · Veggie scrambled eggs</span></span><span class="inline"><label class="sr" for="q4">Quantity of Cheddar cheese</label><input class="input qty" id="q4" type="number" step="any" value="0.04"> lb<button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div></div>
+<div class="row edit-row" data-sketch-key="usage-add-row"><span class="inline"><label class="label" for="add-item">Add ingredient</label>
+<select class="select" id="add-item"><option>Choose a supply item</option><option>Long-grain rice</option><option>Canned black beans</option><option>Whole wheat pasta</option><option>Frozen whole grain waffles</option></select>
+<input class="input qty" type="number" step="any" placeholder="Qty" aria-label="Quantity to add"><button class="btn" data-size="sm" data-variant="outline" type="button">Add</button></span></div>
+<p class="notice">A quantity larger than on hand is refused and shown on its row.</p>
+<div class="inline"><a class="btn" href="home.html">Log usage</a><a class="btn" data-variant="ghost" href="meal-served-options.html">Back</a></div></section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

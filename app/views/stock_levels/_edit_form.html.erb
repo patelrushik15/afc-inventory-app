@@ -1,0 +1,34 @@
+<%# locals: (stock_level:, cancel_to:) %>
+<%= form_with model: stock_level,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: stock_level.errors,
+    field_ids: {on_hand: form.field_id(:on_hand), buffer_quantity: form.field_id(:buffer_quantity), pack_size: form.field_id(:pack_size), minimum_order_quantity: form.field_id(:minimum_order_quantity), expected_weekly_usage: form.field_id(:expected_weekly_usage)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :on_hand do |aria| %>
+    <%= form.label :on_hand, class: "label" %>
+    <%= form.number_field :on_hand, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :buffer_quantity do |aria| %>
+    <%= form.label :buffer_quantity, class: "label" %>
+    <%= form.number_field :buffer_quantity, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :pack_size do |aria| %>
+    <%= form.label :pack_size, class: "label" %>
+    <%= form.number_field :pack_size, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :minimum_order_quantity do |aria| %>
+    <%= form.label :minimum_order_quantity, class: "label" %>
+    <%= form.number_field :minimum_order_quantity, step: :any, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :expected_weekly_usage do |aria| %>
+    <%= form.label :expected_weekly_usage, class: "label" %>
+    <%= form.number_field :expected_weekly_usage, step: :any, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

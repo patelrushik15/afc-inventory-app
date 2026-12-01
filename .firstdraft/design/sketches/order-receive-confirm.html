@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log receipt · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: confirmation after Order Received. Log Receipt records every still-pending item as received in one step; Edit opens the items.</p>
+<div class="dimmed" aria-hidden="true"><h1>Orders</h1><div class="rows">
+<div class="row"><span class="what">Maple House · week of Dec 7</span><span class="meta">Pending</span></div>
+<div class="row"><span class="what">Birch House · week of Dec 7</span><span class="meta">Partially received · 1 of 2</span></div>
+<div class="row"><span class="what">Maple House · week of Nov 30</span><span class="meta">Received ✓</span></div></div></div><div class="overlay"><section class="card dialog-card" role="dialog" aria-labelledby="r-title" data-sketch-key="receive-confirm">
+<header><h2 id="r-title">Log receipt of Order for week of Dec 7 — 1 remaining item?</h2></header>
+<section class="stack"><p class="small muted">Birch House · Long-grain rice was already received.</p>
+<div class="rows"><div class="row"><span class="what">Dish soap</span><span class="nums"><span><b>2</b> bottles</span></span></div></div>
+<div class="inline"><a class="btn" href="orders.html">Log Receipt</a><a class="btn" data-variant="outline" href="order-receive-edit.html">Edit</a><a class="btn" data-variant="ghost" href="orders.html">Cancel</a></div>
+<p class="field-hint">Log Receipt adds 1 received entry tied to this order, raises on hand, and marks the order received.</p></section>
+</section></div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<%# locals: (recipe:, dom_prefix: :list) %>
+<li id="<%= dom_id(recipe, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Recipe.human_attribute_name(:name) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, recipe, with: RecipePolicy) %>
+          <%= link_to recipe.name, recipe_path(recipe), class: "record-link" %>
+        <% else %>
+          <%= recipe.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Recipe.human_attribute_name(:meal_type) %></dt>
+          <dd class="whitespace-pre-wrap"><%= recipe.meal_type.nil? ? t("shared.values.missing") : enum_label(recipe, :meal_type) %></dd>
+        </div>
+        <div>
+          <dt><%= Recipe.human_attribute_name(:servings) %></dt>
+          <dd class="whitespace-pre-wrap"><%= recipe.servings %></dd>
+        </div>
+        <div>
+          <dt><%= Recipe.human_attribute_name(:home) %></dt>
+          <dd class="whitespace-normal"><% home = recipe.home %>
+        <% if home %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+            <% if allowed_to?(:read?, home, with: HomePolicy) %>
+              <%= link_to home.name, home_path(home) %>
+            <% else %>
+              <%= home.name %>
+            <% end %>
+
+          <% end %>
+        <% end %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

@@ -1,0 +1,244 @@
+<% descriptor = @home.name %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "home", home: @home %>
+  <section class="card scaffold-card" aria-labelledby="weekly-menus-collection">
+    <header>
+      <h2 id="weekly-menus-collection"><%= Home.human_attribute_name(:weekly_menus) %></h2>
+      <div class="content-actions">
+        <% if @can_create_weekly_menus %>
+          <%= link_to t(".collections.add", entity: WeeklyMenu.model_name.human), new_home_weekly_menu_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @weekly_menus.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:weekly_menus) %>">
+          <%= render partial: "homes/weekly_menus/weekly_menu", collection: @weekly_menus,
+            locals: {heading_tag: :h3, dom_prefix: dom_id(@home, :weekly_menus)} %>
+          <% if @weekly_menus_pagy.next %>
+            <li>
+              <%= link_to home_weekly_menus_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:weekly_menus)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="census-entries-collection">
+    <header>
+      <h2 id="census-entries-collection"><%= Home.human_attribute_name(:census_entries) %></h2>
+      <div class="content-actions">
+        <% if @can_create_census_entries %>
+          <%= link_to t(".collections.add", entity: CensusEntry.model_name.human), new_home_census_entry_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @census_entries.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:census_entries) %>">
+          <%= render partial: "census_entries/list_item", collection: @census_entries, as: :census_entry,
+            locals: {dom_prefix: dom_id(@home, :census_entries)} %>
+          <% if @census_entries_pagy.next %>
+            <li>
+              <%= link_to home_census_entries_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:census_entries)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="stock-levels-collection">
+    <header>
+      <h2 id="stock-levels-collection"><%= Home.human_attribute_name(:stock_levels) %></h2>
+      <div class="content-actions">
+        <% if @can_create_stock_levels %>
+          <%= link_to t(".collections.add", entity: StockLevel.model_name.human), new_home_stock_level_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @stock_levels.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:stock_levels) %>">
+          <%= render partial: "homes/stock_levels/stock_level", collection: @stock_levels,
+            locals: {dom_prefix: dom_id(@home, :stock_levels)} %>
+          <% if @stock_levels_pagy.next %>
+            <li>
+              <%= link_to home_stock_levels_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:stock_levels)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="inventory-logs-collection">
+    <header>
+      <h2 id="inventory-logs-collection"><%= Home.human_attribute_name(:inventory_logs) %></h2>
+      <div class="content-actions">
+        <% if @can_create_inventory_logs %>
+          <%= link_to t(".collections.add", entity: InventoryLog.model_name.human), new_home_inventory_log_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @inventory_logs.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:inventory_logs) %>">
+          <%= render partial: "homes/inventory_logs/inventory_log", collection: @inventory_logs,
+            locals: {dom_prefix: dom_id(@home, :inventory_logs)} %>
+          <% if @inventory_logs_pagy.next %>
+            <li>
+              <%= link_to home_inventory_logs_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:inventory_logs)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="shopping-lists-collection">
+    <header>
+      <h2 id="shopping-lists-collection"><%= Home.human_attribute_name(:shopping_lists) %></h2>
+      <div class="content-actions">
+        <% if @can_create_shopping_lists %>
+          <%= link_to t(".collections.add", entity: ShoppingList.model_name.human), new_home_shopping_list_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @shopping_lists.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:shopping_lists) %>">
+          <%= render partial: "homes/shopping_lists/shopping_list", collection: @shopping_lists,
+            locals: {dom_prefix: dom_id(@home, :shopping_lists)} %>
+          <% if @shopping_lists_pagy.next %>
+            <li>
+              <%= link_to home_shopping_lists_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:shopping_lists)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="recipes-collection">
+    <header>
+      <h2 id="recipes-collection"><%= Home.human_attribute_name(:recipes) %></h2>
+      <div class="content-actions">
+        <% if @can_create_recipes %>
+          <%= link_to t(".collections.add", entity: Recipe.model_name.human), new_home_recipe_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @recipes.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:recipes) %>">
+          <%= render partial: "homes/recipes/recipe", collection: @recipes,
+            locals: {dom_prefix: dom_id(@home, :recipes)} %>
+          <% if @recipes_pagy.next %>
+            <li>
+              <%= link_to home_recipes_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:recipes)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="memberships-collection">
+    <header>
+      <h2 id="memberships-collection"><%= Home.human_attribute_name(:memberships) %></h2>
+      <div class="content-actions">
+        <% if @can_create_memberships %>
+          <%= link_to t(".collections.add", entity: Membership.model_name.human), new_home_membership_path(@home), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @memberships.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:memberships) %>">
+          <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
+            locals: {dom_prefix: dom_id(@home, :memberships)} %>
+          <% if @memberships_pagy.next %>
+            <li>
+              <%= link_to home_memberships_path(@home), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Home.human_attribute_name(:memberships)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

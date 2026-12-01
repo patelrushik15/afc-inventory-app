@@ -1,0 +1,53 @@
+# One-Blueprint deploy: a single web service (the shipped Dockerfile, Puma alone
+# with jobs and Cable in-process; the entrypoint runs db:prepare on boot). The
+# database is external (Neon) - provide DATABASE_URL at Blueprint creation.
+# SECRET_KEY_BASE and the runtime profile are configured automatically (see
+# DEPLOY.md). DEPLOY.md's command-line recipe mirrors these settings with the
+# Render CLI's service flags and one dashboard setting, so change both together.
+services:
+  - type: web
+    name: pantry_ledger
+    runtime: docker
+    # The Free default intentionally sleeps; job processing stops with the web process.
+    # When adopting this Blueprint for an existing service, retain its chosen plan.
+    plan: free
+    region: ohio # US East (AWS us-east-2); create the Neon database in the same region
+    # Once the service exists, deploy a pushed commit automatically only after all
+    # of its GitHub checks pass. Creating the service deployed main's newest commit
+    # even with a failed check, and a change to this file still syncs on push
+    # (DEPLOY.md).
+    autoDeployTrigger: checksPass
+    # Render probes every few seconds while the service runs. /up never queries, so
+    # Neon can scale to zero; /ready would keep it awake. Boot still proves the
+    # database: the entrypoint runs db:prepare before Puma accepts traffic.
+    healthCheckPath: /up
+    envVars:
+      - key: PORT
+        value: "80"
+      - key: RAILS_ENV
+        value: "production"
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      # Render otherwise injects WEB_CONCURRENCY=1, which starts Puma cluster
+      # mode and wastes memory on a single 512MB instance.
+      - key: WEB_CONCURRENCY
+        value: "0"
+      - key: RAILS_MAX_THREADS
+        value: "3"
+      # Three Puma threads + up to three in-process job threads share the pool.
+      - key: DB_POOL
+        value: "8"
+      - key: RAILS_LOG_LEVEL
+        value: "info"
+      - key: BUNDLE_WITHOUT
+        value: "development:test"
+      # External Postgres (Neon), created in AWS us-east-2 to match this region.
+      # Paste the DIRECT connection string (pooling toggle off, no -pooler in the
+      # host) at Blueprint creation: db:prepare on boot + our SET-based statement/
+      # lock timeouts need session state the pooler drops.
+      - key: DATABASE_URL
+        sync: false
+      # Resend sends this application's mail. Paste an API key from its dashboard
+      # at Blueprint creation; DEPLOY.md covers the sender (MAIL_FROM).
+      - key: RESEND_API_KEY
+        sync: false

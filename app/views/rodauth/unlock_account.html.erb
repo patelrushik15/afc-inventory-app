@@ -1,0 +1,26 @@
+<% content_for :title, @page_title %>
+<% content_for :inline_flash, true %>
+<section class="page-section content-narrow">
+  <div class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: @page_title %>
+    </header>
+    <section>
+      <%= render "shared/flash", inline: true %>
+      <div class="mb-6 text-sm leading-6 text-muted-foreground"><%== rodauth.unlock_account_explanatory_text %></div>
+      <%= form_with url: rodauth.unlock_account_path, method: :post, data: {turbo: false}, html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <% if rodauth.unlock_account_requires_password? %>
+          <%= render "account_field",
+            form:,
+            input_type: :password_field,
+            parameter: rodauth.password_param,
+            label: rodauth.password_label,
+            value: "",
+            autocomplete: rodauth.password_field_autocomplete_value,
+            id: "password" %>
+        <% end %>
+        <%= form.submit rodauth.unlock_account_button, class: "btn w-full", data: {size: "lg"} %>
+      <% end %>
+    </section>
+  </div>
+</section>

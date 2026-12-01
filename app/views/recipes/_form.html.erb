@@ -1,0 +1,39 @@
+<%# locals: (recipe:, cancel_to:, recipe_based_on_id_options:, recipe_based_on_id_search_url:, parent_record: nil) %>
+<%= form_with model: [parent_record, recipe].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: recipe.errors,
+    field_ids: {name: form.field_id(:name), meal_type: form.field_id(:meal_type), servings: form.field_id(:servings), based_on: form.field_id(:based_on_id), source_url: form.field_id(:source_url), instructions: form.field_id(:instructions)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+    <%= form.label :name, class: "label" %>
+    <%= form.text_field :name, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :meal_type do |aria| %>
+    <%= form.label :meal_type, class: "label" %>
+    <%= form.select :meal_type, [[I18n.t("enums.recipe.meal_type.breakfast"), "breakfast"], [I18n.t("enums.recipe.meal_type.lunch"), "lunch"], [I18n.t("enums.recipe.meal_type.dinner"), "dinner"], [I18n.t("enums.recipe.meal_type.snack"), "snack"]], {include_blank: true}, {class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :servings do |aria| %>
+    <%= form.label :servings, class: "label" %>
+    <%= form.number_field :servings, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :based_on_id,
+    options: recipe_based_on_id_options, search_url: recipe_based_on_id_search_url,
+    label: recipe.class.human_attribute_name(:based_on),
+    value: recipe.based_on_id, required: false,
+    errors: recipe.errors.full_messages_for(:based_on) %>
+  <%= render "shared/ui/field", form:, attribute: :source_url do |aria| %>
+    <%= form.label :source_url, class: "label" %>
+    <%= form.url_field :source_url, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :instructions do |aria| %>
+    <%= form.label :instructions, class: "label" %>
+    <%= form.text_area :instructions, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

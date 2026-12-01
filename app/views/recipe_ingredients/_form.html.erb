@@ -1,0 +1,28 @@
+<%# locals: (recipe_ingredient:, cancel_to:, recipe_ingredient_supply_item_id_options:, recipe_ingredient_supply_item_id_search_url:, parent_record: nil, form_url: nil) %>
+<%= form_with model: [parent_record, recipe_ingredient].compact,
+  url: form_url,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: recipe_ingredient.errors,
+    field_ids: {supply_item: form.field_id(:supply_item_id), quantity: form.field_id(:quantity), unit: form.field_id(:unit)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :supply_item_id,
+    options: recipe_ingredient_supply_item_id_options, search_url: recipe_ingredient_supply_item_id_search_url,
+    label: recipe_ingredient.class.human_attribute_name(:supply_item),
+    value: recipe_ingredient.supply_item_id, required: true,
+    errors: recipe_ingredient.errors.full_messages_for(:supply_item) %>
+  <%= render "shared/ui/field", form:, attribute: :quantity do |aria| %>
+    <%= form.label :quantity, class: "label" %>
+    <%= form.number_field :quantity, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :unit do |aria| %>
+    <%= form.label :unit, class: "label" %>
+    <%= form.text_field :unit, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

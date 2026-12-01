@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split receipt · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: checklist of the order's still-pending items. Logs only the checked items; the rest stay pending.</p>
+<div class="page-head"><div><h1>Split receipt · Birch House, week of Dec 7</h1><p class="lede">Check what arrived in this delivery</p></div></div>
+<section class="card" data-sketch-key="split-list"><header><h2>Still pending</h2></header>
+<section class="stack"><div class="rows">
+<div class="row edit-row"><span class="inline"><input type="checkbox" class="input" id="c1" checked> <label for="c1" class="what">Dish soap</label></span>
+<span class="inline"><input class="input qty" type="number" step="any" min="0" value="2" aria-label="Quantity of dish soap"> of 2 bottles remaining
+<input class="input qty" type="number" step="0.01" placeholder="Cost $" aria-label="Cost of dish soap"></span></div>
+</div>
+<p class="small muted">Already received: Long-grain rice 10 lb (Dec 2).</p>
+<p class="field-hint">Check at least one item. Quantities default to what is still pending.</p>
+<div class="inline"><a class="btn" href="orders.html">Log Receipt</a><a class="btn" data-variant="ghost" href="orders.html">Cancel</a></div></section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

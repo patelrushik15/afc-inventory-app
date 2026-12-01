@@ -1,0 +1,45 @@
+<%# locals: (menu_change_request:, dom_prefix: :list) %>
+<li id="<%= dom_id(menu_change_request, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= MenuChangeRequest.human_attribute_name(:reason) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, menu_change_request, with: MenuChangeRequestPolicy) %>
+          <%= link_to menu_change_request.reason, menu_change_request_path(menu_change_request), class: "record-link" %>
+        <% else %>
+          <%= menu_change_request.reason %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= MenuChangeRequest.human_attribute_name(:planned_meal) %></dt>
+          <dd class="whitespace-normal"><% planned_meal = menu_change_request.planned_meal %>
+        <% if planned_meal %>
+
+          <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+
+            <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+              <%= link_to planned_meal.main_recipe.name, planned_meal_path(planned_meal) %>
+            <% else %>
+              <%= planned_meal.main_recipe.name %>
+            <% end %>
+
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= MenuChangeRequest.human_attribute_name(:requested_by) %></dt>
+          <dd class="whitespace-normal"><% requested_by = menu_change_request.requested_by %>
+        <% if requested_by %>
+          <%= requested_by.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= MenuChangeRequest.human_attribute_name(:status) %></dt>
+          <dd class="whitespace-pre-wrap"><%= menu_change_request.aasm(:status).human_state %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

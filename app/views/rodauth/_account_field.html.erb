@@ -1,0 +1,15 @@
+<% error = rodauth.field_error(parameter) %>
+<fieldset class="field">
+  <%= form.label id, label, class: "label" %>
+  <%= form.public_send(
+    input_type,
+    parameter,
+    value:,
+    id:,
+    autocomplete:,
+    required: true,
+    class: "input w-full",
+    aria: (error ? {invalid: true, describedby: [id, "error"].join("_")} : nil)
+  ) %>
+  <%= render "shared/ui/field_errors", errors: [error].compact, id: [id, "error"].join("_") %>
+</fieldset>

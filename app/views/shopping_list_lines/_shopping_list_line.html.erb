@@ -1,0 +1,83 @@
+<%# locals: (shopping_list_line:) %>
+<%
+  descriptor = if allowed_to?(:read?, shopping_list_line.supply_item, with: SupplyItemPolicy)
+    shopping_list_line.supply_item.name
+  else
+    ShoppingListLine.model_name.human
+  end
+%>
+<article id="<%= dom_id(shopping_list_line) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, shopping_list_line, with: ShoppingListLinePolicy) %>
+          <%= render "shared/ui/edit", url: edit_shopping_list_line_path(shopping_list_line), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, shopping_list_line, with: ShoppingListLinePolicy) %>
+          <%= render "shared/ui/destroy", url: shopping_list_line_path(shopping_list_line),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:shopping_list) %></dt>
+        <dd class="whitespace-normal"><% shopping_list = shopping_list_line.shopping_list %>
+      <% if shopping_list %>
+
+        <% if allowed_to?(:read?, shopping_list, with: ShoppingListPolicy) %>
+
+          <% if allowed_to?(:read?, shopping_list, with: ShoppingListPolicy) %>
+            <%= link_to l(shopping_list.week_of, format: :long), shopping_list_path(shopping_list) %>
+          <% else %>
+            <%= l(shopping_list.week_of, format: :long) %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:supply_item) %></dt>
+        <dd class="whitespace-normal"><% supply_item = shopping_list_line.supply_item %>
+      <% if supply_item %>
+
+        <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+            <%= link_to supply_item.name, supply_item_path(supply_item) %>
+          <% else %>
+            <%= supply_item.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:quantity_needed) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list_line.quantity_needed %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:on_hand_at_generation) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list_line.on_hand_at_generation %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:packs_to_order) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list_line.packs_to_order %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:order_quantity) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list_line.order_quantity %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingListLine.human_attribute_name(:received_quantity) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list_line.received_quantity %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

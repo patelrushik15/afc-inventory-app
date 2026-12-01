@@ -1,0 +1,7 @@
+<% descriptor = @supply_item.name %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "supply_item", supply_item: @supply_item %>
+
+</section>

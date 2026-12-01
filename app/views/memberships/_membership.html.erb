@@ -1,0 +1,52 @@
+<%# locals: (membership:) %>
+<% descriptor = membership.user.name %>
+<article id="<%= dom_id(membership) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, membership, with: MembershipPolicy) %>
+          <%= render "shared/ui/edit", url: edit_membership_path(membership), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, membership, with: MembershipPolicy) %>
+          <%= render "shared/ui/destroy", url: membership_path(membership),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Membership.human_attribute_name(:user) %></dt>
+        <dd class="whitespace-normal"><% user = membership.user %>
+      <% if user %>
+        <%= user.name %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Membership.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = membership.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Membership.human_attribute_name(:role) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(membership, :role) %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

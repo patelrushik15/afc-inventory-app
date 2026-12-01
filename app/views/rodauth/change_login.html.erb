@@ -1,0 +1,52 @@
+<% content_for :title, @page_title %>
+<% content_for :inline_flash, true %>
+<section class="page-section content-narrow">
+  <div class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: @page_title,
+        description: t(".email_guidance") %>
+    </header>
+    <section class="scaffold-form">
+      <%= render "shared/flash", inline: true %>
+      <%= form_with url: rodauth.change_login_path, method: :post,
+        data: {turbo: false}, html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <%= render "account_field",
+          form:,
+          input_type: :email_field,
+          parameter: rodauth.login_param,
+          label: t(".new_email"),
+          value: params[rodauth.login_param],
+          autocomplete: "email",
+          id: "login" %>
+
+        <% if rodauth.require_login_confirmation? %>
+          <%= render "account_field",
+            form:,
+            input_type: :email_field,
+            parameter: rodauth.login_confirm_param,
+            label: rodauth.login_confirm_label,
+            value: params[rodauth.login_confirm_param],
+            autocomplete: "email",
+            id: "login-confirm" %>
+        <% end %>
+
+        <% if rodauth.change_login_requires_password? %>
+          <%= render "account_field",
+            form:,
+            input_type: :password_field,
+            parameter: rodauth.password_param,
+            label: t(".current_password"),
+            value: "",
+            autocomplete: "current-password",
+            id: "password" %>
+        <% end %>
+
+        <div class="form-actions">
+          <%= form.submit rodauth.change_login_button, class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".cancel"), account_path,
+            class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+</section>

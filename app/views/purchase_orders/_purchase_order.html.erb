@@ -1,0 +1,94 @@
+<%# locals: (purchase_order:) %>
+<%
+  descriptor = if allowed_to?(:read?, purchase_order.shopping_list, with: ShoppingListPolicy)
+    l(purchase_order.shopping_list.week_of, format: :long)
+  else
+    PurchaseOrder.model_name.human
+  end
+%>
+<article id="<%= dom_id(purchase_order) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: purchase_orders_path, label: t(".back") %>
+
+        <% if allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
+          <%= render "shared/ui/edit", url: edit_purchase_order_path(purchase_order), label: t(".edit_action") %>
+        <% end %>
+        <% if purchase_order.may_place? && allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
+          <%= button_to t(".events.place"), place_purchase_order_path(purchase_order),
+            method: :patch, class: "btn" %>
+        <% end %>
+        <% if purchase_order.may_receive_part? && allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
+          <%= button_to t(".events.receive_part"), receive_part_purchase_order_path(purchase_order),
+            method: :patch, class: "btn" %>
+        <% end %>
+        <% if purchase_order.may_cancel? && allowed_to?(:decide?, purchase_order, with: PurchaseOrderPolicy) %>
+          <%= button_to t(".events.cancel"), cancel_purchase_order_path(purchase_order),
+            method: :patch, class: "btn" %>
+        <% end %>
+        <% if purchase_order.may_receive? && allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
+          <%= button_to t(".events.receive"), receive_purchase_order_path(purchase_order),
+            method: :patch, class: "btn" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:shopping_list) %></dt>
+        <dd class="whitespace-normal"><% shopping_list = purchase_order.shopping_list %>
+      <% if shopping_list %>
+
+        <% if allowed_to?(:read?, shopping_list, with: ShoppingListPolicy) %>
+
+          <% if allowed_to?(:read?, shopping_list, with: ShoppingListPolicy) %>
+            <%= link_to l(shopping_list.week_of, format: :long), shopping_list_path(shopping_list) %>
+          <% else %>
+            <%= l(shopping_list.week_of, format: :long) %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = purchase_order.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:status) %></dt>
+        <dd class="whitespace-pre-wrap"><%= purchase_order.aasm(:status).human_state %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:placed_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (purchase_order.placed_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:received_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (purchase_order.received_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:cancelled_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (purchase_order.cancelled_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= PurchaseOrder.human_attribute_name(:cancel_reason) %></dt>
+        <dd class="whitespace-pre-wrap"><%= purchase_order.cancel_reason %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

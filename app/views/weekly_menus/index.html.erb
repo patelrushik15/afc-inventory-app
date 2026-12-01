@@ -1,0 +1,25 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-list hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+
+    </header>
+    <section class="record-list-body">
+      <% if @weekly_menus.load.any? %>
+        <ul class="item-group record-list">
+          <%= render partial: "weekly_menus/list_item", collection: @weekly_menus, as: :weekly_menu,
+            locals: {dom_prefix: :list} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: weekly_menus_path %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty") %>
+      <% end %>
+    </section>
+  </article>
+</section>

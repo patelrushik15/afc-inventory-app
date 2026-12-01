@@ -1,0 +1,15 @@
+<% content_for :title, @page_title %>
+<% content_for :inline_flash, true %>
+<section class="page-section content-narrow">
+  <div class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: @page_title %>
+    </header>
+    <section>
+      <%= render "shared/flash", inline: true %>
+      <%= form_with url: rodauth.logout_path, method: :post, data: {turbo: false}, html: {novalidate: true} do |form| %>
+        <%= form.submit rodauth.logout_button, class: "btn w-full", data: {size: "lg"} %>
+      <% end %>
+    </section>
+  </div>
+</section>

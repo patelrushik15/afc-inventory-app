@@ -1,0 +1,430 @@
+{
+  "screens": [
+    {
+      "id": "home-dashboard",
+      "name": "Home dashboard",
+      "source": "home.html",
+      "plan_subjects": [
+        "01a22f66-ceac-771f-9abe-b76467d8325a",
+        "01a22f66-ceac-7f92-8ec8-af63dee499c0",
+        "01a22f66-ceac-7822-b81c-161de5fbb148",
+        "01a22f66-cead-73ac-b5b5-aae190b76a5f",
+        "01a22f66-cead-7262-b986-0adff7a51a7a",
+        "01a22f66-cead-72dd-aa3c-2fa69b1b4b89",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7385-8cb5-eb933b05cda3",
+        "01a22f66-cead-7b1c-a5bb-e4759c5cbf7a",
+        "01a22f66-cead-7e02-a868-04501c24c6f8"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-778e-9aa4-2875f61ab32a",
+        "01a22f66-cead-7742-97cf-24305f458275",
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-71ba-b1f0-18c8dbb565a6",
+        "01a22f66-cead-74e6-8b8a-e7f4568ce872",
+        "01a22f66-cead-7e14-be6f-95bbb32c81e8",
+        "01a22f66-cead-7e3f-aa19-995391159ac5",
+        "01a22f66-cead-793f-b1dc-823e2bdb2b4c",
+        "01a22f66-cead-7092-8823-1bf12a821400",
+        "01a22f66-cead-7177-bba5-acc938b2f4be",
+        "01a22f66-cead-7e1f-9662-3cd6c1a4ac5a",
+        "01a22f66-cead-73d7-b315-8b16f2acfebe"
+      ]
+    },
+    {
+      "id": "meal-served-diners",
+      "name": "Meal Served: diners",
+      "source": "meal-served-diners.html",
+      "plan_subjects": [
+        "01a22f66-cead-7e02-a868-04501c24c6f8",
+        "01a22f66-cead-7d68-bf22-97e27b051645",
+        "01a22f66-cead-77df-817f-e28967add2ff",
+        "01a22f66-cead-70b8-83c3-21df884b247f",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7a71-99f2-70d5696e15be",
+        "01a22f66-ceac-7822-b81c-161de5fbb148"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-7597-8d58-dafafdeba48c",
+        "01a22f66-cead-70b7-b968-a809c71fcedb",
+        "01a22f66-cead-73d7-b315-8b16f2acfebe"
+      ]
+    },
+    {
+      "id": "meal-served-confirm",
+      "name": "Meal Served: confirm",
+      "source": "meal-served-confirm.html",
+      "plan_subjects": [
+        "01a22f66-cead-7e02-a868-04501c24c6f8",
+        "01a22f66-cead-7d68-bf22-97e27b051645",
+        "01a22f66-cead-77df-817f-e28967add2ff",
+        "01a22f66-cead-70b8-83c3-21df884b247f",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7a71-99f2-70d5696e15be",
+        "01a22f66-ceac-7822-b81c-161de5fbb148"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-7597-8d58-dafafdeba48c",
+        "01a22f66-cead-70b7-b968-a809c71fcedb",
+        "01a22f66-cead-73d7-b315-8b16f2acfebe"
+      ]
+    },
+    {
+      "id": "meal-served-options",
+      "name": "Meal Served: log usage or edit",
+      "source": "meal-served-options.html",
+      "plan_subjects": [
+        "01a22f66-cead-7e02-a868-04501c24c6f8",
+        "01a22f66-cead-7d68-bf22-97e27b051645",
+        "01a22f66-cead-77df-817f-e28967add2ff",
+        "01a22f66-cead-70b8-83c3-21df884b247f",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7a71-99f2-70d5696e15be",
+        "01a22f66-ceac-7822-b81c-161de5fbb148"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-7597-8d58-dafafdeba48c",
+        "01a22f66-cead-70b7-b968-a809c71fcedb",
+        "01a22f66-cead-73d7-b315-8b16f2acfebe"
+      ]
+    },
+    {
+      "id": "meal-usage-edit",
+      "name": "Meal Served: edit usage",
+      "source": "meal-usage-edit.html",
+      "plan_subjects": [
+        "01a22f66-cead-7e02-a868-04501c24c6f8",
+        "01a22f66-cead-7d68-bf22-97e27b051645",
+        "01a22f66-cead-77df-817f-e28967add2ff",
+        "01a22f66-cead-70b8-83c3-21df884b247f",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7a71-99f2-70d5696e15be",
+        "01a22f66-ceac-7822-b81c-161de5fbb148",
+        "01a22f66-ceac-740f-8289-5007adfeaa7a"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-7597-8d58-dafafdeba48c",
+        "01a22f66-cead-70b7-b968-a809c71fcedb",
+        "01a22f66-cead-73d7-b315-8b16f2acfebe"
+      ]
+    },
+    {
+      "id": "weekly-menu",
+      "name": "Weekly menu",
+      "source": "weekly-menu.html",
+      "plan_subjects": [
+        "01a22f66-ceac-7f92-8ec8-af63dee499c0",
+        "01a22f66-ceac-7822-b81c-161de5fbb148",
+        "01a22f66-ceac-7ed1-a1e5-3a45fb1d1426",
+        "01a22f66-ceac-73a9-848f-c5c509c77ea1"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7742-97cf-24305f458275",
+        "01a22f66-cead-794a-87ba-55b909f95a44",
+        "01a22f66-cead-71ba-b1f0-18c8dbb565a6",
+        "01a22f66-cead-74e6-8b8a-e7f4568ce872",
+        "01a22f66-cead-7d7b-aa96-1ac240811c9c",
+        "01a22f66-cead-7113-ab26-7e3482ad76f2",
+        "01a22f66-cead-72ab-aaf5-7b2f455a975f"
+      ]
+    },
+    {
+      "id": "print-menu",
+      "name": "Print menu",
+      "source": "print-menu.html",
+      "plan_subjects": [
+        "01a22f66-ceac-7f92-8ec8-af63dee499c0",
+        "01a22f66-ceac-7822-b81c-161de5fbb148"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7742-97cf-24305f458275",
+        "01a22f66-cead-74e6-8b8a-e7f4568ce872",
+        "01a22f66-cead-7113-ab26-7e3482ad76f2"
+      ]
+    },
+    {
+      "id": "menu-change-request",
+      "name": "Menu change request and approval",
+      "source": "change-request.html",
+      "plan_subjects": [
+        "01a22f66-cead-7385-8cb5-eb933b05cda3",
+        "01a22f66-cead-78f8-a8e8-2735603dd345",
+        "01a22f66-cead-7e7d-9939-b9d76e092734",
+        "01a22f66-cead-73e1-bf9d-9dfaa4fb9b83",
+        "01a22f66-ceac-7822-b81c-161de5fbb148"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7e3f-aa19-995391159ac5",
+        "01a22f66-cead-744b-865a-68d05f71c348",
+        "01a22f66-cead-74e6-8b8a-e7f4568ce872",
+        "01a22f66-cead-7113-ab26-7e3482ad76f2"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory by storage type",
+      "source": "inventory.html",
+      "plan_subjects": [
+        "01a22f66-cead-73ac-b5b5-aae190b76a5f",
+        "01a22f66-cead-7811-9588-538ea27cdf87",
+        "01a22f66-ceac-740f-8289-5007adfeaa7a",
+        "01a22f66-ceac-7d10-9736-cbaf8e9f843d",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7259-af43-88e128aaeec1",
+        "01a22f66-cead-7807-8652-1742989c640f",
+        "01a22f66-cead-74ed-b554-2338d08de5c9",
+        "01a22f66-cead-760f-af64-ae7e7178b318",
+        "01a22f66-cead-7092-8823-1bf12a821400",
+        "01a22f66-cead-736d-8a6a-6fd30ec6790b",
+        "01a22f66-cead-77b0-b20a-410e89a62003",
+        "01a22f66-cead-7177-bba5-acc938b2f4be",
+        "01a22f66-cead-752b-a871-f69f0db45f6f",
+        "01a22f66-cead-7e1f-9662-3cd6c1a4ac5a",
+        "01a22f66-ceae-78b9-9579-696d53231701"
+      ]
+    },
+    {
+      "id": "log-entry",
+      "name": "Log usage or receipt",
+      "source": "log-entry.html",
+      "plan_subjects": [
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7991-9907-b67996b855ff",
+        "01a22f66-cead-7519-86d7-00caf6347372"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-74f2-85ea-ded171ba916f"
+      ]
+    },
+    {
+      "id": "recipe-detail",
+      "name": "Recipe with ingredients",
+      "source": "recipe.html",
+      "plan_subjects": [
+        "01a22f66-ceac-73a9-848f-c5c509c77ea1",
+        "01a22f66-ceac-7fef-94ea-25669d36e8c8",
+        "01a22f66-ceac-75dc-ac8d-44c17c036f8a",
+        "01a22f66-ceac-7c0c-ac20-9e1bf559fbf1"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7e04-9bee-82907d4dbb46",
+        "01a22f66-cead-72ff-af8c-2f2b28bff27b",
+        "01a22f66-cead-7a12-8997-37da520afaf3",
+        "01a22f66-cead-725b-99de-098b2bcf5e08",
+        "01a22f66-cead-7a70-982b-b988c81e0fcb",
+        "01a22f66-cead-7597-8d58-dafafdeba48c",
+        "01a22f66-cead-70b7-b968-a809c71fcedb",
+        "01a22f66-cead-7f6c-b7ae-817bf62dca38",
+        "01a22f66-cead-7d56-9795-a05805a3bd3a"
+      ]
+    },
+    {
+      "id": "recipe-import",
+      "name": "Import recipe from link",
+      "source": "recipe-import.html",
+      "plan_subjects": [
+        "01a22f66-ceac-73a9-848f-c5c509c77ea1",
+        "01a22f66-ceac-7ef1-a59c-1235edf2edcb"
+      ],
+      "sample_keys": []
+    },
+    {
+      "id": "recipe-import-review",
+      "name": "Review imported recipe",
+      "source": "recipe-import-review.html",
+      "plan_subjects": [
+        "01a22f66-ceac-73a9-848f-c5c509c77ea1",
+        "01a22f66-ceac-7ef1-a59c-1235edf2edcb",
+        "01a22f66-ceac-7c0c-ac20-9e1bf559fbf1",
+        "01a22f66-ceac-740f-8289-5007adfeaa7a"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-79f4-a226-20b2084362d9",
+        "01a22f66-cead-719d-b1d8-bb9bbe9b34d1",
+        "01a22f66-cead-714a-adc8-b0141fa62817"
+      ]
+    },
+    {
+      "id": "census",
+      "name": "Census",
+      "source": "census.html",
+      "plan_subjects": [
+        "01a22f66-cead-72dd-aa3c-2fa69b1b4b89"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-73d7-b315-8b16f2acfebe",
+        "01a22f66-cead-73b5-96e9-c89e1eeafe3a"
+      ]
+    },
+    {
+      "id": "shopping-list",
+      "name": "Shopping list",
+      "source": "shopping-list.html",
+      "plan_subjects": [
+        "01a22f66-cead-7b1c-a5bb-e4759c5cbf7a",
+        "01a22f66-cead-7cd4-8399-7c43b2a1b289",
+        "01a22f66-cead-73b2-be67-7c861fe9584b",
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-cead-71df-88f0-5e9d19b503dc"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-793f-b1dc-823e2bdb2b4c",
+        "01a22f66-cead-7898-9413-2ed56a3d472d",
+        "01a22f66-cead-7524-987b-cb631b1db8d8",
+        "01a22f66-cead-7dd6-8164-066c342dc070"
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "source": "orders.html",
+      "plan_subjects": [
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-cead-762c-b027-1fc5d31d4a84",
+        "01a22f66-cead-76ea-a5b7-f7a0a5005537",
+        "01a22f66-cead-7918-a704-48617a25f0a3",
+        "01a22f66-ceae-764c-b8a6-da6b2ca2762d",
+        "01a22f66-ceae-7206-823e-752d67ab4f98",
+        "01a22f66-ceae-743d-a5f1-2f9ad294b269",
+        "01a22f66-cead-7b1c-a5bb-e4759c5cbf7a"
+      ],
+      "sample_keys": [
+        "01a22f66-ceae-7173-89e3-555c9d9e7926",
+        "01a22f66-ceae-7ae5-a4c2-7d0599f140ad",
+        "01a22f66-ceae-783e-837b-0fce7ea4ed91",
+        "01a22f66-cead-793f-b1dc-823e2bdb2b4c",
+        "01a22f66-ceae-71e7-8d2a-fb68a849fe84",
+        "01a22f66-ceae-7b6a-a313-4f40fa17e80c"
+      ]
+    },
+    {
+      "id": "order-split-receipt",
+      "name": "Split Receipt",
+      "source": "order-split-receipt.html",
+      "plan_subjects": [
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-ceae-764c-b8a6-da6b2ca2762d",
+        "01a22f66-ceae-7898-9a60-bf7d25c47781",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9"
+      ],
+      "sample_keys": [
+        "01a22f66-ceae-7173-89e3-555c9d9e7926",
+        "01a22f66-ceae-76e2-b272-2861ac29b57a",
+        "01a22f66-ceae-7175-b6f2-ab28d1d86491",
+        "01a22f66-ceae-76d9-99e8-12cf4d85800f"
+      ]
+    },
+    {
+      "id": "order-receive-confirm",
+      "name": "Order Received: confirm",
+      "source": "order-receive-confirm.html",
+      "plan_subjects": [
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-cead-7918-a704-48617a25f0a3",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-735c-b9b7-3deafb2cc861"
+      ],
+      "sample_keys": [
+        "01a22f66-ceae-7173-89e3-555c9d9e7926",
+        "01a22f66-ceae-76e2-b272-2861ac29b57a"
+      ]
+    },
+    {
+      "id": "order-receive-edit",
+      "name": "Order Received: edit items",
+      "source": "order-receive-edit.html",
+      "plan_subjects": [
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7519-86d7-00caf6347372",
+        "01a22f66-ceac-740f-8289-5007adfeaa7a"
+      ],
+      "sample_keys": [
+        "01a22f66-ceae-7173-89e3-555c9d9e7926"
+      ]
+    },
+    {
+      "id": "order-cancel",
+      "name": "Cancel order",
+      "source": "order-cancel.html",
+      "plan_subjects": [
+        "01a22f66-cead-7160-9068-1b9e2c9eaeb3",
+        "01a22f66-ceae-7206-823e-752d67ab4f98",
+        "01a22f66-ceae-743d-a5f1-2f9ad294b269",
+        "01a22f66-ceae-725a-b706-d27a1588ba01"
+      ],
+      "sample_keys": [
+        "01a22f66-ceae-7173-89e3-555c9d9e7926"
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "Reports",
+      "source": "reports.html",
+      "plan_subjects": [
+        "01a22f66-cead-74af-ac97-5f439d38e4b9",
+        "01a22f66-cead-7519-86d7-00caf6347372",
+        "01a22f66-ceac-7d10-9736-cbaf8e9f843d"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-74f2-85ea-ded171ba916f",
+        "01a22f66-cead-7f6a-bdd9-7011a8c4ae87",
+        "01a22f66-cead-7310-819f-7b147ca31d70",
+        "01a22f66-cead-743b-9d5f-917886323037",
+        "01a22f66-cead-7974-866e-0113f5ce9720",
+        "01a22f66-ceae-7051-b664-4b9caf7ee077",
+        "01a22f66-cead-7e14-be6f-95bbb32c81e8",
+        "01a22f66-ceae-78b9-9579-696d53231701"
+      ]
+    },
+    {
+      "id": "ordering-rules",
+      "name": "Ordering rules (Owner)",
+      "source": "ordering-rules.html",
+      "plan_subjects": [
+        "01a22f66-cead-73ac-b5b5-aae190b76a5f",
+        "01a22f66-cead-74fd-9cea-5064a3bcba8c",
+        "01a22f66-cead-760e-abf1-79b48496ff60",
+        "01a22f66-cead-7bb0-8be6-091fb1969a4b",
+        "01a22f66-cead-75da-ad19-7be68e2e9ee2"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-778e-9aa4-2875f61ab32a",
+        "01a22f66-cead-7259-af43-88e128aaeec1",
+        "01a22f66-cead-7092-8823-1bf12a821400",
+        "01a22f66-cead-736d-8a6a-6fd30ec6790b",
+        "01a22f66-cead-7177-bba5-acc938b2f4be",
+        "01a22f66-cead-7807-8652-1742989c640f",
+        "01a22f66-cead-752b-a871-f69f0db45f6f",
+        "01a22f66-cead-7e1f-9662-3cd6c1a4ac5a",
+        "01a22f66-ceae-78b9-9579-696d53231701"
+      ]
+    },
+    {
+      "id": "home-staff",
+      "name": "Home staff",
+      "source": "staff.html",
+      "plan_subjects": [
+        "01a22f66-ceac-7b60-a56f-8e393f7cf3ab",
+        "01a22f66-ceac-7e10-88ed-50584462f26a",
+        "01a22f66-ceac-771f-9abe-b76467d8325a"
+      ],
+      "sample_keys": [
+        "01a22f66-cead-7fe9-8181-475de5c0f7c1",
+        "01a22f66-cead-7123-877c-714abd37fde6",
+        "01a22f66-cead-7000-a976-9e06855725a3",
+        "01a22f66-cead-778e-9aa4-2875f61ab32a"
+      ]
+    }
+  ],
+  "assets": [
+    "basecoat-vega.cdn.min.css",
+    "screens.css"
+  ]
+}

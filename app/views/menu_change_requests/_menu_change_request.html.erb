@@ -1,0 +1,83 @@
+<%# locals: (menu_change_request:) %>
+<% descriptor = menu_change_request.reason %>
+<article id="<%= dom_id(menu_change_request) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: menu_change_requests_path, label: t(".back") %>
+        <% if menu_change_request.may_reject? && allowed_to?(:decide?, menu_change_request, with: MenuChangeRequestPolicy) %>
+          <%= button_to t(".events.reject"), reject_menu_change_request_path(menu_change_request),
+            method: :patch, class: "btn" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:planned_meal) %></dt>
+        <dd class="whitespace-normal"><% planned_meal = menu_change_request.planned_meal %>
+      <% if planned_meal %>
+
+        <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+
+          <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+            <%= link_to planned_meal.main_recipe.name, planned_meal_path(planned_meal) %>
+          <% else %>
+            <%= planned_meal.main_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:proposed_main_recipe) %></dt>
+        <dd class="whitespace-normal"><% proposed_main_recipe = menu_change_request.proposed_main_recipe %>
+      <% if proposed_main_recipe %>
+
+        <% if allowed_to?(:read?, proposed_main_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, proposed_main_recipe, with: RecipePolicy) %>
+            <%= link_to proposed_main_recipe.name, recipe_path(proposed_main_recipe) %>
+          <% else %>
+            <%= proposed_main_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:proposed_alternative_recipe) %></dt>
+        <dd class="whitespace-normal"><% proposed_alternative_recipe = menu_change_request.proposed_alternative_recipe %>
+      <% if proposed_alternative_recipe %>
+
+        <% if allowed_to?(:read?, proposed_alternative_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, proposed_alternative_recipe, with: RecipePolicy) %>
+            <%= link_to proposed_alternative_recipe.name, recipe_path(proposed_alternative_recipe) %>
+          <% else %>
+            <%= proposed_alternative_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:requested_by) %></dt>
+        <dd class="whitespace-normal"><% requested_by = menu_change_request.requested_by %>
+      <% if requested_by %>
+        <%= requested_by.name %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:status) %></dt>
+        <dd class="whitespace-pre-wrap"><%= menu_change_request.aasm(:status).human_state %></dd>
+      </div>
+      <div>
+        <dt><%= MenuChangeRequest.human_attribute_name(:decided_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (menu_change_request.decided_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

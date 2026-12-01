@@ -1,0 +1,15 @@
+<%# locals: (weekly_menu:, heading_tag: :h2, dom_prefix: :list) %>
+<li id="<%= dom_id(weekly_menu, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <%= content_tag heading_tag, class: "record-list-title" do %>
+
+        <% if allowed_to?(:read?, weekly_menu, with: WeeklyMenuPolicy) %>
+          <%= link_to l(weekly_menu.week_of, format: :long), weekly_menu_path(weekly_menu), class: "record-link" %>
+        <% else %>
+          <%= l(weekly_menu.week_of, format: :long) %>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+</li>

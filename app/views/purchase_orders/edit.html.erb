@@ -1,0 +1,12 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "form", purchase_order: @purchase_order, cancel_to: purchase_order_path(@purchase_order) %>
+    </section>
+  </article>
+</section>

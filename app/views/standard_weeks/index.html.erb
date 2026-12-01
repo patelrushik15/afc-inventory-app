@@ -1,0 +1,28 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-list hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading"), hide_in_native: true %>
+
+      <% if allowed_to?(:manage?, @new_standard_week, with: StandardWeekPolicy) %>
+        <%= link_to t(".new_action"), new_standard_week_path, class: "btn" %>
+      <% end %>
+    </header>
+    <section class="record-list-body">
+      <% if @standard_weeks.load.any? %>
+        <ul class="item-group record-list">
+          <%= render partial: "standard_weeks/list_item", collection: @standard_weeks, as: :standard_week,
+            locals: {dom_prefix: :list} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: standard_weeks_path %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty") %>
+      <% end %>
+    </section>
+  </article>
+</section>

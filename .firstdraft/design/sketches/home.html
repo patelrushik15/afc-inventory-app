@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple House · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html" aria-current="page">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong> composed from the generated Home details page (weekly menus, low stock, census, logs, lists, staff). Today's meals with Meal Served buttons and the pending-approvals panel are custom.</p>
+<div class="page-head">
+  <div><h1>Maple House</h1><p class="lede">Monday, December 7, 2026 · Owner Dana Okafor · 5 residents</p></div>
+  <div class="actions">
+    <a class="btn" data-variant="outline" href="log-entry.html">Log usage</a>
+    <a class="btn" data-variant="outline" href="log-entry.html">Log received</a>
+    <a class="btn" href="weekly-menu.html">This week's menu</a>
+  </div>
+</div>
+<div class="grid">
+  <section class="card" data-sketch-key="today-meals">
+    <header><h2>Today's meals</h2><a class="btn" data-size="sm" data-variant="ghost" href="print-menu.html">Print</a></header>
+    <section>
+      <div class="meal-row" data-sketch-key="meal-breakfast"><a class="card-link meal" href="weekly-menu.html"><span class="meal-name">Breakfast</span><span class="main">Overnight oats</span><span class="alt">Alternative: <b>Veggie scrambled eggs</b></span></a><a class="btn" data-size="sm" href="meal-served-diners.html">Meal Served</a></div>
+      <div class="meal-row" data-sketch-key="meal-lunch"><a class="card-link meal" href="weekly-menu.html"><span class="meal-name">Lunch</span><span class="main">Black bean and rice bowls</span><span class="alt">Alternative: <b>Cheesy pasta bake</b></span></a><span class="badge" data-variant="secondary">Served ✓ 12:05 by Carlos</span></div>
+      <div class="meal-row" data-sketch-key="meal-dinner"><a class="card-link meal" href="change-request.html"><span class="meal-name">Dinner</span><span class="main">Turkey chili (Maple, mild)</span><span class="alt">Alternative: <b>Cheesy pasta bake</b></span><span class="changed">1 change request waiting</span></a><a class="btn" data-size="sm" href="meal-served-diners.html">Meal Served</a></div>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="pending-approvals">
+    <header><h2>Waiting for approval</h2><span class="badge">2</span></header>
+    <section class="rows">
+      <a class="card-link row" href="change-request.html"><span class="what">Monday dinner: Black bean and rice bowls as main</span><span class="meta">Carlos Rivera · Residents asked for a meatless dinner on Monday.</span></a>
+      <a class="card-link row" href="shopping-list.html"><span class="what">Shopping list for week of Dec 7</span><span class="meta">Draft · 3 items to order</span></a>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="low-stock">
+    <header><h2>Low stock</h2><a class="btn" data-size="sm" data-variant="ghost" href="inventory.html">Inventory</a></header>
+    <section class="rows">
+      <div class="row"><span class="what">Whole milk</span><span class="nums"><span>On hand <b>1</b> gallon</span><span>Buffer <b>1</b></span></span></div>
+      <div class="row"><span class="what">Frozen ground turkey</span><span class="nums"><span>On hand <b>1</b> lb</span><span>Buffer <b>2</b></span></span></div>
+      <div class="row"><span class="what">Laundry detergent</span><span class="nums"><span>On hand <b>1</b> bottle</span><span>Buffer <b>1</b></span></span></div>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="census-summary">
+    <header><h2>Census</h2><a class="btn" data-size="sm" data-variant="ghost" href="census.html">Update</a></header>
+    <section><p class="stat">5</p><p class="muted small">residents since November 1, 2026 · recorded by Marcus Lee</p>
+</section>
+  </section>
+  <section class="card" data-sketch-key="recent-logs">
+    <header><h2>Recent usage and receipts</h2></header>
+    <section class="rows">
+      <div class="row"><span class="what">Canned black beans</span><span class="meta">Received 6 cans · $5.94 · Nov 27 · Marcus Lee</span></div>
+      <div class="row"><span class="what">Rolled oats</span><span class="meta">Used 1.5 lb · Nov 26 · Carlos Rivera</span></div>
+      <div class="row"><span class="what">Whole milk</span><span class="meta">Received 2 gallons · $7.98 · Nov 25 · Carlos Rivera</span></div>
+      <div class="row"><span class="what">Frozen ground turkey</span><span class="meta">Used 2 lb · Nov 24 · Priya Shah · Monday chili</span></div>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="home-links">
+    <header><h2>Home records</h2></header>
+    <section class="rows">
+      <a class="card-link row" href="weekly-menu.html"><span class="what">Weekly menus</span><span class="meta">Week of Dec 7, copied from Week 1</span></a>
+      <a class="card-link row" href="recipe.html"><span class="what">Home recipe versions</span><span class="meta">Turkey chili (Maple, mild)</span></a>
+      <a class="card-link row" href="staff.html"><span class="what">Staff</span><span class="meta">3 people</span></a>
+      <a class="card-link row" href="ordering-rules.html"><span class="what">Stock and ordering rules</span><span class="meta">7 items</span></a>
+    </section>
+  </section>
+</div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "form", user: @account %>
+    </section>
+  </article>
+</section>

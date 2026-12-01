@@ -1,0 +1,17 @@
+# Async adapter only works within the same process, so for manually triggering cable updates from a console,
+# and seeing results in the browser, you must do so from the web console (running inside the dev process),
+# not a terminal started via bin/rails console! Add "console" to any action or any ERB template view
+# to make the web console appear.
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+# The free profile runs jobs and WebSockets in one Puma process, so in-process
+# pub/sub delivers their broadcasts without polling the database (a
+# database-backed adapter would keep Neon awake while any tab is subscribed).
+# A broadcast from any other process, such as a console, never arrives. Move to
+# a shared adapter before running a second process or instance; see DEPLOY.md.
+production:
+  adapter: async

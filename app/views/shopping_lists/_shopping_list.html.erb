@@ -1,0 +1,62 @@
+<%# locals: (shopping_list:) %>
+<% descriptor = l(shopping_list.week_of, format: :long) %>
+<article id="<%= dom_id(shopping_list) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: shopping_lists_path, label: t(".back") %>
+
+        <% if allowed_to?(:decide?, shopping_list, with: ShoppingListPolicy) %>
+          <%= render "shared/ui/destroy", url: shopping_list_path(shopping_list),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= ShoppingList.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = shopping_list.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingList.human_attribute_name(:status) %></dt>
+        <dd class="whitespace-pre-wrap"><%= shopping_list.aasm(:status).human_state %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingList.human_attribute_name(:approved_at) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (shopping_list.approved_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= ShoppingList.human_attribute_name(:purchase_order) %></dt>
+        <dd class="whitespace-normal"><% purchase_order = shopping_list.purchase_order %>
+      <% if purchase_order %>
+
+        <% if allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
+
+          <% if allowed_to?(:read?, purchase_order, with: PurchaseOrderPolicy) %>
+            <%= link_to l(purchase_order.shopping_list.week_of, format: :long), purchase_order_path(purchase_order) %>
+          <% else %>
+            <%= l(purchase_order.shopping_list.week_of, format: :long) %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

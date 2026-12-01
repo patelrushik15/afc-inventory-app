@@ -1,0 +1,13 @@
+<%
+  descriptor = if allowed_to?(:read?, @inventory_log.supply_item, with: SupplyItemPolicy)
+    @inventory_log.supply_item.name
+  else
+    InventoryLog.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "inventory_log", inventory_log: @inventory_log %>
+
+</section>

@@ -1,0 +1,22 @@
+<%# locals: (census_entry:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, census_entry].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: census_entry.errors,
+    field_ids: {effective_on: form.field_id(:effective_on), resident_count: form.field_id(:resident_count)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/date_field", form: form, attribute: :effective_on,
+    label: census_entry.class.human_attribute_name(:effective_on),
+    value: census_entry.effective_on, required: true,
+    errors: census_entry.errors.full_messages_for(:effective_on) %>
+  <%= render "shared/ui/field", form:, attribute: :resident_count do |aria| %>
+    <%= form.label :resident_count, class: "label" %>
+    <%= form.number_field :resident_count, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

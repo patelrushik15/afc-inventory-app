@@ -1,0 +1,22 @@
+<%# locals: (shopping_list:, dom_prefix: :list) %>
+<li id="<%= dom_id(shopping_list, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= ShoppingList.human_attribute_name(:week_of) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, shopping_list, with: ShoppingListPolicy) %>
+          <%= link_to l(shopping_list.week_of, format: :long), shopping_list_path(shopping_list), class: "record-link" %>
+        <% else %>
+          <%= l(shopping_list.week_of, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingList.human_attribute_name(:status) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list.aasm(:status).human_state %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

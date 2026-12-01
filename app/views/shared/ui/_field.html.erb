@@ -1,0 +1,6 @@
+<%# locals: (form:, attribute:, errors: form.object.errors.full_messages_for(attribute)) %>
+<% error_id = form.field_id(attribute, :errors) %>
+<fieldset class="field">
+  <%= yield(({invalid: true, describedby: error_id} if errors.any?)) %>
+  <%= render "shared/ui/field_errors", errors:, id: error_id %>
+</fieldset>

@@ -1,0 +1,7 @@
+<%# Turbo keeps this one Toaster across visits and refreshes, so its live region exists before a message arrives. %>
+<%= turbo_mount("FlashToasts", id: "flash_toaster", data: {turbo_permanent: true}, props: {label: t("flash.notifications"), dismissLabel: t("flash.dismiss")}) %>
+<% if flash[:success].present? %>
+  <%= tag.div data: {flash_toast: SecureRandom.uuid, flash_toast_text: flash[:success], turbo_temporary: true} do %>
+    <div class="mb-6 alert" data-transient-message><p><%= flash[:success] %></p></div>
+  <% end %>
+<% end %>

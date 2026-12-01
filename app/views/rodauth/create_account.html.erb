@@ -1,0 +1,92 @@
+<% content_for :title, @page_title %>
+<% content_for :inline_flash, true %>
+<section class="page-section content-narrow">
+  <div class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: @page_title %>
+    </header>
+    <section>
+      <%= render "shared/flash", inline: true %>
+      <%= form_with url: rodauth.create_account_path, method: :post, data: {turbo: false}, html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <% name_error = rodauth.field_error("name") %>
+        <% name_present = params.key?("name") %>
+        <% name_raw_value = params["name"] %>
+        <% name_safe_value = rodauth.param_or_nil("name") if name_raw_value.is_a?(String) && name_raw_value.valid_encoding? %>
+        <% name_value = !name_present ? nil : name_safe_value.to_s %>
+        <fieldset class="field">
+          <%= form.label "name", I18n.t("rodauth.create_account.registration.name"), class: "label" %>
+          <%= form.text_field(
+            "name",
+            value: name_value,
+            id: "name",
+            autocomplete: "name",
+            required: true,
+            class: "input w-full",
+            aria: (name_error ? {invalid: true, describedby: "name_error"} : nil)
+          ) %>
+          <%= render "shared/ui/field_errors", errors: [name_error].compact, id: "name_error" %>
+        </fieldset>
+
+        <%= render "account_field",
+          form:,
+          input_type: :email_field,
+          parameter: rodauth.login_param,
+          label: rodauth.login_label,
+          value: params[rodauth.login_param],
+          autocomplete: "email",
+          id: "login" %>
+
+        <% if rodauth.require_login_confirmation? %>
+          <%= render "account_field",
+            form:,
+            input_type: :email_field,
+            parameter: rodauth.login_confirm_param,
+            label: rodauth.login_confirm_label,
+            value: params[rodauth.login_confirm_param],
+            autocomplete: "email",
+            id: "login-confirm" %>
+        <% end %>
+
+        <% if rodauth.create_account_set_password? %>
+          <%= render "account_field",
+            form:,
+            input_type: :password_field,
+            parameter: rodauth.password_param,
+            label: rodauth.password_label,
+            value: "",
+            autocomplete: rodauth.password_field_autocomplete_value,
+            id: "password" %>
+
+          <% if rodauth.require_password_confirmation? %>
+            <%= render "account_field",
+              form:,
+              input_type: :password_field,
+              parameter: rodauth.password_confirm_param,
+              label: rodauth.password_confirm_label,
+              value: "",
+              autocomplete: "new-password",
+              id: "password-confirm" %>
+          <% end %>
+        <% end %>
+
+        <% terms_error = rodauth.field_error("terms-accepted") %>
+        <fieldset class="field" data-orientation="horizontal">
+          <%= form.check_box "terms-accepted",
+            checked: params["terms-accepted"] == "1",
+            required: true,
+            class: "input",
+            aria: (terms_error ? {invalid: true, describedby: "terms-accepted_error"} : nil) %>
+          <section>
+            <%= form.label "terms-accepted", class: "label" do %>
+              <span><%= t(".terms.acceptance_html", terms_link: link_to(t("pages.terms.heading"), terms_path, class: "text-link")) %></span>
+            <% end %>
+            <%= render "shared/ui/field_errors", errors: [terms_error].compact, id: "terms-accepted_error" %>
+            <p class="text-sm text-muted-foreground"><%= t(".terms.privacy_notice_html", privacy_link: link_to(t("pages.privacy.heading"), privacy_path, class: "text-link")) %></p>
+          </section>
+        </fieldset>
+
+        <%= form.submit rodauth.create_account_button, class: "btn w-full", data: {size: "lg"} %>
+      <% end %>
+    </section>
+  </div>
+</section>

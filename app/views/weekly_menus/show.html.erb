@@ -1,0 +1,40 @@
+<% descriptor = l(@weekly_menu.week_of, format: :long) %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "weekly_menu", weekly_menu: @weekly_menu %>
+  <section class="card scaffold-card" aria-labelledby="planned-meals-collection">
+    <header>
+      <h2 id="planned-meals-collection"><%= WeeklyMenu.human_attribute_name(:planned_meals) %></h2>
+      <div class="content-actions">
+        <% if @can_create_planned_meals %>
+          <%= link_to t(".collections.add", entity: PlannedMeal.model_name.human), new_weekly_menu_planned_meal_path(@weekly_menu), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @planned_meals.any? %>
+        <ul class="item-group record-list" aria-label="<%= WeeklyMenu.human_attribute_name(:planned_meals) %>">
+          <%= render partial: "planned_meals/list_item", collection: @planned_meals, as: :planned_meal,
+            locals: {dom_prefix: dom_id(@weekly_menu, :planned_meals)} %>
+          <% if @planned_meals_pagy.next %>
+            <li>
+              <%= link_to weekly_menu_planned_meals_path(@weekly_menu), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: WeeklyMenu.human_attribute_name(:planned_meals)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

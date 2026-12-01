@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit receipt · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: change quantities, remove rows, add items from the catalog, and enter an optional cost per row, then log exactly those rows.</p>
+<div class="page-head"><div><h1>Edit receipt · Birch House, week of Dec 7</h1><p class="lede">What actually arrived</p></div></div>
+<section class="card" data-sketch-key="receive-edit-list"><header><h2>Items received</h2></header>
+<section class="stack"><div class="rows">
+<div class="row edit-row"><span class="what">Dish soap</span><span class="inline"><input class="input qty" type="number" step="any" value="2" aria-label="Quantity of dish soap"> bottles
+<input class="input qty" type="number" step="0.01" placeholder="Cost $" aria-label="Cost of dish soap"><button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div>
+</div>
+<div class="row edit-row" data-sketch-key="receive-add-row"><span class="inline"><label class="label" for="rai">Add item</label>
+<select class="select" id="rai"><option>Choose a supply item</option><option>Paper towels</option><option>Laundry detergent</option></select>
+<input class="input qty" type="number" step="any" placeholder="Qty" aria-label="Quantity to add"><input class="input qty" type="number" step="0.01" placeholder="Cost $" aria-label="Cost to add">
+<button class="btn" data-size="sm" data-variant="outline" type="button">Add</button></span></div>
+<div class="inline"><a class="btn" href="orders.html">Log Receipt</a><a class="btn" data-variant="ghost" href="order-receive-confirm.html">Back</a></div></section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

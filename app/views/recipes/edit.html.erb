@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "form", recipe: @recipe, cancel_to: recipe_path(@recipe),
+        recipe_based_on_id_options: @recipe_based_on_id_options, recipe_based_on_id_search_url: edit_recipe_based_on_options_path(@recipe) %>
+    </section>
+  </article>
+</section>

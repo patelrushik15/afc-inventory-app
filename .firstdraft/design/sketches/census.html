@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Census · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html" aria-current="page">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: census entries on the home's page with an Add form for the House Manager or Owner. Head count only.</p>
+<div class="page-head"><div><h1>Census</h1><p class="lede">Head count only. No resident names or records.</p></div></div>
+<div class="grid">
+<section class="card" data-sketch-key="census-form"><header><h2>Update Maple House census</h2></header>
+<section class="stack"><div class="form-grid">
+<div class="field"><label class="label" for="eff">Effective date</label><input class="input" id="eff" type="date" value="2026-12-07"></div>
+<div class="field"><label class="label" for="cnt">Residents</label><input class="input" id="cnt" type="number" min="0" value="5"></div>
+</div><button class="btn" type="button">Save census</button></section></section>
+<section class="card" data-sketch-key="census-history"><header><h2>History</h2></header>
+<section class="rows">
+<div class="row"><span class="what">Maple House · 5 residents</span><span class="meta">Since Nov 1, 2026 · Marcus Lee</span></div>
+<div class="row"><span class="what">Birch House · 4 residents</span><span class="meta">Since Nov 1, 2026 · Dana Okafor</span></div>
+</section></section></div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

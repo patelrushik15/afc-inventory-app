@@ -1,0 +1,26 @@
+<%# locals: (supply_item:, dom_prefix: :list) %>
+<li id="<%= dom_id(supply_item, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= SupplyItem.human_attribute_name(:name) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+          <%= link_to supply_item.name, supply_item_path(supply_item), class: "record-link" %>
+        <% else %>
+          <%= supply_item.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= SupplyItem.human_attribute_name(:storage_type) %></dt>
+          <dd class="whitespace-pre-wrap"><%= enum_label(supply_item, :storage_type) %></dd>
+        </div>
+        <div>
+          <dt><%= SupplyItem.human_attribute_name(:unit) %></dt>
+          <dd class="whitespace-pre-wrap"><%= supply_item.unit %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

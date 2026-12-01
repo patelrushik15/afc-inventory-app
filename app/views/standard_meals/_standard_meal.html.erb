@@ -1,0 +1,87 @@
+<%# locals: (standard_meal:) %>
+<%
+  descriptor = if allowed_to?(:read?, standard_meal.main_recipe, with: RecipePolicy)
+    standard_meal.main_recipe.name
+  else
+    StandardMeal.model_name.human
+  end
+%>
+<article id="<%= dom_id(standard_meal) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, standard_meal, with: StandardMealPolicy) %>
+          <%= render "shared/ui/edit", url: edit_standard_meal_path(standard_meal), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, standard_meal, with: StandardMealPolicy) %>
+          <%= render "shared/ui/destroy", url: standard_meal_path(standard_meal),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= StandardMeal.human_attribute_name(:standard_week) %></dt>
+        <dd class="whitespace-normal"><% standard_week = standard_meal.standard_week %>
+      <% if standard_week %>
+
+        <% if allowed_to?(:read?, standard_week, with: StandardWeekPolicy) %>
+
+          <% if allowed_to?(:read?, standard_week, with: StandardWeekPolicy) %>
+            <%= link_to standard_week.name, standard_week_path(standard_week) %>
+          <% else %>
+            <%= standard_week.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= StandardMeal.human_attribute_name(:day) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(standard_meal, :day) %></dd>
+      </div>
+      <div>
+        <dt><%= StandardMeal.human_attribute_name(:meal) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(standard_meal, :meal) %></dd>
+      </div>
+      <div>
+        <dt><%= StandardMeal.human_attribute_name(:main_recipe) %></dt>
+        <dd class="whitespace-normal"><% main_recipe = standard_meal.main_recipe %>
+      <% if main_recipe %>
+
+        <% if allowed_to?(:read?, main_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, main_recipe, with: RecipePolicy) %>
+            <%= link_to main_recipe.name, recipe_path(main_recipe) %>
+          <% else %>
+            <%= main_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= StandardMeal.human_attribute_name(:alternative_recipe) %></dt>
+        <dd class="whitespace-normal"><% alternative_recipe = standard_meal.alternative_recipe %>
+      <% if alternative_recipe %>
+
+        <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+            <%= link_to alternative_recipe.name, recipe_path(alternative_recipe) %>
+          <% else %>
+            <%= alternative_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

@@ -1,0 +1,7 @@
+<% descriptor = l(@census_entry.effective_on, format: :long) %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "census_entry", census_entry: @census_entry %>
+
+</section>

@@ -1,0 +1,41 @@
+<%# locals: (inventory_log:, dom_prefix: :list) %>
+<li id="<%= dom_id(inventory_log, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= InventoryLog.human_attribute_name(:logged_on) %></dt>
+          <dd class="whitespace-pre-wrap"><%= l(inventory_log.logged_on, format: :long) %></dd>
+        </div>
+        <div>
+          <dt><%= InventoryLog.human_attribute_name(:kind) %></dt>
+          <dd class="whitespace-pre-wrap"><%= enum_label(inventory_log, :kind) %></dd>
+        </div>
+        <div>
+          <dt><%= InventoryLog.human_attribute_name(:supply_item) %></dt>
+          <dd class="whitespace-normal"><% supply_item = inventory_log.supply_item %>
+        <% if supply_item %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+            <% if allowed_to?(:read?, inventory_log, with: InventoryLogPolicy) %>
+              <%= link_to supply_item.name, inventory_log_path(inventory_log), class: "record-link" %>
+            <% else %>
+              <%= supply_item.name %>
+            <% end %>
+          <% else %>
+
+            <% if allowed_to?(:read?, inventory_log, with: InventoryLogPolicy) %>
+              <%= link_to t(".view"), inventory_log_path(inventory_log), class: "btn", data: {variant: "ghost", size: "sm"} %>
+            <% end %>
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= InventoryLog.human_attribute_name(:quantity) %></dt>
+          <dd class="whitespace-pre-wrap"><%= inventory_log.quantity %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

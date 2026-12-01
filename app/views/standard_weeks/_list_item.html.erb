@@ -1,0 +1,22 @@
+<%# locals: (standard_week:, dom_prefix: :list) %>
+<li id="<%= dom_id(standard_week, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= StandardWeek.human_attribute_name(:name) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, standard_week, with: StandardWeekPolicy) %>
+          <%= link_to standard_week.name, standard_week_path(standard_week), class: "record-link" %>
+        <% else %>
+          <%= standard_week.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= StandardWeek.human_attribute_name(:week_number) %></dt>
+          <dd class="whitespace-pre-wrap"><%= standard_week.week_number %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

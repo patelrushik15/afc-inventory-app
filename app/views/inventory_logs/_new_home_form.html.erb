@@ -1,0 +1,39 @@
+<%# locals: (inventory_log:, cancel_to:, inventory_log_supply_item_id_options:, inventory_log_supply_item_id_search_url:, parent_record:) %>
+<%= form_with model: [parent_record, inventory_log],
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: inventory_log.errors,
+    field_ids: {supply_item: form.field_id(:supply_item_id), kind: form.field_id(:kind), quantity: form.field_id(:quantity), cost: form.field_id(:cost), logged_on: form.field_id(:logged_on), note: form.field_id(:note)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :supply_item_id,
+    options: inventory_log_supply_item_id_options, search_url: inventory_log_supply_item_id_search_url,
+    label: inventory_log.class.human_attribute_name(:supply_item),
+    value: inventory_log.supply_item_id, required: true,
+    errors: inventory_log.errors.full_messages_for(:supply_item) %>
+  <%= render "shared/ui/field", form:, attribute: :kind do |aria| %>
+    <%= form.label :kind, class: "label" %>
+    <%= form.select :kind, [[I18n.t("enums.inventory_log.kind.used"), "used"], [I18n.t("enums.inventory_log.kind.received"), "received"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :quantity do |aria| %>
+    <%= form.label :quantity, class: "label" %>
+    <%= form.number_field :quantity, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :cost do |aria| %>
+    <%= form.label :cost, class: "label" %>
+    <%= form.number_field :cost, step: 0.01, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/date_field", form: form, attribute: :logged_on,
+    label: inventory_log.class.human_attribute_name(:logged_on),
+    value: inventory_log.logged_on, required: true,
+    errors: inventory_log.errors.full_messages_for(:logged_on) %>
+  <%= render "shared/ui/field", form:, attribute: :note do |aria| %>
+    <%= form.label :note, class: "label" %>
+    <%= form.text_area :note, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

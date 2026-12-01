@@ -1,0 +1,81 @@
+<%# locals: (recipe:) %>
+<% descriptor = recipe.name %>
+<article id="<%= dom_id(recipe) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: recipes_path, label: t(".back") %>
+
+        <% if allowed_to?(:manage?, recipe, with: RecipePolicy) %>
+          <%= render "shared/ui/edit", url: edit_recipe_path(recipe), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, recipe, with: RecipePolicy) %>
+          <%= render "shared/ui/destroy", url: recipe_path(recipe),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Recipe.human_attribute_name(:meal_type) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe.meal_type.nil? ? t("shared.values.missing") : enum_label(recipe, :meal_type) %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:servings) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe.servings %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = recipe.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:based_on) %></dt>
+        <dd class="whitespace-normal"><% based_on = recipe.based_on %>
+      <% if based_on %>
+
+        <% if allowed_to?(:read?, based_on, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, based_on, with: RecipePolicy) %>
+            <%= link_to based_on.name, recipe_path(based_on) %>
+          <% else %>
+            <%= based_on.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:source_url) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe.source_url.present? ? link_to(recipe.source_url, recipe.source_url, target: "_blank", rel: "noopener nofollow ugc", class: "text-link") : t("shared.values.missing") %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:instructions) %></dt>
+        <dd class="whitespace-pre-wrap"><%= recipe.instructions %></dd>
+      </div>
+      <div>
+        <dt><%= Recipe.human_attribute_name(:created_by) %></dt>
+        <dd class="whitespace-normal"><% created_by = recipe.created_by %>
+      <% if created_by %>
+        <%= created_by.name %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

@@ -1,0 +1,342 @@
+{
+  "format": "firstdraft.foundation-gaps/2",
+  "source": {
+    "sha256": "d306b19cc1de397d247edc765c97147af0684355db39c76f2ffe6f788368bca4"
+  },
+  "project": {
+    "id": "01a22f4d-cb32-7248-bc0e-23ea1334ad84",
+    "graph_version": 7
+  },
+  "analysis": {
+    "release": "foundation-plan-rails/application-2026-11-25-application-mail"
+  },
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-01-preview-json-utf8",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "gaps": [
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/59",
+      "readable_path": "menu_change_request.softer_tuesday",
+      "reason": "Required Field menu_change_request.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/59/fields/1/value",
+      "readable_path": "menu_change_request.softer_tuesday",
+      "reason": "Reaching the authored State Machine value fires menu_change_request.status.approve, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/88",
+      "readable_path": "shopping_list.maple_nov_30",
+      "reason": "Required Field shopping_list.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/88/fields/1/value",
+      "readable_path": "shopping_list.maple_nov_30",
+      "reason": "Reaching the authored State Machine value fires shopping_list.status.approve, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/89",
+      "readable_path": "shopping_list_line.nov_30_eggs",
+      "reason": "Required Reference shopping_list_line.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/89/references/0/value",
+      "readable_path": "shopping_list_line.nov_30_eggs",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/90",
+      "readable_path": "purchase_order.maple_nov_30",
+      "reason": "Required Reference purchase_order.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/90/references/1/value",
+      "readable_path": "purchase_order.maple_nov_30",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/91/references/3/value",
+      "readable_path": "inventory_log.nov_30_eggs_received",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/92",
+      "readable_path": "shopping_list.birch_dec_7",
+      "reason": "Required Field shopping_list.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/92/fields/1/value",
+      "readable_path": "shopping_list.birch_dec_7",
+      "reason": "Reaching the authored State Machine value fires shopping_list.status.approve, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/93",
+      "readable_path": "shopping_list_line.birch_soap",
+      "reason": "Required Reference shopping_list_line.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/93/references/0/value",
+      "readable_path": "shopping_list_line.birch_soap",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/94",
+      "readable_path": "shopping_list_line.birch_rice",
+      "reason": "Required Reference shopping_list_line.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/94/references/0/value",
+      "readable_path": "shopping_list_line.birch_rice",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/95",
+      "readable_path": "purchase_order.birch_dec_7",
+      "reason": "Required Reference purchase_order.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/95/references/1/value",
+      "readable_path": "purchase_order.birch_dec_7",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/96/references/3/value",
+      "readable_path": "inventory_log.birch_rice_received",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/97",
+      "readable_path": "shopping_list.maple_nov_23",
+      "reason": "Required Field shopping_list.status has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "kind": "development_data_field_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/97/fields/1/value",
+      "readable_path": "shopping_list.maple_nov_23",
+      "reason": "Reaching the authored State Machine value fires shopping_list.status.approve, which First Draft did not write.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "kind": "development_data_record",
+      "status": "not_generated",
+      "pointer": "/application/development_data/98",
+      "readable_path": "purchase_order.maple_nov_23",
+      "reason": "Required Reference purchase_order.shopping_list has no available seed target.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
+      "kind": "development_data_reference_assignment",
+      "status": "not_generated",
+      "pointer": "/application/development_data/98/references/1/value",
+      "readable_path": "purchase_order.maple_nov_23",
+      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "consequence": "The generated development seed omits this Reference value."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.association.not_generated",
+      "kind": "association",
+      "status": "not_generated",
+      "pointer": "/application/entities/1/associations/3",
+      "readable_path": "home.low_stock_levels",
+      "reason": "A predicated Association requires an admitted Predicate scope on its result Entity.",
+      "consequence": "The Association declaration is omitted."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.scaffold.projection.not_generated",
+      "kind": "scaffold_projection",
+      "status": "not_generated",
+      "pointer": "/application/entities/1/scaffold/show/projection/3",
+      "readable_path": "home.low_stock_levels",
+      "reason": "The selected Association is not target-admitted here.",
+      "consequence": "This authored Scaffold meaning is omitted from generated Rails.",
+      "cause": "/application/entities/1/associations/3"
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.scaffold.associated_create.not_generated",
+      "kind": "scaffold_associated_create_form",
+      "status": "not_generated",
+      "pointer": "/application/entities/9/scaffold/show/projection/6/create_form",
+      "readable_path": "scaffold.associated_create_form",
+      "reason": "Associated create requires an admitted direct collection Association.",
+      "consequence": "This authored Scaffold meaning is omitted from generated Rails."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.scaffold.definition.not_generated",
+      "kind": "scaffold_definition",
+      "status": "not_generated",
+      "pointer": "/application/entities/10/scaffold/create",
+      "readable_path": "meal_service.scaffold.create",
+      "reason": "The create definition has no selected route or associated-form consumer.",
+      "consequence": "This authored Scaffold meaning is omitted from generated Rails.",
+      "cause": "/application/entities/10"
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_control.not_generated",
+      "kind": "state_transition_control",
+      "status": "not_generated",
+      "pointer": "/application/entities/11/fields/1/settings/transitions/0",
+      "readable_path": "menu_change_request.status.approve",
+      "reason": "First Draft did not write the approve event, and it generates a button only for an event it wrote, so the transition's authorization generates none.",
+      "consequence": "A record changes state through `MenuChangeRequest#approve!` only when code the application's owner adds calls it: a button with its route and controller action, or another caller such as a job."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_effect.not_generated",
+      "kind": "state_transition_effect",
+      "status": "not_generated",
+      "pointer": "/application/entities/11/fields/1/settings/transitions/0/effects/0",
+      "readable_path": "menu_change_request.status.approve/effects/0",
+      "reason": "menu_change_request.status.approve is marked owner, so application code writes the event and this effect.",
+      "consequence": "The generated application does not apply this effect."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.predicate.not_generated",
+      "kind": "predicate",
+      "status": "not_generated",
+      "pointer": "/application/entities/13/predicates/0",
+      "readable_path": "stock_level.low_stock",
+      "reason": "This Predicate is outside this release's bounded named-scope support.",
+      "consequence": "`StockLevel.low_stock` raises NotImplementedError until it is written. Pages that call it raise until then, and the specs that request those pages fail."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.field_kind.partially_generated",
+      "kind": "field",
+      "status": "partially_generated",
+      "pointer": "/application/entities/14/fields/2",
+      "readable_path": "inventory_log.cost",
+      "reason": "The Field is stored as a decimal with two decimal places, but currency-aware arithmetic, allocation, and rounding are not generated.",
+      "consequence": "Amounts are entered, stored, and displayed; splitting, rounding, and currency handling remain work after compilation."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_control.not_generated",
+      "kind": "state_transition_control",
+      "status": "not_generated",
+      "pointer": "/application/entities/15/fields/1/settings/transitions/0",
+      "readable_path": "shopping_list.status.approve",
+      "reason": "First Draft did not write the approve event, and it generates a button only for an event it wrote, so the transition's authorization generates none.",
+      "consequence": "A record changes state through `ShoppingList#approve!` only when code the application's owner adds calls it: a button with its route and controller action, or another caller such as a job."
+    },
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.state_transition_effect.not_generated",
+      "kind": "state_transition_effect",
+      "status": "not_generated",
+      "pointer": "/application/entities/15/fields/1/settings/transitions/0/effects/0",
+      "readable_path": "shopping_list.status.approve/effects/0",
+      "reason": "shopping_list.status.approve is marked owner, so application code writes the event and this effect.",
+      "consequence": "The generated application does not apply this effect."
+    }
+  ]
+}

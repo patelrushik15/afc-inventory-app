@@ -1,0 +1,58 @@
+<%# locals: (weekly_menu:) %>
+<% descriptor = l(weekly_menu.week_of, format: :long) %>
+<article id="<%= dom_id(weekly_menu) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: weekly_menus_path, label: t(".back") %>
+
+        <% if allowed_to?(:manage?, weekly_menu, with: WeeklyMenuPolicy) %>
+          <%= render "shared/ui/edit", url: edit_weekly_menu_path(weekly_menu), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, weekly_menu, with: WeeklyMenuPolicy) %>
+          <%= render "shared/ui/destroy", url: weekly_menu_path(weekly_menu),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= WeeklyMenu.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = weekly_menu.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= WeeklyMenu.human_attribute_name(:standard_week) %></dt>
+        <dd class="whitespace-normal"><% standard_week = weekly_menu.standard_week %>
+      <% if standard_week %>
+
+        <% if allowed_to?(:read?, standard_week, with: StandardWeekPolicy) %>
+
+          <% if allowed_to?(:read?, standard_week, with: StandardWeekPolicy) %>
+            <%= link_to standard_week.name, standard_week_path(standard_week) %>
+          <% else %>
+            <%= standard_week.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

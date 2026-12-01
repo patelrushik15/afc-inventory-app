@@ -1,0 +1,29 @@
+<%# locals: (menu_change_request:, cancel_to:, menu_change_request_proposed_main_recipe_id_options:, menu_change_request_proposed_alternative_recipe_id_options:, menu_change_request_proposed_main_recipe_id_search_url:, menu_change_request_proposed_alternative_recipe_id_search_url:, parent_record:, form_url:) %>
+<%= form_with model: [parent_record, menu_change_request],
+  url: form_url,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: menu_change_request.errors,
+    field_ids: {proposed_main_recipe: form.field_id(:proposed_main_recipe_id), proposed_alternative_recipe: form.field_id(:proposed_alternative_recipe_id), reason: form.field_id(:reason)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :proposed_main_recipe_id,
+    options: menu_change_request_proposed_main_recipe_id_options, search_url: menu_change_request_proposed_main_recipe_id_search_url,
+    label: menu_change_request.class.human_attribute_name(:proposed_main_recipe),
+    value: menu_change_request.proposed_main_recipe_id, required: false,
+    errors: menu_change_request.errors.full_messages_for(:proposed_main_recipe) %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :proposed_alternative_recipe_id,
+    options: menu_change_request_proposed_alternative_recipe_id_options, search_url: menu_change_request_proposed_alternative_recipe_id_search_url,
+    label: menu_change_request.class.human_attribute_name(:proposed_alternative_recipe),
+    value: menu_change_request.proposed_alternative_recipe_id, required: false,
+    errors: menu_change_request.errors.full_messages_for(:proposed_alternative_recipe) %>
+  <%= render "shared/ui/field", form:, attribute: :reason do |aria| %>
+    <%= form.label :reason, class: "label" %>
+    <%= form.text_area :reason, rows: 6, required: true, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

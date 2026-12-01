@@ -1,0 +1,34 @@
+<% descriptor = @home.name %>
+<% collection_title = t(".title", collection: Home.human_attribute_name(:shopping_lists), parent: descriptor) %>
+<% content_for :title, collection_title %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="record-header">
+      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
+      <div class="record-toolbar">
+        <div class="content-actions flex-nowrap">
+          <%= render "shared/ui/back", url: home_path(@home), label: t(".back", parent: descriptor) %>
+          <% if @can_create_shopping_lists %>
+            <%= link_to t(".add", entity: ShoppingList.model_name.human), new_home_shopping_list_path(@home), class: "btn" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @shopping_lists.load.any? %>
+        <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:shopping_lists) %>">
+          <%= render partial: "homes/shopping_lists/shopping_list", collection: @shopping_lists,
+            locals: {dom_prefix: dom_id(@home, :shopping_lists)} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: home_shopping_lists_path(@home) %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty", collection: Home.human_attribute_name(:shopping_lists)) %>
+      <% end %>
+    </section>
+  </article>
+</section>

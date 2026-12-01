@@ -1,0 +1,18 @@
+<%# locals: (shopping_list:, cancel_to:, parent_record:) %>
+<%= form_with model: [parent_record, shopping_list],
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: shopping_list.errors,
+    field_ids: {week_of: form.field_id(:week_of)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/date_field", form: form, attribute: :week_of,
+    label: shopping_list.class.human_attribute_name(:week_of),
+    value: shopping_list.week_of, required: true,
+    errors: shopping_list.errors.full_messages_for(:week_of) %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

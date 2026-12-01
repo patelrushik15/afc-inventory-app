@@ -1,0 +1,26 @@
+<%# locals: (meal_service:, cancel_to:) %>
+<%= form_with model: meal_service,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: meal_service.errors,
+    field_ids: {diners_main: form.field_id(:diners_main), diners_alternative: form.field_id(:diners_alternative), note: form.field_id(:note)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :diners_main do |aria| %>
+    <%= form.label :diners_main, class: "label" %>
+    <%= form.number_field :diners_main, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :diners_alternative do |aria| %>
+    <%= form.label :diners_alternative, class: "label" %>
+    <%= form.number_field :diners_alternative, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :note do |aria| %>
+    <%= form.label :note, class: "label" %>
+    <%= form.text_area :note, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

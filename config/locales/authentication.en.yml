@@ -1,0 +1,33 @@
+en:
+  shared:
+    main_navigation:
+      label: "Primary navigation"
+      sign_in: "Sign in"
+      sign_out: "Sign out"
+      sign_up: "Create account"
+  rodauth:
+    create_account:
+      registration:
+        "name": "Name"
+      terms:
+        acceptance_html: "I agree to the %{terms_link}."
+        privacy_notice_html: "Read our %{privacy_link}."
+        required: "You must accept the Terms of Service to create an account."
+    change_password:
+      cancel: "Cancel"
+    change_login:
+      email_guidance: "You'll sign in with your new email address as soon as you change it."
+      new_email: "New email address"
+      current_password: "Current password"
+      cancel: "Cancel"
+    change_login_page_title: "Change email address"
+    change_login_button: "Change email"
+    change_login_error_flash: "We couldn't change your email address."
+    change_login_notice_flash: "Your email address has been updated."
+  rodauth_mailer:
+    reset_password:
+      requested: "Use this link to reset your account password:"
+      ignore: "If you did not request a password reset, you can ignore this message."
+    unlock_account:
+      requested: "Use this link to unlock your account:"
+      ignore: "If you did not request an account unlock, you can ignore this message."

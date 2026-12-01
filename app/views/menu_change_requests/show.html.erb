@@ -1,0 +1,7 @@
+<% descriptor = @menu_change_request.reason %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "menu_change_request", menu_change_request: @menu_change_request %>
+
+</section>

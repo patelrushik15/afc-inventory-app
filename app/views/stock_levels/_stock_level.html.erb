@@ -1,0 +1,84 @@
+<%# locals: (stock_level:) %>
+<%
+  descriptor = if allowed_to?(:read?, stock_level.supply_item, with: SupplyItemPolicy)
+    stock_level.supply_item.name
+  else
+    StockLevel.model_name.human
+  end
+%>
+<article id="<%= dom_id(stock_level) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: stock_levels_path, label: t(".back") %>
+
+        <% if allowed_to?(:manage?, stock_level, with: StockLevelPolicy) %>
+          <%= render "shared/ui/edit", url: edit_stock_level_path(stock_level), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:stock?, stock_level, with: StockLevelPolicy) %>
+          <%= render "shared/ui/destroy", url: stock_level_path(stock_level),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = stock_level.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:supply_item) %></dt>
+        <dd class="whitespace-normal"><% supply_item = stock_level.supply_item %>
+      <% if supply_item %>
+
+        <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+            <%= link_to supply_item.name, supply_item_path(supply_item) %>
+          <% else %>
+            <%= supply_item.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:on_hand) %></dt>
+        <dd class="whitespace-pre-wrap"><%= stock_level.on_hand %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:buffer_quantity) %></dt>
+        <dd class="whitespace-pre-wrap"><%= stock_level.buffer_quantity %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:pack_size) %></dt>
+        <dd class="whitespace-pre-wrap"><%= stock_level.pack_size %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:minimum_order_quantity) %></dt>
+        <dd class="whitespace-pre-wrap"><%= stock_level.minimum_order_quantity %></dd>
+      </div>
+      <div>
+        <dt><%= StockLevel.human_attribute_name(:expected_weekly_usage) %></dt>
+        <dd class="whitespace-pre-wrap"><%= stock_level.expected_weekly_usage %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

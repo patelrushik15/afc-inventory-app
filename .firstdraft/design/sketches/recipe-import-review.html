@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review imported recipe · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Priya Shah · Cook, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: edit everything read from the link before saving. Save creates one Recipe with its ingredients and source link.</p>
+<div class="page-head"><div><h1>Review imported recipe</h1><p class="lede">From recipes.example.com · nothing is saved until you press Save</p></div></div>
+<section class="card" data-sketch-key="import-review-details"><header><h2>Recipe</h2></header>
+<section class="form-grid">
+<div class="field"><label class="label" for="rn">Name</label><input class="input" id="rn" value="Easy turkey chili"></div>
+<div class="field"><label class="label" for="rs">Servings per batch</label><input class="input" id="rs" type="number" min="1" value="8"></div>
+<div class="field"><label class="label" for="rm">Meal type</label><select class="select" id="rm"><option>Dinner</option><option>Lunch</option></select></div>
+<div class="field wide"><label class="label" for="ri">Instructions</label><textarea class="textarea" id="ri" rows="3">Brown the turkey. Add beans and vegetables. Simmer 30 minutes.</textarea></div>
+</section></section>
+<section class="card" data-sketch-key="import-review-ingredients"><header><h2>Ingredients</h2></header>
+<section class="stack"><div class="rows"><div class="row edit-row"><span class="meta">From page: 2 lb ground turkey</span><span class="inline"><input class="input qty" type="number" step="any" value="2" aria-label="Quantity"><input class="input qty" value="lb" aria-label="Unit"><select class="select" aria-label="Supply item"><option>Frozen ground turkey</option><option>Rolled oats</option></select><button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="meta">From page: 3 cans black beans</span><span class="inline"><input class="input qty" type="number" step="any" value="3" aria-label="Quantity"><input class="input qty" value="can" aria-label="Unit"><select class="select" aria-label="Supply item"><option>Canned black beans</option><option>Rolled oats</option></select><button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="meta">From page: 1 bag frozen vegetables</span><span class="inline"><input class="input qty" type="number" step="any" value="1" aria-label="Quantity"><input class="input qty" value="lb" aria-label="Unit"><select class="select" aria-label="Supply item"><option>Frozen mixed vegetables</option><option>Rolled oats</option></select><button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div><div class="row edit-row"><span class="meta">From page: 1 tbsp chili powder</span><span class="inline"><input class="input qty" type="number" step="any" value="1" aria-label="Quantity"><input class="input qty" value="tbsp" aria-label="Unit"><select class="select" aria-label="Supply item"><option>Choose a supply item</option><option>Rolled oats</option></select><span class="badge" data-variant="destructive">Not matched</span><button class="btn" data-size="sm" data-variant="ghost" type="button">Remove</button></span></div></div>
+<div class="row edit-row"><span class="inline"><label class="label" for="ra">Add ingredient</label><select class="select" id="ra"><option>Choose a supply item</option><option>Cheddar cheese</option></select>
+<input class="input qty" type="number" step="any" placeholder="Qty" aria-label="Quantity"><button class="btn" data-size="sm" data-variant="outline" type="button">Add</button></span></div>
+<p class="notice">Unmatched lines must be matched to a supply item or removed before saving.</p>
+<div class="inline"><a class="btn" href="recipe.html">Save recipe</a><a class="btn" data-variant="ghost" href="recipe-import.html">Back</a></div></section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

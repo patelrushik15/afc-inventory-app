@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html" aria-current="page">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: Orders list (newest first, with status and cancel reason) and Order details with the Order Placed and Cancel buttons and an Edit page for the cancel reason. Split Receipt, Order Received, and the Cancel order form are custom flows.</p>
+<div class="page-head"><div><h1>Orders</h1><p class="lede">Your homes' orders, newest first</p></div></div>
+<section class="card" data-sketch-key="orders-list"><header><h2>All orders</h2></header>
+<section class="rows">
+<div class="row" data-sketch-key="order-pending"><span class="what">Maple House · week of Dec 7</span><span class="meta">Pending · created when the shopping list is approved</span>
+<span class="inline"><a class="btn" data-size="sm" href="orders.html">Order Placed</a><a class="btn" data-size="sm" data-variant="ghost" href="order-cancel.html">Cancel order</a></span></div>
+<div class="row" data-sketch-key="order-partial"><span class="what">Birch House · week of Dec 7</span><span class="meta">Partially received · 1 of 2 items received (Long-grain rice, Dec 2)</span>
+<span class="inline"><a class="btn" data-size="sm" data-variant="outline" href="order-split-receipt.html">Split Receipt</a><a class="btn" data-size="sm" href="order-receive-confirm.html">Order Received</a><a class="btn" data-size="sm" data-variant="ghost" href="order-cancel.html">Cancel order</a></span></div>
+<div class="row" data-sketch-key="order-received"><span class="what">Maple House · week of Nov 30</span><span class="meta">Placed Nov 27</span><span class="badge" data-variant="secondary">Received ✓ Nov 28, 2026</span></div>
+<div class="row" data-sketch-key="order-cancelled"><span class="what">Maple House · week of Nov 23</span><span class="meta">Cancelled Nov 21 · Reason: Supplier closed for the holiday; bought locally instead.</span><span class="badge" data-variant="outline">Cancelled</span></div>
+</section></section>
+<p class="notice">Order Placed and Cancel order are for the home's House Manager and the Owner (Marcus is a caregiver at Birch, so on the real page he would not see Cancel there). Any staff member of the home can receive.</p>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

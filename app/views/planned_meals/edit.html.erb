@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "form", planned_meal: @planned_meal, cancel_to: weekly_menu_path(@planned_meal.weekly_menu_id),
+        planned_meal_main_recipe_id_options: @planned_meal_main_recipe_id_options, planned_meal_alternative_recipe_id_options: @planned_meal_alternative_recipe_id_options, planned_meal_main_recipe_id_search_url: edit_planned_meal_main_recipe_options_path(@planned_meal), planned_meal_alternative_recipe_id_search_url: edit_planned_meal_alternative_recipe_options_path(@planned_meal) %>
+    </section>
+  </article>
+</section>

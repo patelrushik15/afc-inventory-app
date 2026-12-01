@@ -1,0 +1,40 @@
+<% descriptor = l(@shopping_list.week_of, format: :long) %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "shopping_list", shopping_list: @shopping_list %>
+  <section class="card scaffold-card" aria-labelledby="lines-collection">
+    <header>
+      <h2 id="lines-collection"><%= ShoppingList.human_attribute_name(:lines) %></h2>
+      <div class="content-actions">
+        <% if @can_create_lines %>
+          <%= link_to t(".collections.add", entity: ShoppingListLine.model_name.human), new_shopping_list_line_path(@shopping_list), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @lines.any? %>
+        <ul class="item-group record-list" aria-label="<%= ShoppingList.human_attribute_name(:lines) %>">
+          <%= render partial: "shopping_list_lines/list_item", collection: @lines, as: :shopping_list_line,
+            locals: {dom_prefix: dom_id(@shopping_list, :lines)} %>
+          <% if @lines_pagy.next %>
+            <li>
+              <%= link_to shopping_list_lines_path(@shopping_list), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: ShoppingList.human_attribute_name(:lines)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

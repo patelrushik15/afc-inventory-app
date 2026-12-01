@@ -1,0 +1,23 @@
+---
+en:
+  shared:
+    main_navigation:
+      account: Account
+  accounts:
+    show:
+      title: Account
+      heading: Account
+      identifier_label: Email
+      edit_action: Edit details
+    credential_actions:
+      change_email: Change email
+      change_password: Change password
+    edit:
+      title: Edit account details
+      heading: Edit account details
+    form:
+      submit: Save changes
+      cancel: Cancel
+      errors: 'Please correct the following:'
+    update:
+      success: Your details have been updated.

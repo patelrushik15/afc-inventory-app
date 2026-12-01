@@ -1,0 +1,23 @@
+<%# locals: (stock_level:, cancel_to:, stock_level_supply_item_id_options:, stock_level_supply_item_id_search_url:, parent_record:) %>
+<%= form_with model: [parent_record, stock_level],
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: stock_level.errors,
+    field_ids: {supply_item: form.field_id(:supply_item_id), on_hand: form.field_id(:on_hand)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :supply_item_id,
+    options: stock_level_supply_item_id_options, search_url: stock_level_supply_item_id_search_url,
+    label: stock_level.class.human_attribute_name(:supply_item),
+    value: stock_level.supply_item_id, required: true,
+    errors: stock_level.errors.full_messages_for(:supply_item) %>
+  <%= render "shared/ui/field", form:, attribute: :on_hand do |aria| %>
+    <%= form.label :on_hand, class: "label" %>
+    <%= form.number_field :on_hand, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

@@ -1,0 +1,23 @@
+<%# locals: (weekly_menu:, cancel_to:, weekly_menu_standard_week_id_options:, weekly_menu_standard_week_id_search_url:, parent_record: nil) %>
+<%= form_with model: [parent_record, weekly_menu].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: weekly_menu.errors,
+    field_ids: {week_of: form.field_id(:week_of), standard_week: form.field_id(:standard_week_id)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/date_field", form: form, attribute: :week_of,
+    label: weekly_menu.class.human_attribute_name(:week_of),
+    value: weekly_menu.week_of, required: true,
+    errors: weekly_menu.errors.full_messages_for(:week_of) %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :standard_week_id,
+    options: weekly_menu_standard_week_id_options, search_url: weekly_menu_standard_week_id_search_url,
+    label: weekly_menu.class.human_attribute_name(:standard_week),
+    value: weekly_menu.standard_week_id, required: false,
+    errors: weekly_menu.errors.full_messages_for(:standard_week) %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

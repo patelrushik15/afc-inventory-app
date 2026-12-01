@@ -1,0 +1,49 @@
+<%# locals: (shopping_list_line:, dom_prefix: :list) %>
+<li id="<%= dom_id(shopping_list_line, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:supply_item) %></dt>
+          <dd class="whitespace-normal"><% supply_item = shopping_list_line.supply_item %>
+        <% if supply_item %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+            <% if allowed_to?(:read?, shopping_list_line, with: ShoppingListLinePolicy) %>
+              <%= link_to supply_item.name, shopping_list_line_path(shopping_list_line), class: "record-link" %>
+            <% else %>
+              <%= supply_item.name %>
+            <% end %>
+          <% else %>
+
+            <% if allowed_to?(:read?, shopping_list_line, with: ShoppingListLinePolicy) %>
+              <%= link_to t(".view"), shopping_list_line_path(shopping_list_line), class: "btn", data: {variant: "ghost", size: "sm"} %>
+            <% end %>
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:quantity_needed) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list_line.quantity_needed %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:on_hand_at_generation) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list_line.on_hand_at_generation %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:packs_to_order) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list_line.packs_to_order %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:order_quantity) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list_line.order_quantity %></dd>
+        </div>
+        <div>
+          <dt><%= ShoppingListLine.human_attribute_name(:received_quantity) %></dt>
+          <dd class="whitespace-pre-wrap"><%= shopping_list_line.received_quantity %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

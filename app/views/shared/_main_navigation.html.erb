@@ -1,0 +1,102 @@
+<% navigation_account = current_account %>
+
+<nav aria-label="<%= t(".label") %>">
+  <ul class="flex flex-wrap items-center gap-1">
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("homes.index.heading"), homes_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "homes")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("supply_items.index.heading"), supply_items_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "supply_items")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("recipes.index.heading"), recipes_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "recipes")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("standard_weeks.index.heading"), standard_weeks_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "standard_weeks")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("weekly_menus.index.heading"), weekly_menus_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "weekly_menus")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("menu_change_requests.index.heading"), menu_change_requests_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "menu_change_requests")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("stock_levels.index.heading"), stock_levels_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "stock_levels")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("inventory_logs.index.heading"), inventory_logs_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "inventory_logs")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("shopping_lists.index.heading"), shopping_lists_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "shopping_lists")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("purchase_orders.index.heading"), purchase_orders_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "purchase_orders")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t(".account"), account_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "accounts")} %>
+      </li>
+    <% end %>
+    <% if request.env.key?("rodauth") %>
+      <% if navigation_account %>
+        <li>
+          <%= button_to t(".sign_out"), rodauth.logout_path,
+            method: :post, class: "btn", data: {variant: "ghost", size: "sm"}, form: {data: {turbo: false}} %>
+        </li>
+      <% else %>
+        <li>
+          <%= link_to t(".sign_in"), rodauth.login_path,
+            class: "btn", data: {variant: "ghost", size: "sm"},
+            aria: {current: ("page" if request.path == rodauth.login_path)} %>
+        </li>
+        <li>
+          <%= link_to t(".sign_up"), rodauth.create_account_path,
+            class: "btn", data: {size: "sm"},
+            aria: {current: ("page" if request.path == rodauth.create_account_path)} %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</nav>

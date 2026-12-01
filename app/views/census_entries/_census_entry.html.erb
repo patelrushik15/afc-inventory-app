@@ -1,0 +1,52 @@
+<%# locals: (census_entry:) %>
+<% descriptor = l(census_entry.effective_on, format: :long) %>
+<article id="<%= dom_id(census_entry) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, census_entry, with: CensusEntryPolicy) %>
+          <%= render "shared/ui/edit", url: edit_census_entry_path(census_entry), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, census_entry, with: CensusEntryPolicy) %>
+          <%= render "shared/ui/destroy", url: census_entry_path(census_entry),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= CensusEntry.human_attribute_name(:home) %></dt>
+        <dd class="whitespace-normal"><% home = census_entry.home %>
+      <% if home %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+
+          <% if allowed_to?(:read?, home, with: HomePolicy) %>
+            <%= link_to home.name, home_path(home) %>
+          <% else %>
+            <%= home.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= CensusEntry.human_attribute_name(:resident_count) %></dt>
+        <dd class="whitespace-pre-wrap"><%= census_entry.resident_count %></dd>
+      </div>
+      <div>
+        <dt><%= CensusEntry.human_attribute_name(:recorded_by) %></dt>
+        <dd class="whitespace-normal"><% recorded_by = census_entry.recorded_by %>
+      <% if recorded_by %>
+        <%= recorded_by.name %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

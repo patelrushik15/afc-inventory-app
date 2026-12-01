@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel order · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Dana Okafor · Owner</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: reason form that saves the cancel reason and cancels the order in one step (House Manager or Owner). Received items and their logs stay.</p>
+<div class="dimmed" aria-hidden="true"><h1>Orders</h1><div class="rows">
+<div class="row"><span class="what">Maple House · week of Dec 7</span><span class="meta">Pending</span></div>
+<div class="row"><span class="what">Birch House · week of Dec 7</span><span class="meta">Partially received · 1 of 2</span></div>
+<div class="row"><span class="what">Maple House · week of Nov 30</span><span class="meta">Received ✓</span></div></div></div><div class="overlay"><section class="card dialog-card" role="dialog" aria-labelledby="x-title" data-sketch-key="cancel-form">
+<header><h2 id="x-title">Cancel Birch House order for week of Dec 7?</h2></header>
+<section class="stack"><p class="small muted">Partially received: Long-grain rice stays received. Only Dish soap (2 bottles, still pending) is cancelled.</p>
+<div class="field"><label class="label" for="why">Reason (required)</label><textarea class="textarea" id="why" rows="3" required>Dish soap is back-ordered; buying it locally this week.</textarea></div>
+<div class="inline"><a class="btn" data-variant="destructive" href="orders.html">Cancel order</a><a class="btn" data-variant="ghost" href="orders.html">Keep order</a></div>
+<p class="field-hint">A blank reason keeps the order open and shows an error.</p></section>
+</section></div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

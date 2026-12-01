@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import from link · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Priya Shah · Cook, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: paste a link; the app reads its schema.org Recipe data and opens the review form. Nothing is saved yet.</p>
+<div class="page-head"><div><h1>Import a recipe from a link</h1><p class="lede">For Maple House · Cooks and House Managers</p></div></div>
+<section class="card" data-sketch-key="import-url"><header><h2>Paste a link</h2></header>
+<section class="stack"><div class="field"><label class="label" for="url">Recipe link</label>
+<input class="input" id="url" type="url" value="https://recipes.example.com/easy-turkey-chili"></div>
+<div class="inline"><a class="btn" href="recipe-import-review.html">Read recipe</a><a class="btn" data-variant="ghost" href="recipe.html">Cancel</a></div>
+<p class="field-hint">Reads the page's schema.org Recipe data. You review and edit everything before it is saved.</p></section></section>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<% content_for :title, t(".title") %>
+
+<section aria-labelledby="account_self_heading" class="page-section content-detail">
+  <div class="card scaffold-card">
+    <header class="record-header">
+      <div class="page-heading">
+        <h1 id="account_self_heading"><%= t(".heading") %></h1>
+      </div>
+      <div class="record-toolbar">
+        <div class="content-actions">
+          <%= render "shared/ui/edit", url: edit_account_path, label: t(".edit_action") %>
+          <%= render "accounts/credential_actions" %>
+        </div>
+      </div>
+    </header>
+    <section>
+      <dl class="record-details">
+        <%= render "accounts/registration_details", user: @account %>
+        <div>
+          <dt><%= t(".identifier_label") %></dt>
+          <dd><%= @account.email %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</section>

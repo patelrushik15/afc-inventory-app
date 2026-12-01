@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log meal usage · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Carlos Rivera · Caregiver, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Custom page</strong>: pop-up after confirming. Log Usage records every scaled ingredient as used in one step; Edit opens the ingredient list.</p>
+<div class="dimmed" aria-hidden="true"><h1>Maple House</h1><p class="lede">Monday, December 7, 2026 · Today's meals</p>
+<div class="rows"><div class="row"><span class="what">Breakfast · Overnight oats</span><span class="meta">Alternative: Veggie scrambled eggs</span></div>
+<div class="row"><span class="what">Lunch · Black bean and rice bowls</span><span class="meta">Served ✓ 12:05 by Carlos</span></div>
+<div class="row"><span class="what">Dinner · Turkey chili (Maple, mild)</span><span class="meta">Alternative: Cheesy pasta bake</span></div></div></div><div class="overlay"><section class="card dialog-card" role="dialog" aria-labelledby="o-title" data-sketch-key="serve-options">
+<header><h2 id="o-title">Breakfast served</h2></header>
+<section class="stack"><p class="small muted">Remove what this meal used from Maple House inventory:</p>
+<div class="rows"><div class="row"><span class="what">Rolled oats</span><span class="nums"><span><b>1</b> lb</span></span></div><div class="row"><span class="what">Whole milk</span><span class="nums"><span><b>0.33</b> gallon</span></span></div><div class="row"><span class="what">Large eggs</span><span class="nums"><span><b>0.17</b> dozen</span></span></div><div class="row"><span class="what">Frozen mixed vegetables</span><span class="nums"><span><b>0.08</b> lb</span></span></div><div class="row"><span class="what">Cheddar cheese</span><span class="nums"><span><b>0.04</b> lb</span></span></div></div>
+<div class="inline"><a class="btn" href="home.html">Log Usage</a><a class="btn" data-variant="outline" href="meal-usage-edit.html">Edit</a></div>
+<p class="field-hint">Log Usage records 5 used entries tied to this meal and lowers on hand.</p></section>
+</section></div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<%# locals: (home:, heading_tag: :h2, dom_prefix: :list) %>
+<li id="<%= dom_id(home, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <%= content_tag heading_tag, class: "record-list-title" do %>
+
+        <% if allowed_to?(:read?, home, with: HomePolicy) %>
+          <%= link_to home.name, home_path(home), class: "record-link" %>
+        <% else %>
+          <%= home.name %>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+</li>

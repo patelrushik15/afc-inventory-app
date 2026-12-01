@@ -1,0 +1,36 @@
+<%# locals: (shopping_list_line:, cancel_to:, shopping_list_line_supply_item_id_options:, shopping_list_line_supply_item_id_search_url:, parent_record: nil, form_url: nil) %>
+<%= form_with model: [parent_record, shopping_list_line].compact,
+  url: form_url,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: shopping_list_line.errors,
+    field_ids: {supply_item: form.field_id(:supply_item_id), quantity_needed: form.field_id(:quantity_needed), on_hand_at_generation: form.field_id(:on_hand_at_generation), packs_to_order: form.field_id(:packs_to_order), order_quantity: form.field_id(:order_quantity)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :supply_item_id,
+    options: shopping_list_line_supply_item_id_options, search_url: shopping_list_line_supply_item_id_search_url,
+    label: shopping_list_line.class.human_attribute_name(:supply_item),
+    value: shopping_list_line.supply_item_id, required: true,
+    errors: shopping_list_line.errors.full_messages_for(:supply_item) %>
+  <%= render "shared/ui/field", form:, attribute: :quantity_needed do |aria| %>
+    <%= form.label :quantity_needed, class: "label" %>
+    <%= form.number_field :quantity_needed, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :on_hand_at_generation do |aria| %>
+    <%= form.label :on_hand_at_generation, class: "label" %>
+    <%= form.number_field :on_hand_at_generation, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :packs_to_order do |aria| %>
+    <%= form.label :packs_to_order, class: "label" %>
+    <%= form.number_field :packs_to_order, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :order_quantity do |aria| %>
+    <%= form.label :order_quantity, class: "label" %>
+    <%= form.number_field :order_quantity, step: :any, required: true, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

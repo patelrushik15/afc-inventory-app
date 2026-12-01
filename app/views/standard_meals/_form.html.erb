@@ -1,0 +1,32 @@
+<%# locals: (standard_meal:, cancel_to:, standard_meal_main_recipe_id_options:, standard_meal_alternative_recipe_id_options:, standard_meal_main_recipe_id_search_url:, standard_meal_alternative_recipe_id_search_url:, parent_record: nil) %>
+<%= form_with model: [parent_record, standard_meal].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: standard_meal.errors,
+    field_ids: {day: form.field_id(:day), meal: form.field_id(:meal), main_recipe: form.field_id(:main_recipe_id), alternative_recipe: form.field_id(:alternative_recipe_id)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :day do |aria| %>
+    <%= form.label :day, class: "label" %>
+    <%= form.select :day, [[I18n.t("enums.standard_meal.day.monday"), "monday"], [I18n.t("enums.standard_meal.day.tuesday"), "tuesday"], [I18n.t("enums.standard_meal.day.wednesday"), "wednesday"], [I18n.t("enums.standard_meal.day.thursday"), "thursday"], [I18n.t("enums.standard_meal.day.friday"), "friday"], [I18n.t("enums.standard_meal.day.saturday"), "saturday"], [I18n.t("enums.standard_meal.day.sunday"), "sunday"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :meal do |aria| %>
+    <%= form.label :meal, class: "label" %>
+    <%= form.select :meal, [[I18n.t("enums.standard_meal.meal.breakfast"), "breakfast"], [I18n.t("enums.standard_meal.meal.lunch"), "lunch"], [I18n.t("enums.standard_meal.meal.dinner"), "dinner"], [I18n.t("enums.standard_meal.meal.snack"), "snack"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :main_recipe_id,
+    options: standard_meal_main_recipe_id_options, search_url: standard_meal_main_recipe_id_search_url,
+    label: standard_meal.class.human_attribute_name(:main_recipe),
+    value: standard_meal.main_recipe_id, required: true,
+    errors: standard_meal.errors.full_messages_for(:main_recipe) %>
+  <%= render "shared/ui/reference_field", form: form, attribute: :alternative_recipe_id,
+    options: standard_meal_alternative_recipe_id_options, search_url: standard_meal_alternative_recipe_id_search_url,
+    label: standard_meal.class.human_attribute_name(:alternative_recipe),
+    value: standard_meal.alternative_recipe_id, required: true,
+    errors: standard_meal.errors.full_messages_for(:alternative_recipe) %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

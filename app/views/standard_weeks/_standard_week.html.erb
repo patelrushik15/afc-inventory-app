@@ -1,0 +1,30 @@
+<%# locals: (standard_week:) %>
+<% descriptor = standard_week.name %>
+<article id="<%= dom_id(standard_week) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: standard_weeks_path, label: t(".back") %>
+
+        <% if allowed_to?(:manage?, standard_week, with: StandardWeekPolicy) %>
+          <%= render "shared/ui/edit", url: edit_standard_week_path(standard_week), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, standard_week, with: StandardWeekPolicy) %>
+          <%= render "shared/ui/destroy", url: standard_week_path(standard_week),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= StandardWeek.human_attribute_name(:week_number) %></dt>
+        <dd class="whitespace-pre-wrap"><%= standard_week.week_number %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping list · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html" aria-current="page">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: Shopping list details with its items and the Approve button (approving also creates the pending order: custom). Generating the list from next week's menu and census, and the pack optimizer, are custom.</p>
+<div class="page-head"><div><h1>Shopping list · week of December 7, 2026</h1><p class="lede">Maple House · 5 residents · alternatives planned from recent meals served</p></div>
+<div class="actions"><span class="badge" data-variant="secondary">Draft</span><button class="btn" data-variant="outline" type="button">Regenerate</button><button class="btn" type="button">Approve</button></div></div>
+<section class="card" data-sketch-key="shopping-lines"><header><h2>Items to order</h2></header>
+<section class="rows">
+<div class="row"><span class="what">Frozen ground turkey</span><span class="nums"><span>Need <b>1</b> lb</span><span>On hand <b>1</b></span><span>Packs <b>2</b> (min order 2)</span><span>Order <b>2</b> lb</span></span></div>
+<div class="row"><span class="what">Whole milk</span><span class="nums"><span>Need <b>0.6</b> gallon</span><span>On hand <b>1</b></span><span>Packs <b>1</b></span><span>Order <b>1</b> gallon</span></span></div>
+<div class="row"><span class="what">Frozen mixed vegetables</span><span class="nums"><span>Need <b>1.25</b> lb</span><span>On hand <b>2</b></span><span>Packs <b>1</b> of 2 lb</span><span>Order <b>2</b> lb</span></span></div>
+</section></section>
+<p class="notice">Approve is shown to Maple's House Manager and the Owner. Approving creates this week's pending <a href="orders.html">order</a>.</p>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

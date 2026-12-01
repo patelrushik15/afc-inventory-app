@@ -1,0 +1,22 @@
+<%# locals: (membership:, cancel_to:, parent_record:) %>
+<%= form_with model: [parent_record, membership],
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: membership.errors,
+    field_ids: {user: form.field_id(:user_email), role: form.field_id(:role)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :user_email, errors: membership.errors.full_messages_for(:user) do |aria| %>
+    <%= form.label :user_email, class: "label" %>
+    <%= form.email_field :user_email, autocomplete: "off", required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :role do |aria| %>
+    <%= form.label :role, class: "label" %>
+    <%= form.select :role, [[I18n.t("enums.membership.role.caregiver"), "caregiver"], [I18n.t("enums.membership.role.cook"), "cook"], [I18n.t("enums.membership.role.house_manager"), "house_manager"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

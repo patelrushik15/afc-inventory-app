@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu change requests · Pantry Ledger</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="home.html">Pantry Ledger</a>
+  <nav class="home-switch" aria-label="Homes">
+    <a class="btn" data-size="sm" data-variant="secondary" href="home.html">Maple House</a>
+    <a class="btn" data-size="sm" data-variant="ghost" href="home.html">Birch House</a>
+  </nav>
+  <span class="viewer">Signed in as Marcus Lee · House Manager, Maple House</span>
+</header>
+<nav class="app-nav" aria-label="Sections"><a href="home.html">Maple House</a><a href="weekly-menu.html">Weekly menu</a><a href="inventory.html">Inventory</a><a href="recipe.html">Recipes</a><a href="census.html">Census</a><a href="shopping-list.html">Shopping list</a><a href="orders.html">Orders</a><a href="change-request.html" aria-current="page">Menu requests</a><a href="reports.html">Reports</a><a href="ordering-rules.html">Ordering rules</a><a href="staff.html">Staff</a></nav>
+<main>
+<p class="page-kind"><strong>Standard generated page</strong>: the request form is the Add form on a planned meal's page; Approve and Reject are generated buttons on the request's page for the House Manager or Owner. Applying an approved change to the meal is custom code.</p>
+<div class="page-head"><div><h1>Menu change requests</h1><p class="lede">Maple House · requests change only this home's week</p></div></div>
+<div class="grid">
+  <section class="card" data-sketch-key="request-form">
+    <header><h2>Request a change</h2></header>
+    <section class="stack">
+      <p class="small muted">Monday dinner, week of Dec 7 · now <b>Turkey chili (Maple, mild)</b>, alternative <b>Cheesy pasta bake</b></p>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="pm">Proposed main recipe</label>
+          <select class="select" id="pm"><option>Black bean and rice bowls</option><option>Keep current main</option></select></div>
+        <div class="field"><label class="label" for="pa">Proposed alternative recipe</label>
+          <select class="select" id="pa"><option>Keep current alternative</option><option>Veggie scrambled eggs</option></select></div>
+        <div class="field wide"><label class="label" for="why">Reason (required)</label>
+          <textarea class="textarea" id="why" rows="3">Residents asked for a meatless dinner on Monday.</textarea>
+          <p class="field-hint">Propose a main, an alternative, or both.</p></div>
+      </div>
+      <div class="inline"><button class="btn" type="button">Send request</button><a class="btn" data-variant="ghost" href="weekly-menu.html">Cancel</a></div>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="request-pending">
+    <header><h2>Requested</h2><span class="badge" data-variant="secondary">Requested</span></header>
+    <section class="stack">
+      <p><b>Monday dinner</b> · Turkey chili (Maple, mild)</p>
+      <div class="rows">
+        <div class="row"><span class="meta">Proposed main</span><span class="what">Black bean and rice bowls</span></div>
+        <div class="row"><span class="meta">Proposed alternative</span><span class="what">No change</span></div>
+        <div class="row"><span class="meta">Reason</span><span>Residents asked for a meatless dinner on Monday.</span></div>
+        <div class="row"><span class="meta">Requested by</span><span>Carlos Rivera</span></div>
+      </div>
+      <div class="inline"><button class="btn" type="button">Approve</button><button class="btn" data-variant="outline" type="button">Reject</button></div>
+      <p class="field-hint">Shown to Maple's House Manager and the Owner. Approving replaces the main recipe on this home's Monday dinner.</p>
+    </section>
+  </section>
+  <section class="card" data-sketch-key="request-approved">
+    <header><h2>Decided</h2><span class="badge">Approved</span></header>
+    <section class="rows">
+      <div class="row"><span class="what">Tuesday dinner: alternative becomes Veggie scrambled eggs</span><span class="meta">Priya Shah · A softer alternative for Tuesday dinner. · Decided Nov 28, 2026</span></div>
+    </section>
+  </section>
+</div>
+</main>
+<footer class="app-foot">Food and household supplies only. Never medications. Head counts only; no resident records.</footer>
+</body>
+</html>

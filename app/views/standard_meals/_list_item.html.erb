@@ -1,0 +1,53 @@
+<%# locals: (standard_meal:, dom_prefix: :list) %>
+<li id="<%= dom_id(standard_meal, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= StandardMeal.human_attribute_name(:day) %></dt>
+          <dd class="whitespace-pre-wrap"><%= enum_label(standard_meal, :day) %></dd>
+        </div>
+        <div>
+          <dt><%= StandardMeal.human_attribute_name(:meal) %></dt>
+          <dd class="whitespace-pre-wrap"><%= enum_label(standard_meal, :meal) %></dd>
+        </div>
+        <div>
+          <dt><%= StandardMeal.human_attribute_name(:main_recipe) %></dt>
+          <dd class="whitespace-normal"><% main_recipe = standard_meal.main_recipe %>
+        <% if main_recipe %>
+
+          <% if allowed_to?(:read?, main_recipe, with: RecipePolicy) %>
+
+            <% if allowed_to?(:read?, standard_meal, with: StandardMealPolicy) %>
+              <%= link_to main_recipe.name, standard_meal_path(standard_meal), class: "record-link" %>
+            <% else %>
+              <%= main_recipe.name %>
+            <% end %>
+          <% else %>
+
+            <% if allowed_to?(:read?, standard_meal, with: StandardMealPolicy) %>
+              <%= link_to t(".view"), standard_meal_path(standard_meal), class: "btn", data: {variant: "ghost", size: "sm"} %>
+            <% end %>
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= StandardMeal.human_attribute_name(:alternative_recipe) %></dt>
+          <dd class="whitespace-normal"><% alternative_recipe = standard_meal.alternative_recipe %>
+        <% if alternative_recipe %>
+
+          <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+
+            <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+              <%= link_to alternative_recipe.name, recipe_path(alternative_recipe) %>
+            <% else %>
+              <%= alternative_recipe.name %>
+            <% end %>
+
+          <% end %>
+        <% end %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

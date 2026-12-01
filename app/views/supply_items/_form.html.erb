@@ -1,0 +1,30 @@
+<%# locals: (supply_item:, cancel_to:) %>
+<%= form_with model: supply_item,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: supply_item.errors,
+    field_ids: {name: form.field_id(:name), storage_type: form.field_id(:storage_type), unit: form.field_id(:unit), notes: form.field_id(:notes)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+    <%= form.label :name, class: "label" %>
+    <%= form.text_field :name, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :storage_type do |aria| %>
+    <%= form.label :storage_type, class: "label" %>
+    <%= form.select :storage_type, [[I18n.t("enums.supply_item.storage_type.pantry"), "pantry"], [I18n.t("enums.supply_item.storage_type.refrigerated"), "refrigerated"], [I18n.t("enums.supply_item.storage_type.frozen"), "frozen"], [I18n.t("enums.supply_item.storage_type.household"), "household"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :unit do |aria| %>
+    <%= form.label :unit, class: "label" %>
+    <%= form.text_field :unit, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :notes do |aria| %>
+    <%= form.label :notes, class: "label" %>
+    <%= form.text_area :notes, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

@@ -1,0 +1,60 @@
+<%# locals: (meal_service:) %>
+<% descriptor = l(meal_service.served_at, format: :long) %>
+<article id="<%= dom_id(meal_service) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, meal_service, with: MealServicePolicy) %>
+          <%= render "shared/ui/edit", url: edit_meal_service_path(meal_service), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, meal_service, with: MealServicePolicy) %>
+          <%= render "shared/ui/destroy", url: meal_service_path(meal_service),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= MealService.human_attribute_name(:planned_meal) %></dt>
+        <dd class="whitespace-normal"><% planned_meal = meal_service.planned_meal %>
+      <% if planned_meal %>
+
+        <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+
+          <% if allowed_to?(:read?, planned_meal, with: PlannedMealPolicy) %>
+            <%= link_to planned_meal.main_recipe.name, planned_meal_path(planned_meal) %>
+          <% else %>
+            <%= planned_meal.main_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MealService.human_attribute_name(:served_by) %></dt>
+        <dd class="whitespace-normal"><% served_by = meal_service.served_by %>
+      <% if served_by %>
+        <%= served_by.name %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= MealService.human_attribute_name(:diners_main) %></dt>
+        <dd class="whitespace-pre-wrap"><%= meal_service.diners_main %></dd>
+      </div>
+      <div>
+        <dt><%= MealService.human_attribute_name(:diners_alternative) %></dt>
+        <dd class="whitespace-pre-wrap"><%= meal_service.diners_alternative %></dd>
+      </div>
+      <div>
+        <dt><%= MealService.human_attribute_name(:note) %></dt>
+        <dd class="whitespace-pre-wrap"><%= meal_service.note %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

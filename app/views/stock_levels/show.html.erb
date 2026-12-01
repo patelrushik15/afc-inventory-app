@@ -1,0 +1,13 @@
+<%
+  descriptor = if allowed_to?(:read?, @stock_level.supply_item, with: SupplyItemPolicy)
+    @stock_level.supply_item.name
+  else
+    StockLevel.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "stock_level", stock_level: @stock_level %>
+
+</section>

@@ -1,0 +1,41 @@
+<%# locals: (stock_level:, dom_prefix: :list) %>
+<li id="<%= dom_id(stock_level, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= StockLevel.human_attribute_name(:supply_item) %></dt>
+          <dd class="whitespace-normal"><% supply_item = stock_level.supply_item %>
+        <% if supply_item %>
+
+          <% if allowed_to?(:read?, supply_item, with: SupplyItemPolicy) %>
+
+            <% if allowed_to?(:read?, stock_level, with: StockLevelPolicy) %>
+              <%= link_to supply_item.name, stock_level_path(stock_level), class: "record-link" %>
+            <% else %>
+              <%= supply_item.name %>
+            <% end %>
+          <% else %>
+
+            <% if allowed_to?(:read?, stock_level, with: StockLevelPolicy) %>
+              <%= link_to t(".view"), stock_level_path(stock_level), class: "btn", data: {variant: "ghost", size: "sm"} %>
+            <% end %>
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= StockLevel.human_attribute_name(:on_hand) %></dt>
+          <dd class="whitespace-pre-wrap"><%= stock_level.on_hand %></dd>
+        </div>
+        <div>
+          <dt><%= StockLevel.human_attribute_name(:buffer_quantity) %></dt>
+          <dd class="whitespace-pre-wrap"><%= stock_level.buffer_quantity %></dd>
+        </div>
+        <div>
+          <dt><%= StockLevel.human_attribute_name(:pack_size) %></dt>
+          <dd class="whitespace-pre-wrap"><%= stock_level.pack_size %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

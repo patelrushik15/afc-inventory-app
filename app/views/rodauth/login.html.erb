@@ -1,0 +1,15 @@
+<% content_for :title, @page_title %>
+<% content_for :inline_flash, true %>
+<section class="page-section content-narrow">
+  <div class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: @page_title %>
+    </header>
+    <section>
+      <%= render "shared/flash", inline: true %>
+      <%== rodauth.login_form_header %>
+      <%= render "login_form" %>
+      <%== rodauth.login_form_footer %>
+    </section>
+  </div>
+</section>

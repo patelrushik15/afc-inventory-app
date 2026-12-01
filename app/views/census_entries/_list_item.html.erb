@@ -1,0 +1,22 @@
+<%# locals: (census_entry:, dom_prefix: :list) %>
+<li id="<%= dom_id(census_entry, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= CensusEntry.human_attribute_name(:effective_on) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, census_entry, with: CensusEntryPolicy) %>
+          <%= link_to l(census_entry.effective_on, format: :long), census_entry_path(census_entry), class: "record-link" %>
+        <% else %>
+          <%= l(census_entry.effective_on, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= CensusEntry.human_attribute_name(:resident_count) %></dt>
+          <dd class="whitespace-pre-wrap"><%= census_entry.resident_count %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

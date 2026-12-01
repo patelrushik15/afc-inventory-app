@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "stock_levels/new_home_form", stock_level: @stock_level, cancel_to: home_stock_levels_path(@home),
+        parent_record: @home, stock_level_supply_item_id_options: @stock_level_supply_item_id_options, stock_level_supply_item_id_search_url: new_home_stock_level_supply_item_options_path(@home) %>
+    </section>
+  </article>
+</section>

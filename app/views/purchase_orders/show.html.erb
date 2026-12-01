@@ -1,0 +1,41 @@
+<%
+  descriptor = if allowed_to?(:read?, @purchase_order.shopping_list, with: ShoppingListPolicy)
+    l(@purchase_order.shopping_list.week_of, format: :long)
+  else
+    PurchaseOrder.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "purchase_order", purchase_order: @purchase_order %>
+  <section class="card scaffold-card" aria-labelledby="receipt-logs-collection">
+    <header>
+      <h2 id="receipt-logs-collection"><%= PurchaseOrder.human_attribute_name(:receipt_logs) %></h2>
+    </header>
+    <section class="record-list-body">
+      <% if @receipt_logs.any? %>
+        <ul class="item-group record-list" aria-label="<%= PurchaseOrder.human_attribute_name(:receipt_logs) %>">
+          <%= render partial: "purchase_orders/receipt_logs/inventory_log", collection: @receipt_logs,
+            locals: {dom_prefix: dom_id(@purchase_order, :receipt_logs)} %>
+          <% if @receipt_logs_pagy.next %>
+            <li>
+              <%= link_to purchase_order_receipt_logs_path(@purchase_order), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: PurchaseOrder.human_attribute_name(:receipt_logs)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

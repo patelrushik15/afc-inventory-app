@@ -1,0 +1,103 @@
+<%# locals: (planned_meal:) %>
+<%
+  descriptor = if allowed_to?(:read?, planned_meal.main_recipe, with: RecipePolicy)
+    planned_meal.main_recipe.name
+  else
+    PlannedMeal.model_name.human
+  end
+%>
+<article id="<%= dom_id(planned_meal) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, planned_meal, with: PlannedMealPolicy) %>
+          <%= render "shared/ui/edit", url: edit_planned_meal_path(planned_meal), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, planned_meal, with: PlannedMealPolicy) %>
+          <%= render "shared/ui/destroy", url: planned_meal_path(planned_meal),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:weekly_menu) %></dt>
+        <dd class="whitespace-normal"><% weekly_menu = planned_meal.weekly_menu %>
+      <% if weekly_menu %>
+
+        <% if allowed_to?(:read?, weekly_menu, with: WeeklyMenuPolicy) %>
+
+          <% if allowed_to?(:read?, weekly_menu, with: WeeklyMenuPolicy) %>
+            <%= link_to l(weekly_menu.week_of, format: :long), weekly_menu_path(weekly_menu) %>
+          <% else %>
+            <%= l(weekly_menu.week_of, format: :long) %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:day) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(planned_meal, :day) %></dd>
+      </div>
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:meal) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(planned_meal, :meal) %></dd>
+      </div>
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:main_recipe) %></dt>
+        <dd class="whitespace-normal"><% main_recipe = planned_meal.main_recipe %>
+      <% if main_recipe %>
+
+        <% if allowed_to?(:read?, main_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, main_recipe, with: RecipePolicy) %>
+            <%= link_to main_recipe.name, recipe_path(main_recipe) %>
+          <% else %>
+            <%= main_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:alternative_recipe) %></dt>
+        <dd class="whitespace-normal"><% alternative_recipe = planned_meal.alternative_recipe %>
+      <% if alternative_recipe %>
+
+        <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+
+          <% if allowed_to?(:read?, alternative_recipe, with: RecipePolicy) %>
+            <%= link_to alternative_recipe.name, recipe_path(alternative_recipe) %>
+          <% else %>
+            <%= alternative_recipe.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= PlannedMeal.human_attribute_name(:meal_service) %></dt>
+        <dd class="whitespace-normal"><% meal_service = planned_meal.meal_service %>
+      <% if meal_service %>
+
+        <% if allowed_to?(:read?, meal_service, with: MealServicePolicy) %>
+
+          <% if allowed_to?(:read?, meal_service, with: MealServicePolicy) %>
+            <%= link_to l(meal_service.served_at, format: :long), meal_service_path(meal_service) %>
+          <% else %>
+            <%= l(meal_service.served_at, format: :long) %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>
