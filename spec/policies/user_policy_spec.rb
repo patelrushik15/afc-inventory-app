@@ -17,7 +17,7 @@ RSpec.describe UserPolicy do
 
   it "allows employ on exactly the records in the employ scope" do
     user = create(:user)
-    other_user = create(:user)
+    create(:user)
     allowed_user = create(:user)
     related_home = create(:home, owner: allowed_user)
     create(:membership, home: related_home, user: user)

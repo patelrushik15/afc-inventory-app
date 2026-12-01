@@ -198,6 +198,88 @@
   .record-list-body > .pagination {
     @apply border-t border-border px-6 pt-6;
   }
+  /* Home dashboard, weekly menu grid, and Meal Served flow */
+  .content-wide {
+    @apply mx-auto max-w-6xl;
+  }
+  .dashboard-head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+  .dashboard-grid {
+    @apply grid items-start gap-6 lg:grid-cols-2;
+  }
+  .dashboard-grid > .scaffold-card {
+    @apply min-w-0;
+  }
+  .census-summary {
+    @apply space-y-1 pt-6 pb-2;
+  }
+  .stat-value {
+    @apply text-3xl font-semibold tabular-nums;
+  }
+  .meal-row {
+    @apply flex flex-wrap items-center justify-between gap-3 px-6 py-4;
+  }
+  .meal-summary {
+    @apply grid min-w-0 flex-1 basis-48 gap-0.5 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none;
+  }
+  .meal-name {
+    @apply text-xs font-medium uppercase tracking-wide text-muted-foreground;
+  }
+  .meal-main {
+    @apply text-sm font-semibold break-words;
+  }
+  .meal-alternative {
+    @apply text-sm text-muted-foreground break-words;
+  }
+  .meal-alternative strong {
+    @apply font-medium text-foreground;
+  }
+  .meal-note {
+    @apply text-xs text-primary;
+  }
+  a.meal-summary:hover .meal-main {
+    @apply underline underline-offset-4;
+  }
+  .menu-grid {
+    @apply grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3;
+  }
+  .menu-day {
+    @apply min-w-0 space-y-2 rounded-lg border border-border p-4;
+  }
+  .menu-day h3 {
+    @apply text-sm font-semibold;
+  }
+  .menu-day-meals {
+    @apply divide-y divide-border;
+  }
+  .menu-meal {
+    @apply flex flex-col items-start gap-1 py-2 first:pt-0 last:pb-0;
+  }
+  .menu-meal .meal-summary {
+    @apply w-full flex-none;
+  }
+  .usage-rows {
+    @apply divide-y divide-border;
+  }
+  .usage-rows > li {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-sm first:pt-0 last:pb-0;
+  }
+  .usage-rows > li > .field-errors {
+    @apply basis-full;
+  }
+  .usage-add {
+    @apply space-y-2;
+  }
+  .print-sheet {
+    @apply overflow-x-auto rounded-xl border border-border bg-card p-4;
+  }
+  .print-sheet .table {
+    @apply w-full table-fixed text-sm;
+  }
+  .print-sheet :is(th, td) {
+    @apply border border-border p-2 align-top whitespace-normal break-words;
+  }
   .mobile-records {
     @apply hidden;
   }
@@ -354,6 +436,19 @@ a.record-list-item:is(:hover, :focus-visible) .record-list-details :is(dt, .text
 body[data-hotwire-native-app="true"] .app-toaster [data-sonner-toast] [data-close-button] {
   min-width: 3rem;
   min-height: 3rem;
+}
+
+/* Printing shows the page's content only; the weekly menu's Print view is meant for this. */
+@media print {
+  .app-header,
+  .app-footer,
+  #flash_notices,
+  #flash_alerts {
+    display: none;
+  }
+  .print-sheet {
+    @apply overflow-visible border-0 p-0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

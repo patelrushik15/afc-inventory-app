@@ -6,10 +6,15 @@ items, recipes, and a standard menu cycle where every meal has a main and an alt
 per-home role (Caregiver, Cook, House Manager). They log usage, meals served, and deliveries; request menu changes
 with a reason for a House Manager or the Owner to approve; record the head-count census; and work from shopping lists
 generated from next week's menu and census, which become orders that are placed, received (in parts if needed), or
-cancelled with a reason. Reports compare purchases and expected vs. actual usage. This generated starting point covers
-the records, pages, access rules, and workflow buttons; the custom flows (Meal Served, order receipt, list generation
-and the pack optimizer, recipe import, reports) are listed in `.firstdraft/design/implementation-notes.md` and under
-Behavior to write below.
+cancelled with a reason. Reports compare purchases and expected vs. actual usage.
+
+Each home's page is its dashboard: today's meals from the current weekly menu with a Meal Served button (any staff
+member enters how many ate the main and the alternative, confirms, and logs the scaled ingredients as used, or edits
+the rows first), low stock, what waits for approval (House Manager and Owner), the census, recent logs, and quick
+actions. A weekly menu shows the week as days by meals with Request change links and a printer-friendly view, and a
+House Manager or the Owner can create a home's week by copying a standard week. The remaining custom flows (order
+receipt, list generation and the pack optimizer, recipe import, reports) are listed in
+`.firstdraft/design/implementation-notes.md` and under Behavior to write below.
 
 ## Setup and run
 
@@ -233,15 +238,6 @@ first preview, write every item and replace every placeholder example with a rea
 pass; when none remain, delete this section and the sentences that link to it. [AGENTS.md](AGENTS.md) gives the order
 of work, says what to do when you think an entry should change or go, and says how to treat any other failure and when
 a spec may change.
-
-### Pages and actions
-
-First Draft did not generate the items below, or generated only part of each, and no spec covers them yet. Each
-entry names the file where the item belongs and its place in the Plan, and says what is missing.
-
-- **`planned_meal.meal_service.create_form`** (`app/controllers/planned_meals_controller.rb`) at `/application/entities/9/scaffold/show/projection/6/create_form` in `.firstdraft/submitted-foundation-plan.json`: Associated create requires an admitted direct collection Association. This authored Scaffold meaning is omitted from generated Rails.
-
-- **`meal_service.scaffold.create`** (`app/controllers/meal_services_controller.rb`) at `/application/entities/10/scaffold/create` in `.firstdraft/submitted-foundation-plan.json`: The create definition has no selected route or associated-form consumer. This authored Scaffold meaning is omitted from generated Rails.
 
 ### Data
 

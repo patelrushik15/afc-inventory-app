@@ -1,0 +1,43 @@
+<%# locals: (home:, weekly_menu:, planned_meals:) %>
+<section class="card scaffold-card" aria-labelledby="todays-meals-heading">
+  <header>
+    <h2 id="todays-meals-heading"><%= t("homes.todays_meals.heading") %></h2>
+    <% if weekly_menu %>
+      <div class="content-actions">
+        <%= link_to t("homes.todays_meals.print"), print_weekly_menu_path(weekly_menu), class: "btn", data: {size: "sm", variant: "ghost"} %>
+      </div>
+    <% end %>
+  </header>
+  <section class="record-list-body">
+    <% if planned_meals.any? %>
+      <ul class="item-group record-list" aria-label="<%= t("homes.todays_meals.heading") %>">
+        <% planned_meals.each do |planned_meal| %>
+          <li id="<%= dom_id(planned_meal, :today) %>" class="meal-row">
+            <%= link_to planned_meal_path(planned_meal), class: "meal-summary" do %>
+              <span class="meal-name"><%= enum_label(planned_meal, :meal) %></span>
+              <span class="meal-main"><%= planned_meal.main_recipe.name %></span>
+              <span class="meal-alternative"><%= t("homes.todays_meals.alternative") %> <strong><%= planned_meal.alternative_recipe.name %></strong></span>
+              <% waiting = planned_meal.change_requests.to_a.count(&:requested?) %>
+              <% if waiting.positive? %>
+                <span class="meal-note"><%= t("homes.todays_meals.change_requests_waiting", count: waiting) %></span>
+              <% end %>
+            <% end %>
+            <% if (meal_service = planned_meal.meal_service) %>
+              <span class="badge" data-variant="secondary">
+                <%= t("homes.todays_meals.served", time: l(meal_service.served_at, format: :clock), name: meal_service.served_by.name) %>
+              </span>
+            <% else %>
+              <%= link_to new_planned_meal_meal_service_path(planned_meal), class: "btn", data: {size: "sm"} do %>
+                <%= t("homes.todays_meals.meal_served") %><span class="sr-only"><%= t("homes.todays_meals.meal_served_for", meal: enum_label(planned_meal, :meal)) %></span>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="p-6 text-sm text-muted-foreground">
+        <%= weekly_menu ? t("homes.todays_meals.none_today") : t("homes.todays_meals.no_menu") %>
+      </p>
+    <% end %>
+  </section>
+</section>

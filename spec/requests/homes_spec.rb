@@ -260,4 +260,98 @@ RSpec.describe "Home", type: :request do
     get home_path(record)
     expect(response.parsed_body.css("[aria-labelledby='low-stock-levels-collection']").text).to include(I18n.t("homes.show.low_stock.empty"))
   end
+
+  describe "dashboard" do
+    around do |example|
+      travel_to(Time.zone.local(2026, 12, 7, 9, 0)) { example.run }
+    end
+
+    def maple_dashboard
+      owner = create(:user, name: "Dana Okafor")
+      maple = create(:home, owner:, name: "Maple House")
+      marcus = create(:membership, home: maple, role: "house_manager", user: create(:user, name: "Marcus Lee")).user
+      carlos = create(:membership, home: maple, role: "caregiver", user: create(:user, name: "Carlos Rivera")).user
+      recipe = ->(name) { create(:recipe, created_by: owner, name:) }
+      menu = create(:weekly_menu, home: maple, week_of: Date.new(2026, 12, 7))
+      breakfast = create(:planned_meal, weekly_menu: menu, day: "monday", meal: "breakfast", main_recipe: recipe.call("Overnight oats"), alternative_recipe: recipe.call("Veggie scrambled eggs"))
+      lunch = create(:planned_meal, weekly_menu: menu, day: "monday", meal: "lunch", main_recipe: recipe.call("Black bean and rice bowls"), alternative_recipe: recipe.call("Cheesy pasta bake"))
+      dinner = create(:planned_meal, weekly_menu: menu, day: "monday", meal: "dinner", main_recipe: recipe.call("Turkey chili (Maple, mild)"), alternative_recipe: recipe.call("Cheesy pasta bake"))
+      create(:planned_meal, weekly_menu: menu, day: "tuesday", meal: "breakfast", main_recipe: recipe.call("Tuesday eggs"), alternative_recipe: recipe.call("Tuesday oats"))
+      create(:meal_service, planned_meal: lunch, served_by: carlos, served_at: Time.zone.local(2026, 12, 7, 12, 5), diners_main: 4, diners_alternative: 1)
+      request = create(:menu_change_request, planned_meal: dinner, requested_by: carlos, reason: "Residents asked for a meatless dinner on Monday.", proposed_main_recipe: recipe.call("Black bean and rice bowls"))
+      draft = create(:shopping_list, home: maple, week_of: Date.new(2026, 12, 7))
+      approved = create(:shopping_list, home: maple, week_of: Date.new(2026, 11, 30))
+      approved.approve!
+      other_home_draft = create(:shopping_list, home: create(:home, owner:), week_of: Date.new(2026, 12, 7))
+      create(:census_entry, home: maple, recorded_by: marcus, resident_count: 5, effective_on: Date.new(2026, 11, 1))
+      {maple:, marcus:, carlos:, owner:, breakfast:, lunch:, dinner:, request:, draft:, approved:, other_home_draft:}
+    end
+
+    it "shows today's meals from the current weekly menu with Meal Served or the served state" do
+      data = maple_dashboard
+      post "/login", params: {email: data[:carlos].email, password: "a sufficiently long password"}
+      get home_path(data[:maple])
+
+      expect(response).to have_http_status(:ok)
+      meals = response.parsed_body.css("[aria-labelledby='todays-meals-heading'] li.meal-row")
+      expect(meals.map { |meal| meal.at_css(".meal-summary").text.squish }).to eq([
+        "Breakfast Overnight oats Alternative: Veggie scrambled eggs",
+        "Lunch Black bean and rice bowls Alternative: Cheesy pasta bake",
+        "Dinner Turkey chili (Maple, mild) Alternative: Cheesy pasta bake 1 change request waiting"
+      ])
+      expect(meals[0].at_css("a[href='#{new_planned_meal_meal_service_path(data[:breakfast])}']")).to be_present
+      expect(meals[1].text).to include("Served ✓ 12:05 PM by Carlos Rivera")
+      expect(meals[1].at_css("a[href='#{new_planned_meal_meal_service_path(data[:lunch])}']")).to be_nil
+      expect(response.parsed_body.text).to include("Monday, December 7, 2026", "5 residents")
+    end
+
+    it "shows the House Manager what waits for approval at the home" do
+      data = maple_dashboard
+      post "/login", params: {email: data[:marcus].email, password: "a sufficiently long password"}
+      get home_path(data[:maple])
+
+      waiting = response.parsed_body.at_css("[aria-labelledby='waiting-for-approval-heading']")
+      expect(waiting.css("li").pluck("id")).to eq([dom_id(data[:request], :waiting), dom_id(data[:draft], :waiting)])
+      expect(waiting.at_css(".badge").text).to eq("2")
+      expect(waiting.text.squish).to include("Monday dinner: Black bean and rice bowls as main", "Carlos Rivera · Residents asked for a meatless dinner on Monday.", "Shopping list for week of Dec 7")
+    end
+
+    it "shows the Owner the waiting items too" do
+      data = maple_dashboard
+      post "/login", params: {email: data[:owner].email, password: "a sufficiently long password"}
+      get home_path(data[:maple])
+
+      expect(response.parsed_body.css("[aria-labelledby='waiting-for-approval-heading'] li").size).to eq(2)
+    end
+
+    it "hides the approval panel from a caregiver" do
+      data = maple_dashboard
+      post "/login", params: {email: data[:carlos].email, password: "a sufficiently long password"}
+      get home_path(data[:maple])
+
+      expect(response.parsed_body.at_css("[aria-labelledby='waiting-for-approval-heading']")).to be_nil
+      expect(response.parsed_body.css("[id]").pluck("id")).not_to include(dom_id(data[:draft], :waiting))
+    end
+
+    it "says when the week has no weekly menu" do
+      user = create(:user)
+      record = create(:home, owner: user)
+      create(:weekly_menu, home: record, week_of: Date.new(2026, 11, 30))
+      post "/login", params: {email: user.email, password: "a sufficiently long password"}
+      get home_path(record)
+
+      expect(response.parsed_body.at_css("[aria-labelledby='todays-meals-heading']").text).to include(I18n.t("homes.todays_meals.no_menu"))
+    end
+
+    it "opens the log form with the kind chosen from the quick actions" do
+      user = create(:user)
+      record = create(:home, owner: user)
+      post "/login", params: {email: user.email, password: "a sufficiently long password"}
+      get home_path(record)
+      expect(response.parsed_body.at_css("a[href='#{new_home_inventory_log_path(record, kind: "received")}']").text).to eq("Log received")
+
+      get new_home_inventory_log_path(record, kind: "received")
+      expect(response.parsed_body.at_css("select[name='inventory_log[kind]'] option[selected]")["value"]).to eq("received")
+    end
+  end
 end

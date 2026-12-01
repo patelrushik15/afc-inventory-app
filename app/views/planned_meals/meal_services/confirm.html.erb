@@ -1,0 +1,23 @@
+<% content_for :title, t(".title", meal: @meal_label) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading",
+        title: t(".heading", meal: enum_label(@planned_meal, :meal), main: @serving.main_count, alternative: @serving.alternative_count) %>
+    </header>
+    <section class="space-y-6">
+      <p class="text-sm leading-6">
+        <%= t(".summary_html", meal: @meal_label, home: @home.name,
+          main: tag.strong(@planned_meal.main_recipe.name), alternative: tag.strong(@planned_meal.alternative_recipe.name)) %>
+      </p>
+      <p class="text-sm text-muted-foreground"><%= t(".once") %></p>
+      <div class="content-actions">
+        <%= link_to t(".yes"), options_planned_meal_meal_service_path(@planned_meal, meal_serving: {diners_main: @serving.diners_main, diners_alternative: @serving.diners_alternative}), class: "btn" %>
+        <%= link_to t(".change_counts"), new_planned_meal_meal_service_path(@planned_meal, meal_serving: {diners_main: @serving.diners_main, diners_alternative: @serving.diners_alternative}),
+          class: "btn", data: {variant: "outline"} %>
+        <%= link_to t(".cancel"), home_path(@home), class: "btn", data: {variant: "ghost"} %>
+      </div>
+    </section>
+  </article>
+</section>

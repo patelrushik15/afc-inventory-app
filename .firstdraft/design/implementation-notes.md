@@ -23,9 +23,23 @@ resident records; the census is a head count.
 - First Draft defects fixed in generated specs: recipes create examples signed in a user owning no home (403 under
   the own-homes rule); planned_meals/change_requests create example proposed no recipe (contradicts
   proposes_a_recipe). Test data fixed, assertions kept.
-- Remaining: the custom flows below (dashboard, Meal Served, weekly grid/print, standard-week copy, list generation
-  and optimizer, order receipt/split/cancel form, recipe import, reports, ordering rules, inventory grouping, staff,
-  screen integration).
+- Written (batch 2, uncommitted): home dashboard (today's meals, waiting for approval for House Manager/Owner,
+  census, recent logs, quick actions that open the log form with Used or Received chosen); Meal Served flow
+  (`/planned_meals/:id/meal_service/new` → `confirm` → `options` → `usage`, `MealServing` scales and logs through the
+  InventoryLog on-hand callbacks in one transaction); weekly menu day-by-meal grid with Request change links and
+  `/weekly_menus/:id/print` (print CSS hides the app header and footer); creating a home's weekly menu with a standard
+  week copies its standard meals (`WeeklyMenu#save_with_standard_meals`).
+- Decisions (batch 2): the Meal Served steps are separate pages that carry the counts (and Edit's rows) in the query
+  string, so nothing is stored until Log Usage and every step works without JavaScript; Edit's Add appends a row
+  (adding an item already listed logs two entries) and lists the home owner's whole catalog; logging with every row
+  removed marks the meal served with no logs; a planned meal on any day can be served (no "today only" check; see the
+  open question); "today" and the served time use the app's time zone, which is still Rails' default UTC; copying a
+  standard week does not require week_of to be a Monday (the grid shows dates only for a Monday week).
+- First Draft defect: the generated home page read the signed-in User's owned_homes once per staff row when a home has
+  two or more staff (`rspec ./spec/requests/homes_spec.rb:290` raised Bullet); the staff list now preloads
+  `user: :owned_homes`.
+- Remaining: the custom flows below (list generation and optimizer, order receipt/split/cancel form, recipe import,
+  reports, ordering rules, inventory grouping, staff, home switcher, screen integration).
 
 ### Home dashboard (custom page, `sketches/home.html`)
 Compose the generated Home details page into a dashboard for one home: today's meals (main and alternative) from the
@@ -236,6 +250,8 @@ here.
 - Used more than on hand: refuse or clamp at 0?
 - Default of 1 planned alternative diner when a meal slot has no history (owner may change it later).
 - Meal Served: whether serving should also be allowed for past days, and whether rounding to 2 decimals suits counting units like dozen.
+- Time zone: the app runs on UTC, so "today's meals" and served times follow UTC until `config.time_zone` is set to the
+  homes' zone (the seeds use -05:00).
 - Split receipt: should a delivery larger than the remaining amount be accepted?
 - Expected weekly usage for food items: also added to shopping lists when set (assumed yes).
 - Should shopping-list lines be editable only while the list is Draft? (Plan allows House Manager/Owner edits any time.)

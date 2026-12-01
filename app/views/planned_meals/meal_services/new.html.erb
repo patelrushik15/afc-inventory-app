@@ -1,0 +1,41 @@
+<% content_for :title, t(".title", meal: @meal_label) %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", meal: enum_label(@planned_meal, :meal).downcase),
+        description: t(".context", meal: @meal_label, home: @home.name) %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= form_with model: @serving, scope: :meal_serving, url: confirm_planned_meal_meal_service_path(@planned_meal),
+        method: :post, html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <% if @serving.errors[:base].any? %>
+          <div class="alert" data-variant="destructive" role="alert" id="<%= form.field_id(:base, :errors) %>">
+            <p><%= @serving.errors.full_messages_for(:base).to_sentence %></p>
+          </div>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :diners_main do |aria| %>
+          <%= form.label :diners_main, t("planned_meals.meal_services.new.main_label", recipe: @planned_meal.main_recipe.name), class: "label" %>
+          <%= form.number_field :diners_main, min: 0, step: 1, required: true, inputmode: "numeric", class: "input w-full", aria: %>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :diners_alternative do |aria| %>
+          <%= form.label :diners_alternative, t("planned_meals.meal_services.new.alternative_label", recipe: @planned_meal.alternative_recipe.name), class: "label" %>
+          <%= form.number_field :diners_alternative, min: 0, step: 1, required: true, inputmode: "numeric",
+            placeholder: t("planned_meals.meal_services.new.required"), class: "input w-full", aria: %>
+        <% end %>
+        <p class="text-sm text-muted-foreground">
+          <% if @census_count %>
+            <%= t(".census_hint", count: @census_count) %>
+          <% else %>
+            <%= t(".no_census_hint") %>
+          <% end %>
+        </p>
+
+        <div class="form-actions">
+          <%= form.button t(".continue"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".cancel"), home_path(@home), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>

@@ -1,0 +1,41 @@
+<%# locals: (change_requests:, shopping_lists:) %>
+<section class="card scaffold-card" aria-labelledby="waiting-for-approval-heading">
+  <header>
+    <h2 id="waiting-for-approval-heading"><%= t("homes.waiting_for_approval.heading") %></h2>
+    <span class="badge"><%= change_requests.size + shopping_lists.size %></span>
+  </header>
+  <section class="record-list-body">
+    <% if change_requests.any? || shopping_lists.any? %>
+      <ul class="item-group record-list" aria-label="<%= t("homes.waiting_for_approval.heading") %>">
+        <% change_requests.each do |change_request| %>
+          <% planned_meal = change_request.planned_meal %>
+          <% proposals = [] %>
+          <% proposals << t("homes.waiting_for_approval.as_main", recipe: change_request.proposed_main_recipe.name) if change_request.proposed_main_recipe %>
+          <% proposals << t("homes.waiting_for_approval.as_alternative", recipe: change_request.proposed_alternative_recipe.name) if change_request.proposed_alternative_recipe %>
+          <li id="<%= dom_id(change_request, :waiting) %>">
+            <%= link_to menu_change_request_path(change_request), class: "item record-list-item" do %>
+              <section>
+                <span class="record-list-title">
+                  <%= t("homes.waiting_for_approval.change_request", day: enum_label(planned_meal, :day), meal: enum_label(planned_meal, :meal).downcase, proposal: proposals.to_sentence) %>
+                </span>
+                <span class="block text-sm text-muted-foreground"><%= change_request.requested_by.name %> · <%= change_request.reason %></span>
+              </section>
+            <% end %>
+          </li>
+        <% end %>
+        <% shopping_lists.each do |shopping_list| %>
+          <li id="<%= dom_id(shopping_list, :waiting) %>">
+            <%= link_to shopping_list_path(shopping_list), class: "item record-list-item" do %>
+              <section>
+                <span class="record-list-title"><%= t("homes.waiting_for_approval.shopping_list", week: l(shopping_list.week_of, format: :month_day)) %></span>
+                <span class="block text-sm text-muted-foreground"><%= t("homes.waiting_for_approval.shopping_list_detail", count: shopping_list.lines.size) %></span>
+              </section>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="p-6 text-sm text-muted-foreground"><%= t("homes.waiting_for_approval.empty") %></p>
+    <% end %>
+  </section>
+</section>

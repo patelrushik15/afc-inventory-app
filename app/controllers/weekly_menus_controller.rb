@@ -1,11 +1,11 @@
 class WeeklyMenusController < ApplicationController
   PAGE_LIMIT = 24
 
-  before_action :authenticate, only: %i[index show edit update destroy]
+  before_action :authenticate, only: %i[index show print edit update destroy]
   before_action :set_weekly_menu, only: %i[edit update destroy edit_standard_week_options]
   verify_authorized
   skip_verify_authorized only: %i[index]
-  verify_authorized_scoped only: %i[index show]
+  verify_authorized_scoped only: %i[index show print]
 
   def index
     relation = authorized_scope(WeeklyMenu.all, type: :active_record_relation, as: :read, with: WeeklyMenuPolicy).newest_first.preload({home: :memberships})
@@ -15,9 +15,16 @@ class WeeklyMenusController < ApplicationController
   def show
     @weekly_menu = authorized_scope(WeeklyMenu.all, type: :active_record_relation, as: :read, with: WeeklyMenuPolicy).preload({home: :memberships}, {standard_week: {owner: {owned_homes: :memberships}}}).find(params.expect(:id))
     authorize! @weekly_menu, to: :read?, with: WeeklyMenuPolicy
-    @planned_meals_pagy, @planned_meals = pagy(:countless, authorized_scope(@weekly_menu.planned_meals, type: :active_record_relation, as: :read, with: PlannedMealPolicy).order(:id).preload({alternative_recipe: [{created_by: {owned_homes: :memberships}}, {home: :memberships}]}, {main_recipe: [{created_by: {owned_homes: :memberships}}, {home: :memberships}]}), page: 1, limit: 5)
+    load_menu_grid
     new_planned_meal = @weekly_menu.planned_meals.build
     @can_create_planned_meals = allowed_to?(:manage?, new_planned_meal, with: PlannedMealPolicy)
+  end
+
+  # Printer-friendly table of the week for any staff member of the home.
+  def print
+    @weekly_menu = authorized_scope(WeeklyMenu.all, type: :active_record_relation, as: :read, with: WeeklyMenuPolicy).preload(:home).find(params.expect(:id))
+    authorize! @weekly_menu, to: :read?, with: WeeklyMenuPolicy
+    load_menu_grid
   end
 
   def edit
@@ -57,6 +64,14 @@ class WeeklyMenusController < ApplicationController
   end
 
   private
+
+  # A week has at most one planned meal per day and meal (28), so the grid loads them all.
+  def load_menu_grid
+    @meals_by_day = authorized_scope(@weekly_menu.planned_meals, type: :active_record_relation, as: :read, with: PlannedMealPolicy)
+      .preload(:main_recipe, :alternative_recipe, :change_requests)
+      .group_by(&:day)
+      .transform_values { |meals| meals.sort_by { |meal| PlannedMeal.meals.keys.index(meal.meal) } }
+  end
 
   def set_weekly_menu
     @weekly_menu = authorized_scope(WeeklyMenu.all, type: :active_record_relation, as: :manage, with: WeeklyMenuPolicy).preload({home: :memberships}).find(params.expect(:id))

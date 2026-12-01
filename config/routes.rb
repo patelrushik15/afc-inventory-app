@@ -57,10 +57,19 @@ Rails.application.routes.draw do
   end
   resources :standard_meals, only: %i[show edit update destroy]
   resources :weekly_menus, only: %i[index show edit update destroy] do
+    get :print, on: :member
     resources :planned_meals, only: %i[index new create], module: :weekly_menus
   end
   resources :planned_meals, only: %i[show edit update destroy] do
     resources :change_requests, only: %i[index new create], module: :planned_meals
+    # Meal Served flow: diners → confirm → options (Log Usage or Edit) → Edit usage. Only create saves.
+    resource :meal_service, only: %i[new create], module: :planned_meals do
+      post :confirm, action: :check
+      get :confirm
+      get :options
+      get :usage
+      post :usage, action: :revise_usage
+    end
   end
   resources :meal_services, only: %i[show edit update destroy] do
     resources :usage_logs, only: %i[index], module: :meal_services

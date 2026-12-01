@@ -37,4 +37,26 @@ RSpec.describe WeeklyMenu, type: :model do
     expect(Recipe.exists?(retained_main_recipe.id)).to be(true)
     expect(Recipe.exists?(retained_alternative_recipe.id)).to be(true)
   end
+
+  describe "#save_with_standard_meals" do
+    it "creates one planned meal per standard meal with the same day, meal, main, and alternative" do
+      standard_week = create(:standard_week)
+      meals = create_list(:standard_meal, 2, standard_week:)
+      menu = build(:weekly_menu, standard_week:)
+
+      expect(menu.save_with_standard_meals).to be(true)
+
+      expect(menu.planned_meals.order(:id).map { |meal| [meal.day, meal.meal, meal.main_recipe_id, meal.alternative_recipe_id] })
+        .to eq(meals.map { |meal| [meal.day, meal.meal, meal.main_recipe_id, meal.alternative_recipe_id] })
+    end
+
+    it "saves nothing when the menu is invalid" do
+      standard_week = create(:standard_week)
+      create(:standard_meal, standard_week:)
+      menu = build(:weekly_menu, standard_week:, week_of: nil)
+
+      expect(menu.save_with_standard_meals).to be(false)
+      expect(PlannedMeal.count).to eq(0)
+    end
+  end
 end

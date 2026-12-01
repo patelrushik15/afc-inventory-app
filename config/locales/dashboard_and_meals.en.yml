@@ -1,0 +1,137 @@
+---
+en:
+  date:
+    formats:
+      long_weekday: "%A, %B %-d, %Y"
+      month_day: "%b %-d"
+  time:
+    formats:
+      clock: "%-l:%M %p"
+  activemodel:
+    attributes:
+      meal_serving:
+        diners_main: Main meal diners
+        diners_alternative: Alternative diners
+    errors:
+      models:
+        meal_serving:
+          attributes:
+            base:
+              no_diners: Enter at least one diner
+              already_served: This meal was already marked served.
+  meal_serving:
+    log_note: "%{day} %{meal} served"
+  homes:
+    show:
+      dashboard:
+        residents:
+          one: "%{count} resident"
+          other: "%{count} residents"
+        log_usage: Log usage
+        log_received: Log received
+        this_week: This week's menu
+        census_since: Residents since %{date} · recorded by %{name}
+    todays_meals:
+      heading: Today's meals
+      print: Print
+      alternative: "Alternative:"
+      change_requests_waiting:
+        one: 1 change request waiting
+        other: "%{count} change requests waiting"
+      served: Served ✓ %{time} by %{name}
+      meal_served: Meal Served
+      meal_served_for: ": %{meal}"
+      none_today: No meals are planned for today.
+      no_menu: This week has no weekly menu yet.
+    waiting_for_approval:
+      heading: Waiting for approval
+      as_main: "%{recipe} as main"
+      as_alternative: "%{recipe} as alternative"
+      change_request: "%{day} %{meal}: %{proposal}"
+      shopping_list: Shopping list for week of %{week}
+      shopping_list_detail:
+        zero: Draft · no items to order
+        one: Draft · 1 item to order
+        other: Draft · %{count} items to order
+      empty: Nothing is waiting for approval.
+  weekly_menus:
+    day_heading: "%{day}, %{date}"
+    show:
+      print: Print menu
+      copied_from: Copied from %{standard_week} of the standard menu cycle. Changes here affect only %{home}.
+      home_only: Changes here affect only %{home}.
+      all_meals: All planned meals
+    menu_grid:
+      alternative: "Alternative:"
+      change_requested: Change requested
+      request_change: Request change
+      request_change_for: ": %{day} %{meal}"
+      not_planned: No meals planned yet.
+    print:
+      title: "Print: %{home} menu, week of %{week}"
+      heading: "Print: %{home} menu"
+      description: Week of %{week} · main and alternative for each meal
+      back: Back to menu
+      caption: "%{home} menu for the week of %{week}"
+      or: or %{recipe}
+      not_planned: Not planned
+      empty: No meals planned for this week yet.
+  planned_meals:
+    meal_services:
+      meal_label: "%{day} %{meal}"
+      already_served: "%{meal} was already marked served."
+      new:
+        title: Who ate %{meal}?
+        heading: Who ate %{meal}?
+        context: "%{meal} at %{home}"
+        main_label: "Eating the main meal: %{recipe}"
+        alternative_label: "Eating the alternative: %{recipe}"
+        required: Required
+        census_hint:
+          one: "Census: 1 resident. Lower the main count for anyone who took the alternative."
+          other: "Census: %{count} residents. Lower the main count for anyone who took the alternative."
+        no_census_hint: No census is recorded yet. Enter how many ate each recipe.
+        continue: Continue
+        cancel: Cancel
+      confirm:
+        title: Confirm %{meal}
+        heading: "%{meal} served to %{main} (main) + %{alternative} (alternative)?"
+        summary_html: "%{meal} at %{home}: %{main}, alternative %{alternative}."
+        once: A meal can be marked served once.
+        "yes": Yes, it was served
+        change_counts: Change counts
+        cancel: Cancel
+      options:
+        title: Log usage for %{meal}
+        heading: "%{meal} served"
+        intro: "Remove what this meal used from %{home} inventory:"
+        rows_label: Ingredients used
+        no_rows: These recipes list no ingredients, so nothing will be removed from inventory.
+        log_usage: Log Usage
+        edit: Edit
+        cancel: Cancel
+        hint:
+          zero: Log Usage marks the meal served without removing anything from inventory.
+          one: Log Usage records 1 used entry tied to this meal and lowers on hand.
+          other: Log Usage records %{count} used entries tied to this meal and lowers on hand.
+      usage:
+        title: Edit usage for %{meal}
+        heading: Edit usage · %{meal}
+        description: "%{home} · %{main} for %{main_count}, %{alternative} for %{alternative_count}"
+        rows_heading: Ingredients used
+        quantity_label: Quantity of %{item}
+        remove: Remove
+        no_rows: No ingredients. Add one below, or log the meal with nothing used.
+        add_heading: Add ingredient
+        add_item_label: Supply item to add
+        add_prompt: Choose a supply item
+        add_quantity_label: Quantity to add
+        add_quantity_placeholder: Qty
+        add: Add
+        notice: A quantity larger than on hand is refused and shown on its row.
+        log_usage: Log usage
+        back: Back
+        cancel: Cancel
+      create:
+        success: "%{meal} marked served and usage logged."
+        refused: "Nothing was logged: %{item} %{problem}. Use Edit to change the quantities."

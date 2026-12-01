@@ -1,0 +1,38 @@
+<% content_for :title, t(".title", meal: @meal_label) %>
+<% counts = {diners_main: @serving.diners_main, diners_alternative: @serving.diners_alternative} %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", meal: enum_label(@planned_meal, :meal)) %>
+    </header>
+    <section class="space-y-6">
+      <% if @refusal %>
+        <div class="alert" data-variant="destructive" role="alert">
+          <p><%= @refusal %></p>
+        </div>
+      <% end %>
+      <p class="text-sm text-muted-foreground"><%= t(".intro", home: @home.name) %></p>
+      <% if @rows.any? %>
+        <ul class="usage-rows" aria-label="<%= t(".rows_label") %>">
+          <% @rows.each do |row| %>
+            <li>
+              <span class="font-medium"><%= row.supply_item.name %></span>
+              <span class="tabular-nums"><strong><%= quantity_text(row.quantity) %></strong> <%= row.supply_item.unit %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm"><%= t(".no_rows") %></p>
+      <% end %>
+      <div class="content-actions">
+        <%= button_to t(".log_usage"), planned_meal_meal_service_path(@planned_meal), params: {meal_serving: counts},
+          method: :post, class: "btn", form_class: "contents" %>
+        <%= link_to t(".edit"), usage_planned_meal_meal_service_path(@planned_meal, meal_serving: counts),
+          class: "btn", data: {variant: "outline"} %>
+        <%= link_to t(".cancel"), home_path(@home), class: "btn", data: {variant: "ghost"} %>
+      </div>
+      <p class="text-sm text-muted-foreground"><%= t(".hint", count: @rows.size) %></p>
+    </section>
+  </article>
+</section>

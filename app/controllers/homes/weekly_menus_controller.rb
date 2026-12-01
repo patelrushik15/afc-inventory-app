@@ -25,7 +25,7 @@ class Homes::WeeklyMenusController < ApplicationController
     @weekly_menu = @home.weekly_menus.build(weekly_menu_params)
     authorize! @weekly_menu, to: :manage?, with: WeeklyMenuPolicy
     @weekly_menu.standard_week = authorized_scope(StandardWeek.all, type: :active_record_relation, as: :read, with: StandardWeekPolicy).find(weekly_menu_params[:standard_week_id]) if weekly_menu_params[:standard_week_id].present?
-    if @weekly_menu.save
+    if @weekly_menu.save_with_standard_meals
       redirect_to home_weekly_menus_path(@home), status: :see_other,
         success: t(".success")
     else

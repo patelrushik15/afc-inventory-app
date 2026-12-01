@@ -1,0 +1,82 @@
+<% content_for :title, t(".title", meal: @meal_label) %>
+<% counts = {diners_main: @serving.diners_main, diners_alternative: @serving.diners_alternative} %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading", meal: @meal_label),
+        description: t(".description", home: @home.name, main: @planned_meal.main_recipe.name, main_count: @serving.main_count,
+          alternative: @planned_meal.alternative_recipe.name, alternative_count: @serving.alternative_count) %>
+    </header>
+    <section class="space-y-6">
+      <h2 class="text-base font-semibold"><%= t(".rows_heading") %></h2>
+      <%= form_with url: planned_meal_meal_service_path(@planned_meal), method: :post, scope: :meal_serving,
+        html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <%= form.hidden_field :diners_main, value: @serving.diners_main %>
+        <%= form.hidden_field :diners_alternative, value: @serving.diners_alternative %>
+        <%= form.hidden_field :edited, value: 1 %>
+        <% if @serving.errors[:base].any? %>
+          <div class="alert" data-variant="destructive" role="alert">
+            <p><%= @serving.errors.full_messages_for(:base).to_sentence %></p>
+          </div>
+        <% end %>
+        <%# Enter in a quantity logs the rows rather than pressing the first row's Remove. %>
+        <%= form.button t(".log_usage"), class: "sr-only", tabindex: -1, aria: {hidden: true} %>
+        <% if @rows.any? %>
+          <ul class="usage-rows" aria-label="<%= t(".rows_heading") %>">
+            <% @rows.each_with_index do |row, index| %>
+              <% field_id = "meal_serving_rows_#{index}_quantity" %>
+              <% error_id = "#{field_id}_errors" %>
+              <li id="usage_row_<%= index %>">
+                <span class="min-w-0">
+                  <span class="font-medium"><%= row.supply_item.name %></span>
+                  <% if (sources = @sources[row.supply_item.id]).present? %>
+                    <span class="text-sm text-muted-foreground"> · <%= sources.to_sentence %></span>
+                  <% end %>
+                </span>
+                <span class="content-actions">
+                  <%= hidden_field_tag "meal_serving[rows][#{index}][supply_item_id]", row.supply_item.id, id: nil %>
+                  <label class="sr-only" for="<%= field_id %>"><%= t(".quantity_label", item: row.supply_item.name) %></label>
+                  <%= number_field_tag "meal_serving[rows][#{index}][quantity]", quantity_text(row.quantity), id: field_id,
+                    step: "any", min: 0, autocomplete: "off", class: "input w-28",
+                    aria: (row.errors.any? ? {invalid: true, describedby: error_id} : nil) %>
+                  <span class="text-sm"><%= row.supply_item.unit %></span>
+                  <%= button_tag type: "submit", name: "remove", value: index,
+                    formaction: usage_planned_meal_meal_service_path(@planned_meal), formnovalidate: true,
+                    class: "btn", data: {size: "sm", variant: "ghost"} do %>
+                    <%= t(".remove") %><span class="sr-only"> <%= row.supply_item.name %></span>
+                  <% end %>
+                </span>
+                <%= render "shared/ui/field_errors", errors: row.errors.map { |message| "#{row.supply_item.name}: #{message}" }, id: error_id %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-sm"><%= t(".no_rows") %></p>
+        <% end %>
+
+        <fieldset class="usage-add">
+          <legend class="label"><%= t(".add_heading") %></legend>
+          <div class="content-actions">
+            <label class="sr-only" for="meal_serving_add_supply_item_id"><%= t(".add_item_label") %></label>
+            <%= form.select :add_supply_item_id, @add_options, {include_blank: t(".add_prompt")}, class: "select" %>
+            <label class="sr-only" for="meal_serving_add_quantity"><%= t(".add_quantity_label") %></label>
+            <%= form.number_field :add_quantity, step: "any", min: 0, placeholder: t(".add_quantity_placeholder"), class: "input w-28" %>
+            <%= button_tag t(".add"), type: "submit", name: "add", value: 1,
+              formaction: usage_planned_meal_meal_service_path(@planned_meal), formnovalidate: true,
+              class: "btn", data: {size: "sm", variant: "outline"} %>
+          </div>
+        </fieldset>
+
+        <p class="text-sm text-muted-foreground"><%= t(".notice") %></p>
+
+        <div class="form-actions">
+          <%= form.button t(".log_usage"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".back"), options_planned_meal_meal_service_path(@planned_meal, meal_serving: counts),
+            class: "btn", data: {variant: "outline", size: "lg"} %>
+          <%= link_to t(".cancel"), home_path(@home), class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>

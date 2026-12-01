@@ -1,0 +1,30 @@
+<%# locals: (weekly_menu:, meals_by_day:) %>
+<div class="menu-grid">
+  <% PlannedMeal.days.keys.each_with_index do |day, index| %>
+    <% meals = meals_by_day.fetch(day, []) %>
+    <section class="menu-day" aria-labelledby="<%= dom_id(weekly_menu, "day_#{day}") %>">
+      <h3 id="<%= dom_id(weekly_menu, "day_#{day}") %>"><%= weekly_menu_day_heading(weekly_menu, day, index) %></h3>
+      <% if meals.any? %>
+        <ul class="menu-day-meals">
+          <% meals.each do |planned_meal| %>
+            <li id="<%= dom_id(planned_meal, :grid) %>" class="menu-meal">
+              <%= link_to planned_meal_path(planned_meal), class: "meal-summary" do %>
+                <span class="meal-name"><%= enum_label(planned_meal, :meal) %></span>
+                <span class="meal-main"><%= planned_meal.main_recipe.name %></span>
+                <span class="meal-alternative"><%= t("weekly_menus.menu_grid.alternative") %> <strong><%= planned_meal.alternative_recipe.name %></strong></span>
+                <% if planned_meal.change_requests.any?(&:requested?) %>
+                  <span class="meal-note"><%= t("weekly_menus.menu_grid.change_requested") %></span>
+                <% end %>
+              <% end %>
+              <%= link_to new_planned_meal_change_request_path(planned_meal), class: "btn", data: {size: "xs", variant: "link"} do %>
+                <%= t("weekly_menus.menu_grid.request_change") %><span class="sr-only"><%= t("weekly_menus.menu_grid.request_change_for", day: t("enums.planned_meal.day.#{day}"), meal: enum_label(planned_meal, :meal)) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm text-muted-foreground"><%= t("weekly_menus.menu_grid.not_planned") %></p>
+      <% end %>
+    </section>
+  <% end %>
+</div>

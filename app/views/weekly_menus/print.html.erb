@@ -1,0 +1,48 @@
+<% content_for :title, t(".title", home: @weekly_menu.home.name, week: l(@weekly_menu.week_of, format: :long)) %>
+
+<section class="page-section content-wide space-y-6 hotwire-native:py-6 print:py-0">
+  <header class="page-header print:mb-4">
+    <%= render "shared/ui/page_heading", title: t(".heading", home: @weekly_menu.home.name),
+      description: t(".description", week: l(@weekly_menu.week_of, format: :long)) %>
+    <div class="content-actions print:hidden">
+      <%= render "shared/ui/back", url: weekly_menu_path(@weekly_menu), label: t(".back") %>
+    </div>
+  </header>
+  <% days = PlannedMeal.days.keys.select { |day| @meals_by_day.key?(day) } %>
+  <% meals = PlannedMeal.meals.keys.select { |meal| @meals_by_day.values.flatten.any? { |planned_meal| planned_meal.meal == meal } } %>
+  <% if days.empty? %>
+    <%= render "shared/ui/empty_state", title: t(".empty") %>
+  <% else %>
+  <div class="print-sheet">
+    <table class="table">
+      <caption class="sr-only"><%= t(".caption", home: @weekly_menu.home.name, week: l(@weekly_menu.week_of, format: :long)) %></caption>
+      <thead>
+        <tr>
+          <th scope="col"><%= PlannedMeal.human_attribute_name(:meal) %></th>
+          <% days.each do |day| %>
+            <th scope="col"><%= weekly_menu_day_heading(@weekly_menu, day, PlannedMeal.days.keys.index(day)) %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% meals.each do |meal| %>
+          <tr>
+            <th scope="row"><%= t("enums.planned_meal.meal.#{meal}") %></th>
+            <% days.each do |day| %>
+              <% planned_meal = @meals_by_day.fetch(day, []).find { |candidate| candidate.meal == meal } %>
+              <td>
+                <% if planned_meal %>
+                  <%= planned_meal.main_recipe.name %>
+                  <span class="block text-muted-foreground"><%= t(".or", recipe: planned_meal.alternative_recipe.name) %></span>
+                <% else %>
+                  <span class="text-muted-foreground"><%= t(".not_planned") %></span>
+                <% end %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% end %>
+</section>

@@ -287,4 +287,63 @@ RSpec.describe "WeeklyMenu", type: :request do
     }.not_to change { WeeklyMenu.exists?(record.id) }
     expect(response).to have_http_status(:not_found)
   end
+
+  describe "menu grid and print view" do
+    def maple_week
+      owner = create(:user)
+      home = create(:home, owner:, name: "Maple House")
+      caregiver = create(:membership, home:, role: "caregiver").user
+      recipe = ->(name) { create(:recipe, created_by: owner, name:) }
+      menu = create(:weekly_menu, home:, week_of: Date.new(2026, 12, 7))
+      dinner = create(:planned_meal, weekly_menu: menu, day: "monday", meal: "dinner", main_recipe: recipe.call("Turkey chili (Maple, mild)"), alternative_recipe: recipe.call("Cheesy pasta bake"))
+      breakfast = create(:planned_meal, weekly_menu: menu, day: "monday", meal: "breakfast", main_recipe: recipe.call("Overnight oats"), alternative_recipe: recipe.call("Veggie scrambled eggs"))
+      tuesday = create(:planned_meal, weekly_menu: menu, day: "tuesday", meal: "dinner", main_recipe: recipe.call("Cheesy pasta bake"), alternative_recipe: recipe.call("Veggie scrambled eggs"))
+      create(:menu_change_request, planned_meal: dinner, requested_by: caregiver)
+      {home:, caregiver:, menu:, dinner:, breakfast:, tuesday:}
+    end
+
+    it "show lays the week out by day and meal with a Request change link on each meal" do
+      week = maple_week
+      post "/login", params: {email: week[:caregiver].email, password: "a sufficiently long password"}
+      get weekly_menu_path(week[:menu])
+
+      expect(response).to have_http_status(:ok)
+      monday = response.parsed_body.at_css("[aria-labelledby='#{dom_id(week[:menu], "day_monday")}']")
+      expect(monday.at_css("h3").text).to eq("Monday, Dec 7")
+      expect(monday.css("li.menu-meal").pluck("id")).to eq([dom_id(week[:breakfast], :grid), dom_id(week[:dinner], :grid)])
+      dinner = monday.at_css("##{dom_id(week[:dinner], :grid)}")
+      expect(dinner.text.squish).to include("Dinner Turkey chili (Maple, mild) Alternative: Cheesy pasta bake Change requested")
+      expect(dinner.at_css("a[href='#{new_planned_meal_change_request_path(week[:dinner])}']").text.squish).to eq("Request change: Monday Dinner")
+      expect(response.parsed_body.at_css("[aria-labelledby='#{dom_id(week[:menu], "day_wednesday")}']").text).to include("No meals planned yet.")
+      expect(response.parsed_body.at_css("a[href='#{print_weekly_menu_path(week[:menu])}']")).to be_present
+    end
+
+    it "print shows a table of the planned days and meals to any staff member" do
+      week = maple_week
+      post "/login", params: {email: week[:caregiver].email, password: "a sufficiently long password"}
+      get print_weekly_menu_path(week[:menu])
+
+      expect(response).to have_http_status(:ok)
+      table = response.parsed_body.at_css(".print-sheet table")
+      expect(table.css("thead th").map(&:text)).to eq(["Meal", "Monday, Dec 7", "Tuesday, Dec 8"])
+      rows = table.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
+      expect(rows).to eq([
+        ["Breakfast", "Overnight oats or Veggie scrambled eggs", "Not planned"],
+        ["Dinner", "Turkey chili (Maple, mild) or Cheesy pasta bake", "Cheesy pasta bake or Veggie scrambled eggs"]
+      ])
+    end
+
+    it "print sends a guest to sign in" do
+      week = maple_week
+      get print_weekly_menu_path(week[:menu])
+      expect(response).to redirect_to("/login")
+    end
+
+    it "print refuses someone who is not staff of the home" do
+      week = maple_week
+      post "/login", params: {email: create(:user).email, password: "a sufficiently long password"}
+      get print_weekly_menu_path(week[:menu])
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

@@ -1,8 +1,30 @@
 <% descriptor = @home.name %>
 <% content_for :title, t(".title", descriptor: descriptor) %>
 
-<section class="page-section content-detail hotwire-native:py-6">
+<section class="page-section content-wide space-y-6 hotwire-native:py-6">
   <%= render "home", home: @home %>
+  <div class="dashboard-head">
+    <p class="text-sm text-muted-foreground">
+      <%= l(@today, format: :long_weekday) %>
+      <% if @current_census %>
+        · <%= t(".dashboard.residents", count: @current_census.resident_count) %>
+      <% end %>
+    </p>
+    <div class="content-actions">
+      <% if @can_create_inventory_logs %>
+        <%= link_to t(".dashboard.log_usage"), new_home_inventory_log_path(@home, kind: "used"), class: "btn", data: {variant: "outline"} %>
+        <%= link_to t(".dashboard.log_received"), new_home_inventory_log_path(@home, kind: "received"), class: "btn", data: {variant: "outline"} %>
+      <% end %>
+      <% if @current_weekly_menu %>
+        <%= link_to t(".dashboard.this_week"), weekly_menu_path(@current_weekly_menu), class: "btn" %>
+      <% end %>
+    </div>
+  </div>
+  <div class="dashboard-grid">
+  <%= render "homes/todays_meals", home: @home, weekly_menu: @current_weekly_menu, planned_meals: @todays_meals %>
+  <% if @can_approve %>
+    <%= render "homes/waiting_for_approval", change_requests: @waiting_change_requests, shopping_lists: @waiting_shopping_lists %>
+  <% end %>
   <section class="card scaffold-card" aria-labelledby="weekly-menus-collection">
     <header>
       <h2 id="weekly-menus-collection"><%= Home.human_attribute_name(:weekly_menus) %></h2>
@@ -75,6 +97,14 @@
         <% end %>
       </div>
     </header>
+    <% if @current_census %>
+      <section class="census-summary">
+        <p class="stat-value"><%= @current_census.resident_count %></p>
+        <p class="text-sm text-muted-foreground">
+          <%= t(".dashboard.census_since", date: l(@current_census.effective_on, format: :long), name: @current_census.recorded_by.name) %>
+        </p>
+      </section>
+    <% end %>
     <section class="record-list-body">
       <% if @census_entries.any? %>
         <ul class="item-group record-list" aria-label="<%= Home.human_attribute_name(:census_entries) %>">
@@ -270,4 +300,5 @@
       <% end %>
     </section>
   </section>
+  </div>
 </section>

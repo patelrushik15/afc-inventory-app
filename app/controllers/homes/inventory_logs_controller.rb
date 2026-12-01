@@ -18,6 +18,8 @@ class Homes::InventoryLogsController < ApplicationController
     authorize! @home, to: :read?, with: HomePolicy
     @inventory_log = @home.inventory_logs.build
     @inventory_log.logged_by = current_account
+    # The dashboard's Log usage and Log received open this form with the kind chosen.
+    @inventory_log.kind = params[:kind] if InventoryLog.kinds.key?(params[:kind])
     authorize! @inventory_log, to: :read?, with: InventoryLogPolicy
     load_reference_options
   end
