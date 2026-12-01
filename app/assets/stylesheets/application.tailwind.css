@@ -472,11 +472,12 @@ a.record-list-item:is(:hover, :focus-visible) .record-list-details :is(dt, .text
   }
 
   .app-navigation-desktop {
-    @apply block overflow-x-auto;
+    @apply block;
   }
 
+  /* Wrap instead of scrolling so every link (Account, Sign out) stays visible at laptop widths. */
   .app-navigation .app-navigation-content ul {
-    @apply w-max min-w-full flex-row flex-nowrap items-center justify-end;
+    @apply flex-row flex-wrap items-center justify-end;
   }
 
   .app-navigation .app-navigation-content .btn {
