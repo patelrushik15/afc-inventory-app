@@ -4,22 +4,22 @@ require "time"
 
 dana = User.find_or_initialize_by(email: "dana@example.com")
 dana.assign_attributes(name: "Dana Okafor", account_status: 2)
-dana.password = "a development passphrase" if dana.new_record? || !dana.password?
+dana.password = "devpass" if dana.new_record? || !dana.password?
 dana.save!
 
 carlos = User.find_or_initialize_by(email: "carlos@example.com")
 carlos.assign_attributes(name: "Carlos Rivera", account_status: 2)
-carlos.password = "a development passphrase" if carlos.new_record? || !carlos.password?
+carlos.password = "devpass" if carlos.new_record? || !carlos.password?
 carlos.save!
 
 priya = User.find_or_initialize_by(email: "priya@example.com")
 priya.assign_attributes(name: "Priya Shah", account_status: 2)
-priya.password = "a development passphrase" if priya.new_record? || !priya.password?
+priya.password = "devpass" if priya.new_record? || !priya.password?
 priya.save!
 
 marcus = User.find_or_initialize_by(email: "marcus@example.com")
 marcus.assign_attributes(name: "Marcus Lee", account_status: 2)
-marcus.password = "a development passphrase" if marcus.new_record? || !marcus.password?
+marcus.password = "devpass" if marcus.new_record? || !marcus.password?
 marcus.save!
 
 maple = Home.find_or_create_by!(name: "Maple House", owner: dana)

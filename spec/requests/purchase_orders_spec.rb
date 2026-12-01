@@ -141,7 +141,7 @@ RSpec.describe "PurchaseOrder", type: :request do
     expect(response).to have_http_status(:not_found)
   end
 
-  it "receive_part moves status from placed to partially_received" do
+  it "receive_part sends the person to Split Receipt without changing the order" do
     user = create(:user)
     related_home = create(:home, owner: user)
     record = create(:purchase_order, home: related_home)
@@ -149,9 +149,9 @@ RSpec.describe "PurchaseOrder", type: :request do
     post "/login", params: {email: user.email, password: "a sufficiently long password"}
     expect(response).to have_http_status(:redirect)
     patch receive_part_purchase_order_path(record)
+    expect(response).to redirect_to(new_purchase_order_split_receipt_path(record))
     expect(response).to have_http_status(:see_other)
-    expect(flash[:success]).to be_present
-    expect(record.reload.status).to eq("partially_received")
+    expect(record.reload.status).to eq("placed")
     follow_redirect!
     expect(response).to have_http_status(:ok)
   end
@@ -281,24 +281,22 @@ RSpec.describe "PurchaseOrder", type: :request do
     expect(record.reload.status).to eq("pending")
   end
 
-  it "cancel moves status from pending to cancelled once the reason is saved" do
+  it "cancel sends the House Manager or Owner to the Cancel order form without cancelling" do
     user = create(:user)
     record = create(:purchase_order, home: create(:home, owner: user), cancel_reason: "Supplier closed for the holiday; bought locally instead.")
     post "/login", params: {email: user.email, password: "a sufficiently long password"}
     patch cancel_purchase_order_path(record)
-    expect(response).to redirect_to(purchase_order_path(record))
-    expect(flash[:success]).to be_present
-    expect(record.reload.status).to eq("cancelled")
-    expect(record.cancelled_at).to be_present
+    expect(response).to redirect_to(new_purchase_order_cancellation_path(record))
+    expect(record.reload.status).to eq("pending")
+    expect(record.cancelled_at).to be_nil
   end
 
-  it "cancel without a saved reason keeps the order open" do
+  it "cancel without a saved reason also goes to the form and keeps the order open" do
     user = create(:user)
     record = create(:purchase_order, home: create(:home, owner: user))
     post "/login", params: {email: user.email, password: "a sufficiently long password"}
     patch cancel_purchase_order_path(record)
-    expect(response).to redirect_to(purchase_order_path(record))
-    expect(flash[:alert]).to include("Cancel reason can't be blank")
+    expect(response).to redirect_to(new_purchase_order_cancellation_path(record))
     expect(record.reload.status).to eq("pending")
   end
 

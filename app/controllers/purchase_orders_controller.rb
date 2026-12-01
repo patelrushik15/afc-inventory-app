@@ -48,33 +48,29 @@ class PurchaseOrdersController < ApplicationController
     redirect_to purchase_order_path(@purchase_order), alert: error.record.errors.full_messages.to_sentence, status: :see_other
   end
 
+  # Split Receipt logs what arrived; this action only sends people to it, so the
+  # order never moves to Partially received without receipt entries.
   def receive_part
     @purchase_order = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).preload({home: :memberships}).find(params.expect(:id))
     authorize! @purchase_order, to: :read?, with: PurchaseOrderPolicy
-    @purchase_order.receive_part!
-    destination = PurchaseOrderPolicy.new(@purchase_order, user: current_account).apply(:read?) ? purchase_order_path(@purchase_order) : purchase_orders_path
-    redirect_to destination, status: :see_other,
-      success: t(".success")
-  rescue AASM::InvalidTransition
-    destination = PurchaseOrderPolicy.new(@purchase_order, user: current_account).apply(:read?) ? purchase_order_path(@purchase_order) : purchase_orders_path
-    redirect_to destination, alert: t(".refused"), status: :see_other
-  rescue ActiveRecord::RecordInvalid => error
-    redirect_to purchase_order_path(@purchase_order), alert: error.record.errors.full_messages.to_sentence, status: :see_other
+    if @purchase_order.may_receive_part?
+      redirect_to new_purchase_order_split_receipt_path(@purchase_order), status: :see_other
+    else
+      redirect_to purchase_order_path(@purchase_order), alert: t(".refused"), status: :see_other
+    end
   end
 
+  # Cancel order collects the required reason and cancels in one step; this action
+  # only sends people to that form.
   def cancel
     @purchase_order = authorized_scope(PurchaseOrder.all, type: :active_record_relation, as: :read, with: PurchaseOrderPolicy).preload({home: :memberships}).find(params.expect(:id))
     authorize! @purchase_order, to: :read?, with: PurchaseOrderPolicy
     authorize! @purchase_order, to: :decide?, with: PurchaseOrderPolicy
-    @purchase_order.cancel!
-    destination = PurchaseOrderPolicy.new(@purchase_order, user: current_account).apply(:read?) ? purchase_order_path(@purchase_order) : purchase_orders_path
-    redirect_to destination, status: :see_other,
-      success: t(".success")
-  rescue AASM::InvalidTransition
-    destination = PurchaseOrderPolicy.new(@purchase_order, user: current_account).apply(:read?) ? purchase_order_path(@purchase_order) : purchase_orders_path
-    redirect_to destination, alert: t(".refused"), status: :see_other
-  rescue ActiveRecord::RecordInvalid => error
-    redirect_to purchase_order_path(@purchase_order), alert: error.record.errors.full_messages.to_sentence, status: :see_other
+    if @purchase_order.may_cancel?
+      redirect_to new_purchase_order_cancellation_path(@purchase_order), status: :see_other
+    else
+      redirect_to purchase_order_path(@purchase_order), alert: t(".refused"), status: :see_other
+    end
   end
 
   def receive

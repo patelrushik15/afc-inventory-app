@@ -89,13 +89,13 @@ the original sample instead of updating your edited record.
 
 After setup and starting the app, open `/login` on your private development preview and use an initial demo login:
 
-- Email: `dana@example.com`; initial password: `a development passphrase`.
+- Email: `dana@example.com`; initial password: `devpass`.
 
-- Email: `carlos@example.com`; initial password: `a development passphrase`.
+- Email: `carlos@example.com`; initial password: `devpass`.
 
-- Email: `priya@example.com`; initial password: `a development passphrase`.
+- Email: `priya@example.com`; initial password: `devpass`.
 
-- Email: `marcus@example.com`; initial password: `a development passphrase`.
+- Email: `marcus@example.com`; initial password: `devpass`.
 
 These deliberately public credentials are for disposable local development Accounts only. Never reuse a real
 password. Demo Accounts match by email; reseeding reapplies their mutable sample values. Seeding preserves an
