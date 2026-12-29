@@ -47,18 +47,18 @@ gem "bootsnap", require: false
 
 # Account authentication.
 gem "bcrypt", "~> 3.1", require: false
-gem "rodauth-rails", "~> 2.2.0"
-gem "rodauth-i18n", "~> 0.11.0"
+gem "rodauth-rails", "~> 2.2.4"
+gem "rodauth-i18n", "~> 0.11.1"
 gem "sequel-activerecord_connection", "~> 2.0.0", require: false
 
 # Resend sends production mail through its HTTP API (config/initializers/resend.rb).
-gem "resend", "1.19.0"
+gem "resend", "1.25.0"
 
 # Unicode edge trimming for explicitly normalized Fields.
 gem "strip_attributes", "2.0.1"
 
 # Policy authorization for admitted protected web surfaces.
-gem "action_policy", "~> 0.7.8"
+gem "action_policy", "~> 0.7.9"
 
 # Deterministic State Machine events on the admitted string column.
 gem "aasm", "6.0.0"
